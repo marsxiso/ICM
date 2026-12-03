@@ -2431,3 +2431,10 @@ tr:hover td{background:#182b3b}
     flex:0 0 40px!important;padding:0!important;
   }
 }
+
+/* Compact schedule heading: the page title is the single heading */
+@media(max-width:600px){
+  .calendarActions{display:flex!important;justify-content:flex-end!important;margin:0 0 8px!important;padding:0!important;}
+  .calendarActions .tableActions{margin:0!important;}
+  .calendarToolbar{margin:8px 0 0!important;}
+}
