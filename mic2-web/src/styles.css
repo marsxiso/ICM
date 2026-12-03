@@ -2383,3 +2383,25 @@ tr:hover td{background:#182b3b}
     flex:none!important;align-self:auto!important;justify-self:auto!important;
   }
 }
+
+/* Mobile notification popover: anchor to the full right-side action group,
+   not the bell itself, so it opens below the header without covering the logo. */
+@media(max-width:600px){
+  .layout>.side .sideTop>.sideActions{
+    position:relative!important;
+  }
+  .layout>.side .sideTop>.sideActions .notificationArea{
+    position:static!important;
+  }
+  .layout>.side .sideTop>.sideActions .notificationPanel{
+    position:absolute!important;
+    z-index:120!important;
+    top:48px!important;
+    right:0!important;
+    left:auto!important;
+    width:min(340px,calc(100vw - 26px))!important;
+    max-width:calc(100vw - 26px)!important;
+    margin:0!important;
+    transform:none!important;
+  }
+}
