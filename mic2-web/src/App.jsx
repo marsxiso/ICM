@@ -9,6 +9,22 @@ const ROLES=[['cnc_operator','Оператор ЧПУ'],['qc_controller','Кон
 export default function App(){
  const [menuOpen,setMenuOpen]=useState(false),[token,setToken]=useState(localStorage.getItem('mic2_token')||''),[employee,setEmployee]=useState(null),[login,setLogin]=useState('admin'),[password,setPassword]=useState(''),[page,setPage]=useState(localStorage.getItem('mic2_page')||'overview'),[data,setData]=useState({}),[alertCounts,setAlertCounts]=useState({}),[notifications,setNotifications]=useState([]),[unreadNotifications,setUnreadNotifications]=useState(0),[notificationsOpen,setNotificationsOpen]=useState(false),[notificationPrefs,setNotificationPrefs]=useState(()=>{try{return JSON.parse(localStorage.getItem('mic2_notification_prefs')||'{"inApp":true,"qc":true,"defects":true,"shift":true}')}catch{return {inApp:true,qc:true,defects:true,shift:true}}}),[error,setError]=useState(''),[busy,setBusy]=useState(false),[modal,setModal]=useState(''),[form,setForm]=useState({}),[lookups,setLookups]=useState({});
  async function req(path,opts={}){const r=await fetch(API+path,{...opts,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});const j=await r.json().catch(()=>({message:'Ошибка ответа сервера'}));if(!r.ok)throw Error(j.message||'Ошибка запроса');return j;}
+ async function enableBrowserPush(){
+  try{
+   if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw Error('Этот браузер не поддерживает push-уведомления');
+   const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Разрешите уведомления в настройках браузера');
+   const keyData=await req('/api/push/public-key');
+   const raw=atob(keyData.public_key.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(keyData.public_key.length/4)*4,'='));
+   const applicationServerKey=Uint8Array.from(raw,c=>c.charCodeAt(0));
+   const registration=await navigator.serviceWorker.register('/sw.js');
+   const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
+   await req('/api/push/subscribe',{method:'POST',body:JSON.stringify({subscription:subscription.toJSON()})});
+   await refreshNotifications();setError('Push-уведомления включены для этого устройства');
+  }catch(e){setError(e.message);}
+ }
+ async function disableBrowserPush(){
+  try{const registration=await navigator.serviceWorker.getRegistration('/');const sub=await registration?.pushManager.getSubscription();if(sub){await req('/api/push/subscribe',{method:'DELETE',body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe();}await refreshNotifications();setError('Push-уведомления отключены для этого устройства');}catch(e){setError(e.message);}
+ }
  async function refreshNotifications(){try{const r=await req('/api/notifications');setNotifications(r.notifications||[]);setUnreadNotifications(Number(r.unread_count||0));if(r.preferences)setNotificationPrefs({inApp:r.preferences.in_app_enabled,qc:r.preferences.qc_enabled,defects:r.preferences.defects_enabled,shift:r.preferences.shift_enabled,production:r.preferences.production_enabled});}catch(e){if(/авторизац|сессия|токен/i.test(e.message)){setNotifications([]);setUnreadNotifications(0);}}}
  async function openNotification(item){try{if(!item.read_at){await req('/api/notifications/'+item.id+'/read',{method:'POST'});}setNotificationsOpen(false);await refreshNotifications();if(item.target_page)navigateTo(item.target_page);}catch(e){setError(e.message);}}
  async function markAllNotificationsRead(){try{await req('/api/notifications/read-all',{method:'POST'});await refreshNotifications();}catch(e){setError(e.message);}}
@@ -58,6 +74,7 @@ export default function App(){
   <div className="settingsIntro"><div><h2>Настройки приложения</h2><p>Управление уведомлениями и учётной записью</p></div></div>
   <div className="settingsGrid">
    <section className="settingsCard"><div className="settingsCardHead"><span className="settingsIcon">♧</span><div><h3>Уведомления</h3><p>Выберите, о каких событиях показывать оповещения в MIC</p><small className="settingsStorageNote">Настройки сохраняются в вашей учётной записи</small></div></div>
+    <div className="pushSetup"><p>Получайте оповещения, даже когда MIC открыт в другой вкладке или свёрнут.</p><button type="button" className="pushEnableButton" onClick={enableBrowserPush}>Включить push на этом устройстве</button><button type="button" className="pushDisableButton" onClick={disableBrowserPush}>Отключить push на этом устройстве</button><small>Разрешение запрашивается отдельно в браузере для каждого устройства.</small></div>
     {[["inApp","Показывать уведомления в интерфейсе","Общие оповещения и индикаторы"],["qc","Очередь ОТК","Новые партии, ожидающие проверки"],["defects","Дефекты и брак","Дефекты, требующие решения"],["production","Производственные события","Изменения по ящикам и производственным циклам"],["shift","Контроль смены","Наступление времени контрольных действий"]].map(([key,label,note])=><label className="settingsToggle" key={key}><span><b>{label}</b><small>{note}</small></span><input type="checkbox" checked={!!notificationPrefs[key]} onChange={e=>saveNotificationPref(key,e.target.checked)}/></label>)}
    </section>
    <section className="settingsCard settingsAccount"><div className="settingsCardHead"><span className="settingsIcon">◉</span><div><h3>Учётная запись</h3><p>Данные текущего сотрудника</p></div></div><div className="settingsEmployee"><div><small>Сотрудник</small><b>{employee?.full_name||"—"}</b></div><div><small>Роль</small><b>{ROLES.find(([code])=>code===employee?.role_code)?.[1]||employee?.role_code||"—"}</b></div></div><button className="settingsLogout" type="button" onClick={logout}>Выйти из профиля <span>↗</span></button></section>

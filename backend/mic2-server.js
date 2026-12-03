@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
+const webpush = require('web-push');
 const { Pool } = require('pg');
 
 const app = express();
@@ -179,17 +180,25 @@ app.get('/api/auth/me', authenticate, (req, res) => {
   res.json({ ok: true, employee: req.employee });
 });
 
+const vapidPublicKey=process.env.VAPID_PUBLIC_KEY||'';
+const vapidPrivateKey=process.env.VAPID_PRIVATE_KEY||'';
+if(vapidPublicKey&&vapidPrivateKey){webpush.setVapidDetails(process.env.VAPID_SUBJECT||'mailto:admin@mic2.local',vapidPublicKey,vapidPrivateKey);}
+async function sendEmployeePush(employeeId,payload){
+ if(!vapidPublicKey||!vapidPrivateKey)return;
+ const subs=await pool.query('SELECT id,subscription FROM mic2.push_subscriptions WHERE employee_id=$1',[employeeId]);
+ await Promise.all(subs.rows.map(async row=>{try{await webpush.sendNotification(row.subscription,JSON.stringify(payload),{TTL:3600});await pool.query('UPDATE mic2.push_subscriptions SET last_used_at=now() WHERE id=$1',[row.id]);}catch(error){if(error.statusCode===404||error.statusCode===410){await pool.query('DELETE FROM mic2.push_subscriptions WHERE id=$1',[row.id]);}else console.error('MIC push delivery failed:',error.message);}}));
+}
 async function createRoleNotification(db, roles, eventKey, category, title, message, targetPage='overview') {
-  await db.query(
-    `INSERT INTO mic2.notifications(recipient_employee_id,event_key,category,title,message,target_page)
-     SELECT e.id,$3,$4,$5,$6,$7
-     FROM mic2.employees e
-     WHERE e.role_code=ANY($1::text[]) AND e.account_status='active' AND e.terminated_at IS NULL
-     ON CONFLICT(recipient_employee_id,event_key) DO NOTHING`,
-    [roles,eventKey,category,title,message,targetPage],
-  );
+ const created=await db.query(
+  "INSERT INTO mic2.notifications(recipient_employee_id,event_key,category,title,message,target_page) SELECT e.id,$3,$4,$5,$6,$7 FROM mic2.employees e JOIN mic2.notification_preferences p ON p.employee_id=e.id WHERE e.role_code=ANY($1::text[]) AND e.account_status='active' AND e.terminated_at IS NULL AND p.push_enabled AND CASE $4 WHEN 'qc' THEN p.qc_enabled WHEN 'defects' THEN p.defects_enabled WHEN 'production' THEN p.production_enabled WHEN 'shift' THEN p.shift_enabled ELSE TRUE END ON CONFLICT(recipient_employee_id,event_key) DO NOTHING RETURNING recipient_employee_id",
+  [roles,eventKey,category,title,message,targetPage]
+ );
+ for(const row of created.rows)sendEmployeePush(row.recipient_employee_id,{title,body:message,url:'/?page='+encodeURIComponent(targetPage),tag:eventKey}).catch(e=>console.error('MIC push error:',e.message));
 }
 
+app.get('/api/push/public-key',authenticate,(req,res)=>{if(!vapidPublicKey)return res.status(503).json({ok:false,message:'Push-уведомления пока не настроены'});res.json({ok:true,public_key:vapidPublicKey});});
+app.post('/api/push/subscribe',authenticate,async(req,res,next)=>{try{const sub=req.body?.subscription;if(!sub?.endpoint||!sub?.keys?.p256dh||!sub?.keys?.auth)return res.status(400).json({ok:false,message:'Некорректная подписка браузера'});await pool.query('INSERT INTO mic2.push_subscriptions(employee_id,endpoint,subscription) VALUES($1,$2,$3::jsonb) ON CONFLICT(endpoint) DO UPDATE SET employee_id=EXCLUDED.employee_id,subscription=EXCLUDED.subscription,last_used_at=now()',[req.employee.id,sub.endpoint,JSON.stringify(sub)]);await pool.query('INSERT INTO mic2.notification_preferences(employee_id,push_enabled) VALUES($1,TRUE) ON CONFLICT(employee_id) DO UPDATE SET push_enabled=TRUE,updated_at=now()',[req.employee.id]);res.status(201).json({ok:true});}catch(e){next(e);}});
+app.delete('/api/push/subscribe',authenticate,async(req,res,next)=>{try{const endpoint=req.body?.endpoint;if(endpoint)await pool.query('DELETE FROM mic2.push_subscriptions WHERE employee_id=$1 AND endpoint=$2',[req.employee.id,endpoint]);await pool.query('UPDATE mic2.notification_preferences SET push_enabled=FALSE,updated_at=now() WHERE employee_id=$1',[req.employee.id]);res.json({ok:true});}catch(e){next(e);}});
 app.get('/api/notifications', authenticate, async(req,res,next)=>{
   try{
     await pool.query('INSERT INTO mic2.notification_preferences(employee_id) VALUES($1) ON CONFLICT(employee_id) DO NOTHING',[req.employee.id]);
