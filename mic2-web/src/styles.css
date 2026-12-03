@@ -2455,3 +2455,155 @@ tr:hover td{background:#182b3b}
     background-image:none!important;
   }
 }
+
+/* Premium iPhone-inspired visual system: restrained graphite, titanium and soft accents */
+:root{
+  --mic-bg:#101216;
+  --mic-panel:#191c22;
+  --mic-panel-2:#20242b;
+  --mic-border:#303640;
+  --mic-muted:#9ba2ad;
+  --mic-cyan:#9aabb8;
+  --mic-cyan-2:#788d9d;
+  --mic-white:#f0f1f3;
+  color-scheme:dark;
+  font-family:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html,body,#root{background:#101216!important;color:#eff0f2!important}
+body{
+  background:
+    radial-gradient(ellipse at 50% -18%,rgba(116,132,151,.12),transparent 48%),
+    linear-gradient(180deg,#121419 0%,#101216 55%,#0e1014 100%)!important;
+}
+button,input,select,textarea{font-family:inherit}
+.layout{background:transparent!important}
+.side{
+  background:rgba(20,23,29,.88)!important;
+  border-right:1px solid rgba(151,161,176,.13)!important;
+  box-shadow:8px 0 32px rgba(0,0,0,.14)!important;
+  backdrop-filter:blur(24px);
+}
+.sideTop{border-color:rgba(151,161,176,.12)!important}
+.brand strong{color:#f0f1f3!important;font-weight:600!important;letter-spacing:.035em!important}
+.brand small{color:#8f98a5!important}
+.nav{
+  color:#b0b6c0!important;border-color:transparent!important;
+  border-radius:11px!important;transition:background .2s ease,color .2s ease!important;
+}
+.nav i{color:#8994a2!important}
+.nav:hover,.nav.selected,.nav.active{
+  color:#f1f2f4!important;background:rgba(133,151,171,.13)!important;
+  border-color:rgba(157,171,190,.12)!important;box-shadow:inset 2px 0 #9aa9b8!important;
+}
+.nav.selected i,.nav:hover i{color:#c1ccd7!important}
+main{background:transparent!important}
+main>header,.pageHeader{
+  background:rgba(26,29,36,.58)!important;
+  border:1px solid rgba(148,159,175,.14)!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.13)!important;
+  backdrop-filter:blur(22px);
+}
+main>header h1,h1,h2,h3,h4{color:#eff0f2!important}
+p,.metric small,.metric span,.empty,.loading{color:#a1a8b2!important}
+.profile{
+  background:rgba(34,38,46,.86)!important;border-color:#3a414c!important;
+  color:#eceef1!important;border-radius:14px!important;
+}
+.avatar{background:linear-gradient(145deg,#aeb8c4,#697787)!important;color:#15191f!important}
+.primary{
+  background:linear-gradient(180deg,#8c9aaa,#687888)!important;
+  border:1px solid rgba(204,214,224,.24)!important;color:#10151b!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.18)!important;
+  border-radius:12px!important;font-weight:700!important;
+}
+.primary:hover{filter:brightness(1.07)!important}
+.secondary,.menuToggle,.notificationBell{
+  background:rgba(38,43,52,.88)!important;
+  border:1px solid rgba(160,172,189,.2)!important;color:#dce1e7!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
+}
+.secondary:hover,.menuToggle:hover,.notificationBell:hover{
+  background:#303641!important;border-color:#596574!important;
+}
+.metric,.tile,.panel,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcCartonStats article,
+.tableWrap,.patternList,.modalCard,.loginCard,.parameterEditor,.cardRecord,
+.measurementInstall,.sheetPreview,.settingsCard,.settingsPanel{
+  background:linear-gradient(145deg,rgba(34,38,46,.96),rgba(25,28,34,.97))!important;
+  border:1px solid rgba(148,160,177,.17)!important;
+  border-radius:15px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+}
+.metric strong,.tile b{color:#f0f1f3!important}
+.metric span,.tile i{color:#a9b7c5!important}
+.tile:hover,.tile:focus-visible,.metric:hover{
+  background:linear-gradient(145deg,#303641,#222730)!important;
+  border-color:rgba(172,185,201,.3)!important;transform:translateY(-1px);
+}
+.section h2{color:#e9ebee!important}
+th{background:#242932!important;color:#aeb6c1!important;border-color:#3a414c!important}
+td{color:#e1e4e8!important;border-color:#343b45!important}
+tr:hover td{background:rgba(142,157,176,.06)!important}
+.calendarToolbar{
+  background:rgba(36,41,50,.92)!important;border:1px solid #414955!important;
+  border-radius:15px 15px 0 0!important;color:#eceef1!important;
+}
+.calendarGrid{
+  background:#1b1f26!important;border-color:#3a414c!important;
+  border-radius:0 0 15px 15px!important;
+}
+.calendarDay,.calendarGrid .calendarDay{
+  background:#1c2027!important;border-color:#343b45!important;
+}
+.calendarDay.outside{background:#171a20!important}
+.calendarDay.today{background:#252b33!important}
+.calendarDate{color:#e5e8ec!important}
+.calendarDate span,.calendarDate>span:not(.calendarDateLabel){color:#aebbc9!important}
+.calendarWeekday{background:#242932!important;color:#aeb6c1!important;border-color:#3a414c!important}
+.dayShift,.shiftEvent.dayShift{
+  background:rgba(91,124,111,.19)!important;border-left:3px solid #789889!important;
+}
+.nightShift,.shiftEvent.nightShift{
+  background:rgba(93,108,139,.22)!important;border-left:3px solid #8797b5!important;
+}
+.qcShift,.shiftEvent.qcShift{
+  background:rgba(151,127,91,.18)!important;border-left:3px solid #b39b73!important;
+}
+.calendarOff{background:#2b3038!important;color:#bdc3cc!important}
+.calendarLegend{color:#aeb5bf!important}
+.legendDay{background:#789889!important}.legendNight{background:#8797b5!important}.legendQc{background:#b39b73!important}
+.notificationPanel{
+  background:rgba(30,34,41,.97)!important;border-color:#454d59!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.48)!important;backdrop-filter:blur(24px);
+}
+.notificationPanelHead{background:#292e37!important;border-color:#414955!important;color:#eff0f2!important}
+.notificationPanelHead button{color:#b5c2cf!important}
+.notificationItem{color:#e6e8eb!important;border-color:#3b424d!important}
+.notificationItem span,.notificationItem small{color:#aab1bb!important}
+.notificationItem.unread{background:rgba(137,157,180,.1)!important;box-shadow:inset 2px 0 #9aabba!important}
+.formField input,.formField select,.loginCard input,.inlineField,input,select,textarea{
+  background:#15191f!important;border-color:#424a56!important;color:#eef0f3!important;
+}
+.formField input:focus,.formField select:focus,.loginCard input:focus,
+.inlineField:focus,input:focus,select:focus,textarea:focus{
+  border-color:#8799ac!important;box-shadow:0 0 0 2px rgba(135,153,172,.15)!important;
+}
+.status{background:#2a3039!important;border-color:#4b5562!important;color:#d8dde3!important}
+.status.active{background:#24352f!important;border-color:#536f61!important;color:#b8d0c1!important}
+.status.warning,.status.draft{background:#393329!important;border-color:#74664f!important;color:#d9c49e!important}
+.status.missed{background:#3a2c30!important;border-color:#75535b!important;color:#ddb9bf!important}
+.modalShade{background:rgba(5,7,10,.78)!important;backdrop-filter:blur(8px)}
+.modalCard{background:rgba(29,33,40,.98)!important}
+@media(max-width:900px){
+  .layout>.side,.layout>.side .sideTop{
+    background:transparent!important;background-color:transparent!important;
+    background-image:none!important;
+  }
+}
+@media(max-width:600px){
+  main>header,.pageHeader{background:transparent!important;box-shadow:none!important;border-color:rgba(148,159,175,.12)!important}
+  .calendarToolbar{margin-top:12px!important}
+  .calendarGrid .calendarDay{background:#1b1f26!important}
+  .calendarGrid .shiftEvent{border-radius:9px!important;padding:8px 9px!important}
+  .primary{min-height:42px}
+}
