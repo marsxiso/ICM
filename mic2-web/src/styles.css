@@ -2152,3 +2152,10 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
  .notificationBell{width:36px;height:36px}
  .notificationPanel{right:-2px;top:44px;width:min(340px,calc(100vw - 26px))}
 }
+
+.pushSetup{display:grid;gap:8px;margin:14px 0;padding:13px;border:1px solid #315985;border-radius:12px;background:rgba(21,54,86,.32)}
+.pushSetup p{margin:0;color:#b8cbe4;font-size:12px;line-height:1.5}
+.pushSetup small{color:#829bbd;font-size:10px;line-height:1.4}
+.pushEnableButton,.pushDisableButton{justify-self:start;padding:9px 13px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer}
+.pushEnableButton{border:1px solid #318bd1;background:#1769a8;color:#fff}
+.pushDisableButton{border:1px solid #49617e;background:transparent;color:#a9bdd7}
