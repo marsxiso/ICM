@@ -1480,3 +1480,26 @@ main>header.pageHeader h1{font-size:clamp(21px,1.5vw,26px)!important;color:#f2f7
 /* Hard guard: settings must never show the generic workspace banner */
 .settingsPage ~ .workspaceHero,
 main:has(.settingsPage) .workspaceHero{display:none!important}
+
+/* Calendar: replace remaining legacy green controls and surfaces with MIC blue */
+.calendarViews{background:#0d192a!important;border:1px solid #2b4568!important}
+.calendarViews button{
+ background:transparent!important;color:#9eb5d4!important;
+ border:1px solid transparent!important;box-shadow:none!important;
+}
+.calendarViews button.active,
+.calendarViews button[aria-pressed="true"]{
+ background:linear-gradient(135deg,#218fe9,#126bc5)!important;
+ border-color:#3ca3f5!important;color:#fff!important;
+}
+.calendarViews button:hover:not(.active){background:#1a3150!important;color:#e8f3ff!important}
+.calendarDay.today{background:#142b46!important;box-shadow:inset 0 0 0 1px #28639a}
+.calendarDate span{color:#65baff!important}
+.dayShift{background:#183c60!important;border-left-color:#3c9ce8!important;color:#e4f2ff!important}
+.calendarLegend .legendDay{background:#3a9df0!important}
+.calendarToolbar,.calendarGrid,.calendarWeekday{border-color:#2b4568!important}
+.calendarGrid{background:#101e32!important}
+.calendarWeekday{background:#1b3454!important;color:#a8c4e7!important}
+.calendarDay{border-color:#2b4568!important}
+.calendarDay.outside{background:#0f1b2d!important}
+.calendarDay.today .calendarDate{color:#8ed0ff!important}
