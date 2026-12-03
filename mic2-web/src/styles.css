@@ -1476,3 +1476,7 @@ main>header.pageHeader h1{font-size:clamp(21px,1.5vw,26px)!important;color:#f2f7
 .settingsLogout:hover{background:rgba(156,48,65,.28)}
 @media(max-width:850px){.settingsGrid{grid-template-columns:1fr}}
 @media(max-width:700px){.qcHomeActionStrip{grid-template-columns:1fr!important}.qcHomeActionHeading{grid-column:1!important}.qcHomeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Hard guard: settings must never show the generic workspace banner */
+.settingsPage ~ .workspaceHero,
+main:has(.settingsPage) .workspaceHero{display:none!important}
