@@ -160,10 +160,7 @@ function RoleOverview({title,description,metrics,nav,onNavigate,onRefresh}){
  const primaryLabel=urgent?'Разобрать очередь ОТК':'Открыть контроль смены';
  const icons={'qc':'✓','qc-history':'◷','qc-fly':'⌁','qc-production':'▣','qc-calendar':'▦','qc-boxes':'▤'};
  return <div className="qcHome">
-  <section className="qcHomeHero">
-   <div className="qcHomeHeroText"><h2>{title}</h2><div className="qcHomeHeroStatus"><span className={'qcHomePulse '+(urgent?'attention':'')}></span>{urgent?'Требуется внимание':'Очередь контроля свободна'}</div></div>
-   <div className="qcHomeHeroAction"><b>{urgent?pendingCycles+' партий · '+pendingQuantity.toLocaleString('ru-RU')+' деталей ожидают контроля':'Очередь свободна'}</b><button type="button" onClick={()=>onNavigate(primaryTarget)}>{primaryLabel} ↗</button></div>
-  </section>
+  <div className="qcHomeStatusLine"><span className={'qcHomePulse '+(urgent?'attention':'')}></span><b>{urgent?'Требуется внимание':'Очередь контроля свободна'}</b>{urgent&&<span>{pendingCycles} партий · {pendingQuantity.toLocaleString('ru-RU')} деталей</span>}</div>
   <div className="qcHomeActionStrip">
    <div className="qcHomeActionHeading"><b>План действий</b><button type="button" className="qcHomeRefresh" onClick={onRefresh}>↻ Обновить</button></div>
    <button type="button" onClick={()=>onNavigate('qc')}><span className={pendingCycles?'qcHomeTaskDot attention':'qcHomeTaskDot'}></span><b>Очередь ОТК</b><strong>{pendingCycles}</strong><i>↗</i></button>

@@ -3383,3 +3383,42 @@ a:hover{color:#a4d4ff}
  .section h2,.section h3{font-size:15px!important}
  button,.primary,.secondary,.smallButton{min-height:38px}
 }
+
+
+/* Unified MIC slate palette: match production-cycle cards across every workspace */
+:root{
+ --mic-page:#101419;--mic-surface:#1b2835;--mic-surface-raised:#202f3d;
+ --mic-surface-deep:#151f2a;--mic-border:#344657;--mic-border-soft:#2a3948;
+ --mic-text:#edf2f6;--mic-muted:#91a2b3;--mic-accent:#9aabbb;
+}
+body{background:var(--mic-page)!important;color:var(--mic-text)!important}
+.side{background:#141c25!important;border-color:var(--mic-border-soft)!important}
+.nav.selected,.nav:hover{background:#263544!important;border-color:var(--mic-border)!important;color:var(--mic-text)!important;box-shadow:inset 3px 0 var(--mic-accent)!important}
+.primary,.workspaceHeroAction>button,.qcHomeHeroAction button{background:linear-gradient(135deg,#34485a,#293b4c)!important;border:1px solid #53677a!important;color:#f1f4f7!important}
+.primary:hover:not(:disabled),.workspaceHeroAction>button:hover,.qcHomeHeroAction button:hover{background:#3a5064!important;border-color:#718396!important}
+.secondary,.menuToggle,.qcHomeSecondaryAction{background:#202d3a!important;border:1px solid #3b4d5e!important;color:#dce4eb!important}
+.secondary:hover:not(:disabled),.menuToggle:hover{background:#2a3a49!important;border-color:#65788a!important}
+.tile,.metric,.panel,.cardRecord,.parameterEditor,.calendarToolbar,.patternList{background:var(--mic-surface)!important;border-color:var(--mic-border)!important;color:var(--mic-text)!important}
+.tableWrap,.flyScheduleTable,.flySchedulePanel,.modalCard{background:var(--mic-surface-deep)!important;border-color:var(--mic-border)!important}
+.qcHome{gap:16px!important}
+.qcHomeStatusLine{display:flex;align-items:center;gap:9px;min-height:34px;padding:0 2px 10px;border-bottom:1px solid var(--mic-border-soft);color:var(--mic-muted);font-size:12px}
+.qcHomeStatusLine>b{font-weight:650;color:#dce4eb}
+.qcHomeStatusLine>span:last-child{margin-left:auto;color:var(--mic-muted);font-size:11px}
+.qcHomeActionStrip{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.qcHomeActionHeading,.qcHomeActionStrip>button{min-height:64px!important;background:var(--mic-surface)!important;border:1px solid var(--mic-border)!important;border-radius:12px!important;color:var(--mic-text)!important}
+.qcHomeActionHeading{background:transparent!important;border:0!important}
+.qcHomeActionStrip>button:hover{background:var(--mic-surface-raised)!important;border-color:#647789!important}
+.qcHomeRefresh,.qcHomeActionStrip>button i,.qcHomeMetricArrow{color:var(--mic-muted)!important}
+.qcHomeTaskDot{background:#91a5b8!important;box-shadow:none!important}
+.qcHomeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.qcHomeMetric{min-height:118px!important;padding:14px!important;border:1px solid var(--mic-border)!important;border-radius:12px!important;background:var(--mic-surface)!important;color:var(--mic-text)!important}
+.qcHomeMetricIcon,.qcHomeLinkIcon{background:#2a3b4b!important;color:#b1bfcc!important}
+.qcHomeMetricLabel,.qcHomeMetric>small,.qcHomeLink small,.qcHomeActionHeading>small{color:var(--mic-muted)!important}
+.qcHomeMetric>b{color:var(--mic-text)!important}
+.qcHomeLinks{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.qcHomeLink,.qcHomeLinkPrimary{min-height:62px!important;background:var(--mic-surface)!important;border:1px solid var(--mic-border)!important;border-radius:12px!important;color:var(--mic-text)!important}
+.qcHomeLink:hover,.qcHomeLinkPrimary:hover{background:var(--mic-surface-raised)!important;border-color:#647789!important}
+.qcHomeLink>b{color:var(--mic-text)!important}.qcHomeLink>i{color:var(--mic-muted)!important}
+.qcHomeLinkPrimary{box-shadow:none!important}
+@media(max-width:700px){.qcHomeActionStrip{grid-template-columns:1fr!important}.qcHomeActionHeading{grid-column:1!important}.qcHomeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}.qcHomeLinks{grid-template-columns:1fr!important}}
+@media(max-width:390px){.qcHomeMetrics{grid-template-columns:1fr!important}}
