@@ -179,6 +179,66 @@ app.get('/api/auth/me', authenticate, (req, res) => {
   res.json({ ok: true, employee: req.employee });
 });
 
+async function createRoleNotification(db, roles, eventKey, category, title, message, targetPage='overview') {
+  await db.query(
+    `INSERT INTO mic2.notifications(recipient_employee_id,event_key,category,title,message,target_page)
+     SELECT e.id,$3,$4,$5,$6,$7
+     FROM mic2.employees e
+     WHERE e.role_code=ANY($1::text[]) AND e.account_status='active' AND e.terminated_at IS NULL
+     ON CONFLICT(recipient_employee_id,event_key) DO NOTHING`,
+    [roles,eventKey,category,title,message,targetPage],
+  );
+}
+
+app.get('/api/notifications', authenticate, async(req,res,next)=>{
+  try{
+    await pool.query('INSERT INTO mic2.notification_preferences(employee_id) VALUES($1) ON CONFLICT(employee_id) DO NOTHING',[req.employee.id]);
+    const [items,prefs]=await Promise.all([
+      pool.query(`SELECT n.id,n.category,n.title,n.message,n.target_page,n.created_at,n.read_at
+        FROM mic2.notifications n
+        JOIN mic2.notification_preferences p ON p.employee_id=n.recipient_employee_id
+        WHERE n.recipient_employee_id=$1 AND p.in_app_enabled
+          AND CASE n.category WHEN 'qc' THEN p.qc_enabled WHEN 'defects' THEN p.defects_enabled WHEN 'production' THEN p.production_enabled WHEN 'shift' THEN p.shift_enabled ELSE TRUE END
+        ORDER BY n.created_at DESC LIMIT 50`,[req.employee.id]),
+      pool.query('SELECT * FROM mic2.notification_preferences WHERE employee_id=$1',[req.employee.id]),
+    ]);
+    res.json({ok:true,notifications:items.rows,unread_count:items.rows.filter(x=>!x.read_at).length,preferences:prefs.rows[0]});
+  }catch(e){next(e);}
+});
+app.post('/api/notifications/:id/read', authenticate, async(req,res,next)=>{
+  try{
+    const id=Number(req.params.id);
+    if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({ok:false,message:'Некорректный идентификатор уведомления'});
+    await pool.query('UPDATE mic2.notifications SET read_at=COALESCE(read_at,now()) WHERE id=$1 AND recipient_employee_id=$2',[id,req.employee.id]);
+    res.json({ok:true});
+  }catch(e){next(e);}
+});
+app.post('/api/notifications/read-all', authenticate, async(req,res,next)=>{
+  try{
+    await pool.query('UPDATE mic2.notifications SET read_at=now() WHERE recipient_employee_id=$1 AND read_at IS NULL',[req.employee.id]);
+    res.json({ok:true});
+  }catch(e){next(e);}
+});
+app.put('/api/notifications/preferences', authenticate, async(req,res,next)=>{
+  try{
+    const b=req.body||{};
+    const keys=['in_app_enabled','push_enabled','qc_enabled','defects_enabled','production_enabled','shift_enabled'];
+    const values=keys.map(k=>b[k]===undefined?null:Boolean(b[k]));
+    await pool.query(`INSERT INTO mic2.notification_preferences(employee_id,in_app_enabled,push_enabled,qc_enabled,defects_enabled,production_enabled,shift_enabled)
+      VALUES($1,COALESCE($2,TRUE),COALESCE($3,FALSE),COALESCE($4,TRUE),COALESCE($5,TRUE),COALESCE($6,TRUE),COALESCE($7,TRUE))
+      ON CONFLICT(employee_id) DO UPDATE SET
+       in_app_enabled=COALESCE($2,mic2.notification_preferences.in_app_enabled),
+       push_enabled=COALESCE($3,mic2.notification_preferences.push_enabled),
+       qc_enabled=COALESCE($4,mic2.notification_preferences.qc_enabled),
+       defects_enabled=COALESCE($5,mic2.notification_preferences.defects_enabled),
+       production_enabled=COALESCE($6,mic2.notification_preferences.production_enabled),
+       shift_enabled=COALESCE($7,mic2.notification_preferences.shift_enabled),updated_at=now()`,
+      [req.employee.id,...values]);
+    const saved=await pool.query('SELECT * FROM mic2.notification_preferences WHERE employee_id=$1',[req.employee.id]);
+    res.json({ok:true,preferences:saved.rows[0]});
+  }catch(e){next(e);}
+});
+
 
 const ROLE_ACCESS = Object.freeze({
   administrator: ['accounts:create', 'roles:read'],
