@@ -2879,3 +2879,11 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
  .cycleProductLine .cycleProduct{font-size:14px}
  .cycleInstall{font-size:9px}
 }
+
+
+/* Archive dates are lightweight separators, not expandable panels */
+.archiveDateGroup{display:flex;flex-direction:column;gap:8px;min-width:0}
+.archiveDateDivider{display:flex;align-items:center;gap:12px;padding:4px 0;color:#dce6f2;font-size:12px;font-weight:700;background:transparent;border:0}
+.archiveDateDivider span{flex:0 0 auto}
+.archiveDateDivider i{display:block;flex:1;height:1px;background:#354151}
+.archiveDateGroup .archiveGrid{padding:0}
