@@ -2651,3 +2651,66 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
 .loadingScreen.loadingOverlay .loadingOrbit i{background:#c2ceda!important;box-shadow:0 0 13px rgba(170,184,199,.55)!important}
 .loadingScreen.loadingOverlay .loadingCard p{color:#eef0f3!important}
 .loadingScreen.loadingOverlay .loadingCard small{color:#a1aab6!important}
+
+/* Universal mobile table layout: readable label/value cards instead of clipped wide grids */
+@media(max-width:600px){
+  main .tableWrap,
+  main .defectsTableWrap,
+  main .isolatorTableWrap,
+  main .reworkTableWrap,
+  main .flyScheduleTable{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    overflow:visible!important;
+  }
+  main .tableWrap table,
+  main .defectsTable,
+  main .isolatorTable,
+  main .reworkTable,
+  main .flyScheduleTable table,
+  main table{
+    display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;
+    table-layout:auto!important;border-collapse:separate!important;border-spacing:0!important;
+    overflow:visible!important;
+  }
+  main table thead{display:none!important}
+  main table tbody{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;width:100%!important;min-width:0!important;
+  }
+  main table tbody tr{
+    display:block!important;width:100%!important;min-width:0!important;
+    padding:7px 11px!important;margin:0!important;
+    border:1px solid rgba(148,163,184,.17)!important;border-radius:13px!important;
+    background:linear-gradient(145deg,rgba(35,42,52,.96),rgba(25,31,40,.96))!important;
+    box-shadow:0 5px 16px rgba(0,0,0,.12)!important;
+  }
+  main table tbody td{
+    display:grid!important;grid-template-columns:minmax(94px,38%) minmax(0,1fr)!important;
+    align-items:start!important;gap:10px!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    padding:8px 0!important;margin:0!important;
+    border:0!important;border-bottom:1px solid rgba(148,163,184,.10)!important;
+    background:transparent!important;color:#e3e8ee!important;
+    font-size:12px!important;line-height:1.45!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+    text-align:left!important;
+  }
+  main table tbody td:last-child{border-bottom:0!important}
+  main table tbody td:before{
+    content:attr(data-label);display:block!important;min-width:0!important;
+    color:#9daaba!important;font-size:10px!important;font-weight:650!important;
+    line-height:1.4!important;letter-spacing:.015em!important;
+    white-space:normal!important;overflow-wrap:anywhere!important;
+  }
+  main table tbody td:empty:after{content:"—";color:#778392}
+  main table tbody td[colspan]{display:block!important}
+  main table tbody td[colspan]:before{display:none!important}
+  main table tbody td button,
+  main table tbody td .button,
+  main table tbody td input,
+  main table tbody td select{
+    max-width:100%!important;min-width:0!important;
+  }
+  main table tbody td button{white-space:normal!important}
+  main table tbody td .status{white-space:normal!important}
+}
