@@ -1764,3 +1764,33 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   .layout>.side .sideTop { min-height:54px!important;padding-bottom:8px!important;margin-bottom:0!important; }
   .layout>main>header { margin-top:0!important;margin-bottom:14px!important; }
 }
+
+/* Mobile navigation header: no divider, compact icon-only menu control */
+@media (max-width:900px) {
+  .layout>.side,
+  .layout>.side:before,
+  .layout>.side:after,
+  .layout>.side .sideTop,
+  .layout>.side .sideTop:before,
+  .layout>.side .sideTop:after {
+    border:0!important;
+    border-bottom:0!important;
+    box-shadow:none!important;
+    background-image:none!important;
+  }
+  .layout>.side { padding-bottom:0!important; }
+  .layout>.side .sideTop {
+    min-height:48px!important;
+    height:48px!important;
+    padding:0!important;
+    margin:0!important;
+  }
+  .layout>.side .menuToggle {
+    width:42px!important;min-width:42px!important;height:40px!important;
+    padding:0!important;display:grid!important;place-items:center!important;
+    font-size:20px!important;line-height:1!important;
+    border-radius:10px!important;
+  }
+  .layout>.side:not(.menuOpen) .nav,
+  .layout>.side:not(.menuOpen) .sideDivider { display:none!important; }
+}
