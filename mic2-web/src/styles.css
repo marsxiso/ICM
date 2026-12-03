@@ -1426,3 +1426,53 @@ tbody tr:hover td{background:rgba(35,137,224,.10)}
  .qcHomeLinks{grid-template-columns:1fr}
 }
 @media(max-width:390px){.qcHomeMetrics{grid-template-columns:1fr}}
+
+/* MIC layout correction: stable KPI alignment, clean top bar and settings */
+main>header.pageHeader{
+ min-height:54px!important;margin:0 0 17px!important;padding:4px 0 10px!important;
+ border:0!important;border-bottom:1px solid rgba(47,76,112,.38)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+main>header.pageHeader h1{font-size:clamp(21px,1.5vw,26px)!important;color:#f2f7ff}
+.sideDivider{height:1px;background:rgba(54,82,121,.42);margin:16px 8px 10px}
+.qcHomeActionStrip{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.qcHomeActionHeading{
+ grid-column:1/-1!important;display:flex!important;flex-direction:row!important;
+ align-items:center!important;justify-content:space-between!important;
+ min-height:38px!important;padding:0 1px 5px!important;text-align:left!important;
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+.qcHomeActionHeading>b{display:block!important;text-align:left!important;margin:0!important;font-size:16px!important}
+.qcHomeActionHeading .qcHomeRefresh{display:inline-flex!important;margin-left:auto!important}
+.qcHomeMetric{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;text-align:center!important;gap:7px!important;
+ min-height:130px!important;padding:15px 12px!important;
+}
+.qcHomeMetricIcon{width:34px!important;height:34px!important;flex:0 0 34px!important}
+.qcHomeMetricLabel{display:block!important;width:100%;text-align:center!important;font-size:12px!important;line-height:1.35}
+.qcHomeMetric>b{display:block!important;width:100%;text-align:center!important;font-size:32px!important;line-height:1.05!important;margin:0!important}
+.qcHomeMetricArrow{display:none!important}
+.settingsPage{display:flex;flex-direction:column;gap:20px;max-width:1100px}
+.settingsIntro{display:flex;align-items:center;justify-content:space-between;margin:2px 0 3px}
+.settingsIntro h2{margin:0 0 6px;font-size:23px;color:#f1f6ff}
+.settingsIntro p{margin:0;color:#9eb4d2;font-size:13px}
+.settingsStorageNote{display:block;margin-top:5px;color:#718bab;font-size:10px}
+.settingsGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:15px;align-items:start}
+.settingsCard{padding:21px 22px;border:1px solid #2b4568;border-radius:14px;background:linear-gradient(145deg,#172b45,#101e32);box-shadow:0 8px 22px rgba(0,0,0,.13)}
+.settingsCardHead{display:flex;align-items:center;gap:13px;padding-bottom:17px;border-bottom:1px solid rgba(53,78,111,.55)}
+.settingsIcon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:rgba(38,145,226,.17);color:#65c7ff;font-size:20px}
+.settingsCardHead h3{margin:0 0 4px;color:#edf4ff;font-size:16px}
+.settingsCardHead p{margin:0;color:#91a7c7;font-size:11px}
+.settingsToggle{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 2px;border-bottom:1px solid rgba(53,78,111,.38);cursor:pointer}
+.settingsToggle:last-child{border-bottom:0;padding-bottom:2px}
+.settingsToggle b{display:block;color:#e5efff;font-size:13px}
+.settingsToggle small{display:block;margin-top:4px;color:#8fa6c7;font-size:11px}
+.settingsToggle input{appearance:none;position:relative;width:42px;height:24px;flex:0 0 42px;border-radius:99px;background:#334760;border:1px solid #4a6382;cursor:pointer;transition:.18s}
+.settingsToggle input:before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#c2d1e4;transition:.18s}
+.settingsToggle input:checked{background:#167bd0;border-color:#42a8f4}
+.settingsToggle input:checked:before{left:21px;background:white}
+.settingsLogout{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding:13px 15px;border:1px solid #75404a;border-radius:9px;background:rgba(124,43,56,.18);color:#ffb5bd;font-size:13px;font-weight:700;cursor:pointer}
+.settingsLogout:hover{background:rgba(156,48,65,.28)}
+@media(max-width:850px){.settingsGrid{grid-template-columns:1fr}}
+@media(max-width:700px){.qcHomeActionStrip{grid-template-columns:1fr!important}.qcHomeActionHeading{grid-column:1!important}.qcHomeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
