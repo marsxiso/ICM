@@ -4240,3 +4240,7 @@ b,strong,th,.nav,.primary,.secondary,.smallButton{
 }
 .qcOpsSummaryGrid>button>b{font-size:21px!important}
 .qcOpsSummaryGrid>button>span{font-size:12px!important;line-height:1.45!important}
+
+
+/* The old overview hero is obsolete; keep the OTK dashboard focused on live work */
+.qcOpsHero{display:none!important}
