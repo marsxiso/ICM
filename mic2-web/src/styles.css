@@ -2365,3 +2365,21 @@ tr:hover td{background:#182b3b}
     white-space:normal!important;opacity:.85!important;
   }
 }
+
+/* Precisely center the bell glyph inside its 40px button on mobile */
+@media(max-width:600px){
+  .layout>.side .sideTop>.sideActions .notificationBell{
+    position:relative!important;display:grid!important;
+    place-items:center!important;justify-content:center!important;align-content:center!important;
+    width:40px!important;height:40px!important;min-width:40px!important;
+    padding:0!important;margin:0!important;line-height:0!important;
+    text-align:center!important;box-sizing:border-box!important;
+  }
+  .layout>.side .sideTop>.sideActions .notificationBell .notificationBellIcon{
+    position:absolute!important;left:50%!important;top:50%!important;
+    display:block!important;width:21px!important;height:21px!important;
+    margin:0!important;padding:0!important;
+    transform:translate(-50%,-50%)!important;
+    flex:none!important;align-self:auto!important;justify-self:auto!important;
+  }
+}
