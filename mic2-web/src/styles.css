@@ -1345,3 +1345,84 @@ tbody tr:hover td{background:rgba(35,137,224,.10)}
 .qcHomeLink>i{margin-left:auto}
 .qcHomeFooter{display:none!important}
 @media(max-width:900px){.sideTop .menuToggle{display:inline-flex}}
+
+/* MIC QC dashboard composition v2: consistent grid, clear hierarchy */
+.qcHome{
+ display:flex;flex-direction:column;gap:18px;width:100%;max-width:none;
+}
+.qcHomeHero{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(270px,330px);
+ align-items:center;gap:28px;min-height:132px;padding:24px 27px!important;
+ border:1px solid #28639a!important;border-radius:16px!important;
+ background:
+  radial-gradient(ellipse at 68% 50%,rgba(28,128,214,.22),transparent 42%),
+  linear-gradient(110deg,#173657,#11253e 72%,#0f2037)!important;
+}
+.qcHomeHeroText{max-width:none!important}
+.qcHomeHeroText h2{font-size:clamp(23px,2vw,31px)!important;line-height:1.2;margin:0 0 12px!important}
+.qcHomeHeroStatus{font-size:12px!important}
+.qcHomeHeroAction{
+ width:auto!important;max-width:none;padding:17px 18px!important;
+ border:1px solid #315c84!important;border-radius:12px!important;
+ background:rgba(7,19,34,.48)!important;
+}
+.qcHomeHeroAction>b{font-size:13px!important;color:#e5f1ff!important}
+.qcHomeHeroAction button{align-self:stretch!important;min-height:38px;font-size:12px!important}
+.qcHomeActionStrip{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:11px!important;margin:0!important;
+}
+.qcHomeActionHeading{
+ grid-column:1/-1;min-height:0!important;padding:0 1px 2px!important;
+ display:flex!important;align-items:center;justify-content:space-between;
+ border:0!important;background:transparent!important;
+}
+.qcHomeActionHeading>b{font-size:16px!important;font-weight:750}
+.qcHomeActionHeading .qcHomeRefresh{padding:7px 11px;border-radius:8px;font-size:11px}
+.qcHomeActionStrip>button{
+ min-height:62px!important;display:flex;align-items:center;gap:11px;
+ padding:13px 15px!important;border-radius:12px!important;
+ border:1px solid #2b4a6e!important;background:linear-gradient(140deg,#172e4a,#11233a)!important;
+}
+.qcHomeActionStrip>button>b{font-size:13px!important}
+.qcHomeActionStrip>button>i{margin-left:auto}
+.qcHomeSectionTitle{margin:2px 0 -7px!important}
+.qcHomeSectionTitle h3{font-size:17px!important;font-weight:750!important}
+.qcHomeMetrics{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px!important;
+}
+.qcHomeMetric{
+ min-height:124px!important;padding:15px 17px!important;display:grid;
+ grid-template-columns:38px 1fr;grid-template-rows:auto 1fr auto;
+ align-items:center;column-gap:11px;row-gap:5px;
+ border:1px solid #2a496d!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#172d48,#112138)!important;
+}
+.qcHomeMetricIcon{grid-row:1/3;grid-column:1;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#1c4268;color:#66c8ff;font-size:17px}
+.qcHomeMetricLabel{grid-column:2;grid-row:1;font-size:11px!important;color:#a9c1df!important}
+.qcHomeMetric>b{grid-column:2;grid-row:2;font-size:30px!important;line-height:1.05}
+.qcHomeMetricArrow{grid-column:1/-1;grid-row:3;margin-top:4px!important;font-size:10px!important;color:#63baff!important}
+.qcHomeLinks{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px!important;
+}
+.qcHomeLink{
+ min-height:68px!important;padding:13px 15px!important;display:flex!important;
+ align-items:center;gap:12px;border:1px solid #2d4d73!important;
+ border-radius:12px!important;background:linear-gradient(140deg,#172e4a,#11233a)!important;
+}
+.qcHomeLinkPrimary{background:linear-gradient(110deg,#145fa5,#124477)!important;border-color:#2998e8!important}
+.qcHomeLinkIcon{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:9px;background:rgba(45,155,234,.16);color:#72ceff;font-size:18px}
+.qcHomeLink>b{font-size:13px!important}
+.qcHomeLink>i{margin-left:auto!important;color:#79caff!important}
+@media(max-width:1050px){
+ .qcHomeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qcHomeLinks{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .qcHomeHero{grid-template-columns:1fr!important;padding:18px!important;gap:14px!important}
+ .qcHomeActionStrip{grid-template-columns:1fr!important}
+ .qcHomeActionHeading{grid-column:1}
+ .qcHomeMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qcHomeLinks{grid-template-columns:1fr}
+}
+@media(max-width:390px){.qcHomeMetrics{grid-template-columns:1fr}}
