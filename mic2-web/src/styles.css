@@ -3555,3 +3555,17 @@ body{background:var(--mic-page)!important;color:var(--mic-text)!important}
  .flyDetailModal .flyMeasurementsTable th,
  .flyDetailModal .flyMeasurementsTable td{padding:8px 5px!important;font-size:10px!important}
 }
+
+
+/* Final compact fly-control measurements: installation is shown only in the dialog header */
+.flyDetailModal .flyMeasurementsTable,
+.flyDetailModal .flyMeasurementsTable.tableWrap{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important}
+.flyDetailModal .flyMeasurementsTable table,
+.flyDetailModal .flyMeasurementsTable.tableWrap table{display:table!important;width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
+.flyDetailModal .flyMeasurementsTable thead{display:table-header-group!important}
+.flyDetailModal .flyMeasurementsTable tbody{display:table-row-group!important}
+.flyDetailModal .flyMeasurementsTable tr{display:table-row!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.flyDetailModal .flyMeasurementsTable th,
+.flyDetailModal .flyMeasurementsTable td{display:table-cell!important;width:50%!important;padding:9px 8px!important;border-bottom:1px solid #35495c!important;border-radius:0!important;background:transparent!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important;font-size:12px!important}
+.flyDetailModal .flyMeasurementsTable th{color:#9eafc2!important;font-weight:650!important}
+.flyDetailModal .flyMeasurementsTable td{color:#f0f4f8!important}
