@@ -1067,8 +1067,8 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
     SELECT dd.id AS event_id,d.id AS defect_id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
      d.defect_description,d.confirmed_quantity,'decision'::text AS event_type,
      CASE WHEN EXISTS(SELECT 1 FROM mic2.audit_log al WHERE al.action='admin_scrap_returned_to_isolator' AND al.before_data->>'event_type'='decision' AND al.before_data->>'event_id'=dd.id::text) THEN 'Возвращено в изолятор' WHEN dd.decision_type='with_good_product' THEN 'Принято как годное'
-      WHEN 'isolator' THEN 'Направлено в изолятор' WHEN 'rework' THEN 'Направлено на доработку'
-      WHEN 'scrap' THEN 'Окончательно списано в брак' ELSE dd.decision_type END AS event_label,
+      WHEN dd.decision_type='isolator' THEN 'Направлено в изолятор' WHEN dd.decision_type='rework' THEN 'Направлено на доработку'
+      WHEN dd.decision_type='scrap' THEN 'Окончательно списано в брак' ELSE dd.decision_type END AS event_label,
      dd.decided_quantity AS quantity,dd.decided_at AS event_at,e.full_name AS employee_name,dd.note
     FROM mic2.defect_decisions dd
     JOIN mic2.defects d ON d.id=dd.defect_id
