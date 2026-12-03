@@ -440,7 +440,7 @@ function DataTable({page,data,refresh,create,roleCode,employeeId,output,qcInspec
     <summary className="cyclesArchiveToggle"><h2>Архив партий</h2><span className="cyclesArchiveChevron">⌄</span></summary>
     <div className="cyclesArchiveBody">
      <div className="archiveDateControls"><div className="archiveDateStepper"><button type="button" className="archiveDayButton" aria-label="Предыдущий день" onClick={()=>shiftArchiveDate(-1)}>‹</button><input aria-label="Выбрать дату архива" type="date" value={archiveDate} onChange={e=>setArchiveDate(e.target.value)}/><button type="button" className="archiveDayButton" aria-label="Следующий день" onClick={()=>shiftArchiveDate(1)}>›</button>{archiveDate&&<button type="button" className="archiveResetButton" aria-label="Сбросить фильтр даты" onClick={()=>setArchiveDate('')}>×</button>}</div></div>
-     {archiveDays.length?archiveDays.map(day=><div className="archiveDateGroup" key={day}><div className="archiveDateDivider"><span>{dateLabel(day)}</span><i/></div><div className="cyclesGrid archiveGrid">{archiveGroups[day].map(r=>renderCycle(r,true))}</div></div>):<div className="empty cyclesEmpty">{archiveDate?'За выбранную дату завершённых партий нет':'Завершённых партий пока нет'}</div>}
+     {archiveDays.length?archiveDays.map(day=><div className="archiveDateGroup" key={day}><div className="cyclesGrid archiveGrid">{archiveGroups[day].map(r=>renderCycle(r,true))}</div></div>):<div className="empty cyclesEmpty">{archiveDate?'За выбранную дату завершённых партий нет':'Завершённых партий пока нет'}</div>}
     </div>
    </details>
   </section>;
