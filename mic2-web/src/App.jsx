@@ -162,7 +162,7 @@ function InspectionHistory({data,refresh}){
   ['Комментарий',selected.comment||'—']
  ].filter(x=>x[1]!==null):[];
  return <>
-  <div className="section"><div><h2>История проверок ОТК</h2><p>{filtered.length} записей</p></div><button className="secondary" onClick={refresh}>Обновить ↻</button></div>
+  <div className="section"><div><p>{filtered.length} записей</p></div><button className="secondary" onClick={refresh}>Обновить ↻</button></div>
   <div className="historyFilters">
    <label className="historyDateField">С даты<input type="date" value={dateFrom} max={dateTo||undefined} onChange={e=>setDateFrom(e.target.value)}/></label>
    <label className="historyDateField">По дату<input type="date" value={dateTo} min={dateFrom||undefined} onChange={e=>setDateTo(e.target.value)}/></label>
