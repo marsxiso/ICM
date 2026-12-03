@@ -33,6 +33,16 @@ BEGIN
   END IF;
 END $$;
 
+DO $
+BEGIN
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mic2' AND table_name='notifications' AND column_name='recipient_id') THEN
+    ALTER TABLE mic2.notifications ALTER COLUMN recipient_id DROP NOT NULL;
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema='mic2' AND table_name='notifications' AND column_name='body') THEN
+    ALTER TABLE mic2.notifications ALTER COLUMN body DROP NOT NULL;
+  END IF;
+END $;
+
 UPDATE mic2.notifications SET event_key='legacy:'||id::text WHERE event_key IS NULL;
 UPDATE mic2.notifications SET message=COALESCE(message,title,'Уведомление') WHERE message IS NULL;
 ALTER TABLE mic2.notifications
