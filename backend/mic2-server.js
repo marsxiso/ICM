@@ -738,7 +738,7 @@ app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), a
    SELECT unnest($1::bigint[]),'completed','{"source":"inspection_reconciliation"}'::jsonb`,[completed.rows.map(x=>x.id)]);
   const [checks,schedule,journal]=await Promise.all([
    pool.query(`SELECT f.id,f.inspection_id,f.sample_quantity,f.inspection_result,f.defect_quantity,f.defect_description,f.action_required,f.created_at,i.cycle_id,i.comment,
-    c.bin_id,c.cycle_no,c.product_code_snapshot,c.product_name_snapshot,''::text AS setup_code_snapshot,e.full_name AS controller_name,mc.version_no AS card_version,
+    c.bin_id,c.cycle_no,c.installation_no,c.product_code_snapshot,c.product_name_snapshot,''::text AS setup_code_snapshot,e.full_name AS controller_name,mc.version_no AS card_version,
     (SELECT COUNT(*)::int FROM mic2.qc_measurement_results mr WHERE mr.inspection_id=i.id) AS measured_parameters
     FROM mic2.qc_fly_control_events f JOIN mic2.qc_inspections i ON i.id=f.inspection_id JOIN mic2.production_cycles c ON c.id=i.cycle_id
     JOIN mic2.employees e ON e.id=i.controller_id LEFT JOIN mic2.measurement_cards mc ON mc.id=i.card_id
@@ -774,7 +774,7 @@ app.get('/api/qc/fly-control/:id', authenticate, requirePermission('qc:fly:read'
   const r=await pool.query(`
    SELECT f.id,f.inspection_id,f.sample_quantity,f.inspection_result,f.defect_quantity,
     f.defect_description,f.action_required,f.created_at,i.cycle_id,i.comment,
-    c.bin_id,c.cycle_no,c.product_code_snapshot,c.product_name_snapshot,''::text AS setup_code_snapshot,
+    c.bin_id,c.cycle_no,c.installation_no,c.product_code_snapshot,c.product_name_snapshot,''::text AS setup_code_snapshot,
     e.full_name AS controller_name,mc.version_no AS card_version,
     COALESCE(json_agg(json_build_object('parameter_name',mp.parameter_name,'installation_no',mp.installation_no,'drawing_dimension',COALESCE(mp.drawing_dimension,mp.nominal_value),'dimension_prefix',mp.dimension_prefix,'upper_deviation',mp.upper_deviation,'lower_deviation',mp.lower_deviation,
      'nominal_value',mp.nominal_value,'tolerance_text',mp.tolerance_text,'unit',mp.unit,
