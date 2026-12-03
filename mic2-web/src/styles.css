@@ -4244,3 +4244,11 @@ b,strong,th,.nav,.primary,.secondary,.smallButton{
 
 /* The old overview hero is obsolete; keep the OTK dashboard focused on live work */
 .qcOpsHero{display:none!important}
+
+
+/* OTK home: exactly two primary indicators */
+.qcOpsSummaryHead{display:none!important}
+.qcOpsSummaryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.qcOpsSummaryGrid>button{padding:10px 14px!important}
+.qcOpsSummaryGrid>button>b{font-size:27px!important}
+.qcOpsSummaryGrid>button>span{font-size:13px!important;line-height:1.4!important}
