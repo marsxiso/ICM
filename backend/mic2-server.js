@@ -1611,9 +1611,7 @@ app.get('/api/materials', authenticate, requirePermission('materials:read'), asy
   try {
     const r=await pool.query(`
       SELECT r.id,r.receipt_no,r.received_at,r.supplier_name,r.customer_name,r.status,
-        COUNT(i.id)::int AS item_count,
-        COALESCE(SUM(i.received_quantity),0)::numeric(14,3) AS received_total,
-        COALESCE(SUM(i.admitted_quantity-i.allocated_quantity-i.consumed_quantity),0)::numeric(14,3) AS available_total
+        COUNT(i.id)::int AS item_count
       FROM mic2.incoming_material_receipts r
       LEFT JOIN mic2.incoming_material_items i ON i.receipt_id=r.id
       GROUP BY r.id ORDER BY r.received_at DESC,r.id DESC
@@ -1662,7 +1660,7 @@ app.post('/api/materials', authenticate, requirePermission('materials:write'), a
   try{
     await client.query('BEGIN');
     const r=await client.query(`INSERT INTO mic2.incoming_material_receipts(receipt_no,supplier_name,customer_name,delivery_note_no,general_note,created_by)
-      VALUES('PENDING',$1,$2,$3,$4,$5) RETURNING id`,
+      VALUES('PENDING-'||txid_current()::text,$1,$2,$3,$4,$5) RETURNING id`,
       [String(b.supplier_name).trim(),b.customer_name||null,b.delivery_note_no||null,b.general_note||null,req.employee.id]);
     const receiptId=r.rows[0].id, receiptNo='DM-'+new Date().getFullYear()+'-'+String(receiptId).padStart(6,'0');
     await client.query('UPDATE mic2.incoming_material_receipts SET receipt_no=$2 WHERE id=$1',[receiptId,receiptNo]);
@@ -1728,8 +1726,11 @@ app.post('/api/materials/items/:itemId/inspect', authenticate, requirePermission
       VALUES($1,$2,$3,$4,$5,$6)`,[itemId,decision,qty,item.unit_code,req.employee.id,b.comment||null]);
     await client.query(`UPDATE mic2.incoming_material_receipts SET status=CASE
       WHEN EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.quarantined_quantity>0) THEN 'quarantine'
-      WHEN EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity>0)
-       AND NOT EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity+x.quarantined_quantity+x.rejected_quantity<x.received_quantity) THEN 'admitted'
+      WHEN NOT EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity+x.quarantined_quantity+x.rejected_quantity<x.received_quantity)
+       AND EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity>0) THEN 'admitted'
+      WHEN NOT EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity+x.quarantined_quantity+x.rejected_quantity<x.received_quantity)
+       AND NOT EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity>0)
+       AND EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.rejected_quantity>0) THEN 'rejected'
       WHEN EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity>0) THEN 'partially_admitted'
       ELSE 'pending_qc' END,updated_at=now() WHERE id=$1`,[item.receipt_id]);
     await client.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,after_data,reason)
