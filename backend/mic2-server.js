@@ -820,6 +820,21 @@ app.get('/api/products', authenticate, requirePermission('products:read'), async
 });
 
 
+app.get('/api/admin/audit-log', authenticate, requireRoles('administrator'), async(req,res,next)=>{
+ try{
+  const limit=Math.min(500,Math.max(1,Number(req.query.limit)||200));
+  const result=await pool.query(`
+   SELECT a.id,a.action,a.entity_type,a.entity_id,a.occurred_at,a.reason,
+    a.before_data,a.after_data,a.actor_role_code,e.full_name AS actor_name
+   FROM mic2.audit_log a
+   LEFT JOIN mic2.employees e ON e.id=a.actor_id
+   ORDER BY a.occurred_at DESC,a.id DESC
+   LIMIT $1
+  `,[limit]);
+  res.json({ok:true,events:result.rows});
+ }catch(e){next(e);}
+});
+
 app.get('/api/admin/accounts', authenticate, requirePermission('accounts:create'), async(_req,res,next)=>{
  try{const r=await pool.query(`SELECT e.id,e.employee_no,e.full_name,e.department,e.job_title,e.role_code,ro.title AS role_title,e.login,e.account_status,e.must_change_password,e.created_at,e.terminated_at FROM mic2.employees e JOIN mic2.roles ro ON ro.code=e.role_code ORDER BY e.account_status,e.full_name`);res.json({ok:true,employees:r.rows});}
  catch(e){next(e);}
