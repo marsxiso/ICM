@@ -1806,10 +1806,9 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 .qcProductionHead p{margin:5px 0 0;color:#91a9b2;font-size:11px}
 .productionMobileCards{display:none}
 .productionMobileCard{min-width:0;padding:15px;border:1px solid #2b4568;border-radius:13px;background:linear-gradient(145deg,#172b46,#101e32);display:flex;flex-direction:column;gap:12px}
-.productionMobileTop{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.productionMobileTop span{color:#7faedb;font-size:9px;font-weight:800;letter-spacing:.1em}
-.productionMobileTop b{color:#eaf3ff;font-size:14px}
-.productionMobileProduct{color:#f0f6ff;font-size:15px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+.productionMobileTop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding-bottom:10px;border-bottom:1px solid #2b4568}
+.productionMobileTop b{color:#eaf3ff;font-size:13px;white-space:nowrap;text-align:right}
+.productionMobileProduct{min-width:0;color:#f0f6ff;font-size:14px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
 .productionMobileOperator{display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid #29415f}
 .productionMobileOperator span{color:#8ea8c7;font-size:10px}
 .productionMobileOperator b{color:#c9dcf4;font-size:12px;font-weight:600;overflow-wrap:anywhere}
