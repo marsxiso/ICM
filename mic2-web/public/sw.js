@@ -1,7 +1,7 @@
 self.addEventListener('push',event=>{
  let data={title:'MIC',body:'Новое уведомление',url:'/',tag:'mic-notification'};
  try{if(event.data)data={...data,...event.data.json()};}catch{}
- event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:'/mic-icon-192.png',badge:'/mic-icon-192.png',tag:data.tag,data:{url:data.url},renotify:false}));
+ event.waitUntil(self.registration.showNotification(data.title,{body:data.body,tag:data.tag,data:{url:data.url},renotify:false}));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
