@@ -3203,3 +3203,55 @@ a,.archiveClear,.cycleInstall,.cycleFinishedAt,.cyclesArchiveChevron,
  .flyJournalCardFoot>span{color:#9aaabd!important;font-size:10px!important}
  .flyJournalCardFoot button{flex:0 0 auto!important;background:#29384b!important;border-color:#50627a!important;color:#eaf1f2!important}
 }
+
+
+/* Final mobile fly-control hierarchy */
+@media(max-width:900px){
+ .flyMobileActions{
+  display:flex!important;flex-direction:column!important;gap:14px!important;
+  margin:0 0 18px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+ }
+ .flyMobileGroup{display:flex!important;flex-direction:column!important;gap:9px!important}
+ .flyMobileGroupHead{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+ .flyMobileGroupHead h2{margin:0!important;color:#eaf1f2!important;font-size:15px!important;font-weight:800!important}
+ .flyMobileGroupHead>span{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:22px!important;height:22px!important;padding:0 7px!important;border-radius:20px!important;background:#26384d!important;color:#b8cce2!important;font-size:10px!important}
+ .flyMobileDivider{display:block!important;width:100%!important;height:1px!important;margin:1px 0!important;background:#344256!important}
+ .flyMobileTask,.flyMobileIdle{
+  display:flex!important;flex-direction:column!important;gap:8px!important;
+  padding:12px!important;border:1px solid #344256!important;border-radius:12px!important;
+  background:#1e2938!important;box-shadow:none!important
+ }
+ .flyMobileTaskTop{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+ .flyMobileTaskTop b{color:#eaf1f2!important;font-size:12px!important}
+ .flyMobileTask>strong{color:#eaf1f2!important;font-size:13px!important;line-height:1.35!important}
+ .flyMobileTask>small{color:#9aaabd!important;font-size:11px!important}
+ .flyMobileTask>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;width:100%!important;min-height:42px!important;height:42px!important;
+  margin:2px 0 0!important;padding:0 36px!important;border-radius:9px!important;
+  border:1px solid #50627a!important;background:#29384b!important;color:#eaf1f2!important;
+  box-shadow:none!important;font-size:12px!important;font-weight:750!important;line-height:1!important
+ }
+ .flyMobileTask>button span{position:absolute!important;right:13px!important;float:none!important;font-size:16px!important}
+ .flyMobileIdle{background:#1e2938!important}
+ .flyMobileIdle b{color:#eaf1f2!important;font-size:12px!important}
+ .flyMobileIdle span{color:#9aaabd!important;font-size:11px!important}
+ .flyJournalDesktop{display:none!important}
+ .flyJournalCards{display:flex!important;flex-direction:column!important;gap:8px!important}
+ .flyJournalCard{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;column-gap:10px!important;row-gap:5px!important;
+  min-width:0;padding:11px 12px!important;border:1px solid #344256!important;
+  border-radius:11px!important;background:#1e2938!important;box-shadow:none!important
+ }
+ .flyJournalCard>time{grid-column:1/-1!important;color:#9aaabd!important;font-size:10px!important;font-variant-numeric:tabular-nums!important}
+ .flyJournalCard>strong{min-width:0;color:#eaf1f2!important;font-size:13px!important;font-weight:750!important;overflow-wrap:anywhere!important}
+ .flyJournalCard>span{grid-column:1!important;color:#aabbd0!important;font-size:11px!important}
+ .flyJournalCard>button{
+  grid-column:2!important;grid-row:2/4!important;align-self:center!important;
+  min-width:104px!important;width:104px!important;height:36px!important;min-height:36px!important;
+  padding:0 10px!important;border-radius:8px!important;background:#29384b!important;
+  border:1px solid #50627a!important;color:#eaf1f2!important;font-size:11px!important
+ }
+}
