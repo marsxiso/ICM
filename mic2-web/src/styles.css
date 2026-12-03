@@ -3608,3 +3608,18 @@ body{background:var(--mic-page)!important;color:var(--mic-text)!important}
  .flyDetailFacts b{font-size:13px}
  .flyDetailClose{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
 }
+
+
+/* Compact first-piece QC: only measured dimensions and a binary result */
+.firstPieceResultField{display:grid;gap:7px;margin:0 0 16px}
+.firstPieceResultField label{color:#aab8c7;font-size:13px;font-weight:650}
+.firstPieceResultField select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #3b5064;border-radius:10px;background:#111d2a;color:#f0f4f8;font:inherit;font-weight:650}
+.firstPieceMeasurement{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.72fr);align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #304254}
+.firstPieceMeasurement>b{min-width:0;color:#e8eef5;font-size:14px;font-weight:700;line-height:1.35}
+.firstPieceMeasurement .formField{margin:0}
+.firstPieceMeasurement .formField label{font-size:11px}
+.firstPieceMeasurement .formField input{min-height:42px}
+@media(max-width:600px){
+ .firstPieceMeasurement{grid-template-columns:minmax(0,1fr) minmax(105px,.72fr);gap:9px;padding:10px 0}
+ .firstPieceMeasurement>b{font-size:13px}
+}
