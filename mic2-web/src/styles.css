@@ -2438,3 +2438,20 @@ tr:hover td{background:#182b3b}
   .calendarActions .tableActions{margin:0!important;}
   .calendarToolbar{margin:8px 0 0!important;}
 }
+
+/* Brand wordmark and transparent mobile header */
+.brand strong{
+  font-family:Montserrat,Arial,sans-serif!important;
+  font-size:18px!important;
+  font-weight:600!important;
+  letter-spacing:.045em!important;
+  line-height:1!important;
+}
+@media(max-width:900px){
+  .layout>.side,
+  .layout>.side .sideTop{
+    background:transparent!important;
+    background-color:transparent!important;
+    background-image:none!important;
+  }
+}
