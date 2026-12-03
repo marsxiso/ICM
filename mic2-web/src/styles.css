@@ -3930,3 +3930,24 @@ a:hover{color:#e0e7ed!important}
  background-image:none!important;
  box-shadow:none!important;
 }
+
+
+/* Definitive override: dashboard metric tiles stay transparent in every interaction state */
+.qcHomeMetrics,
+.qcHomeMetrics:hover,
+.qcHomeMetrics:focus,
+.qcHomeMetrics:focus-within{
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+}
+.qcHomeMetrics > .qcHomeMetric,
+.qcHomeMetrics > .qcHomeMetric:hover,
+.qcHomeMetrics > .qcHomeMetric:focus,
+.qcHomeMetrics > .qcHomeMetric:active,
+.qcHomeMetrics > .qcHomeMetric:focus-visible{
+ background:transparent!important;
+ background-color:transparent!important;
+ background-image:none!important;
+ box-shadow:none!important;
+}
