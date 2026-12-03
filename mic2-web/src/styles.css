@@ -2220,3 +2220,6 @@ tr:hover td{background:#182b3b}
  .calendarTop .tableActions{width:100%;}
  .calendarTop .tableActions .primary{width:100%;}
 }
+
+/* Keep notification control centered and exactly the same footprint as menu */
+@media(max-width:600px){.sideActions .notificationBell{width:40px;height:40px;display:grid;place-items:center;flex:0 0 40px;padding:0}.sideActions .menuToggle{width:40px;height:40px;display:grid;place-items:center;flex:0 0 40px;padding:0}}
