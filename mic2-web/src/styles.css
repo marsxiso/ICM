@@ -2988,3 +2988,23 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
  .cyclesArchiveHeader .archiveDateStepper input{width:112px;flex-basis:112px;height:34px;font-size:10px;padding:4px}
  .cyclesArchiveHeader .archiveResetButton{width:28px;height:28px;flex-basis:28px}
 }
+
+
+/* Archive cards: responsible person stays left, date/time sits on the right */
+.cycleOwnerArchived{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding-top:5px}
+.cycleOwnerName{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 auto}
+.cycleOwnerName span{white-space:nowrap;font-size:10px;color:#91a5ba}
+.cycleOwnerName b{font-size:10px;white-space:nowrap;text-align:left}
+.cycleFinishedAt{flex:0 0 auto;margin-left:auto;color:#91a5ba;font-size:10px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cyclesArchiveHeader .archiveDateStepper{align-items:center}
+.cyclesArchiveHeader .archiveDayButton{align-self:center;display:flex;align-items:center;justify-content:center;line-height:0;vertical-align:middle}
+.cyclesArchiveHeader .archiveDayButton:before{display:block;position:relative;top:0;left:0;margin:0!important;transform-origin:center}
+.cyclesArchiveHeader .archiveDayButton.previousDay:before{transform:rotate(-135deg)}
+.cyclesArchiveHeader .archiveDayButton.nextDay:before{transform:rotate(45deg)}
+.cyclesArchiveHeader .archiveDateStepper input{align-self:center;display:block;line-height:normal;vertical-align:middle}
+@media(max-width:600px){
+ .cycleOwnerArchived{gap:5px}
+ .cycleOwnerName{gap:4px}
+ .cycleOwnerName span,.cycleOwnerName b,.cycleFinishedAt{font-size:9px}
+ .cyclesArchiveHeader .archiveDayButton{height:34px}
+}

@@ -426,10 +426,9 @@ function DataTable({page,data,refresh,create,roleCode,employeeId,output,qcInspec
    setArchiveDate([next.getFullYear(),String(next.getMonth()+1).padStart(2,'0'),String(next.getDate()).padStart(2,'0')].join('-'));
   };
   const renderCycle=(r,isArchived=false)=><article className="cycleCard" key={r.id}>
-   {isArchived&&<div className="cycleCardTop"><small className="cycleCardDate">{r.started_at?new Date(r.started_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}</small><span className="recordStatus isDone">Завершена</span></div>}
    <div className="cycleProductLine"><div className="cycleProduct">{r.product_name_snapshot||'Изделие не указано'}</div><span className="cycleInstall">Уст. <b>{r.installation_no??'—'}</b></span><span className="cycleBin">Ящик <b>№{String(r.bin_id).padStart(3,'0')}</b></span>{!isArchived&&<span className="recordStatus isActive">Активна</span>}</div>
    <div className="cycleStats"><div><span>Изготовлено</span><strong>{r.physical_quantity??0} <small>шт.</small></strong></div><div><span>Ожидает ОТК</span><strong>{r.pending_qc??0} <small>шт.</small></strong></div></div>
-   <div className="cycleOwner"><span>Ответственный</span><b>{r.responsible_name||'Не назначен'}</b></div>
+   <div className={'cycleOwner '+(isArchived?'cycleOwnerArchived':'')}><div className="cycleOwnerName"><span>Ответственный</span><b>{r.responsible_name||'Не назначен'}</b></div>{isArchived&&<time className="cycleFinishedAt">{r.started_at?new Date(r.started_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}</time>}</div>
    <div className="cycleCardFoot">{actions(r)}</div>
   </article>;
   return <section className="cyclesPage">
