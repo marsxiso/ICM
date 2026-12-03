@@ -2064,13 +2064,13 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 }
 .loadingScreen{
   background:
-    radial-gradient(ellipse at 50% 42%,rgba(18,122,218,.16),transparent 40%),
-    radial-gradient(ellipse at 85% 5%,rgba(36,111,190,.12),transparent 34%),
-    #081321!important;
+    radial-gradient(ellipse at 50% 42%,rgba(116,132,151,.12),transparent 38%),
+    radial-gradient(ellipse at 85% 5%,rgba(88,103,122,.12),transparent 32%),
+    linear-gradient(160deg,#171b22 0%,#101318 58%,#0d1015 100%)!important;
 }
 .loadingCard{
-  background:linear-gradient(155deg,rgba(23,43,69,.98),rgba(16,30,50,.98))!important;
-  border-color:rgba(69,139,210,.3)!important;
+  background:linear-gradient(155deg,rgba(34,40,49,.98),rgba(22,27,34,.98))!important;
+  border-color:rgba(151,165,183,.2)!important;
 }
 
 /* Mobile checkbox sizing: generic form-input rules must not stretch toggles */
