@@ -1734,15 +1734,22 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   main:has(.flyMobileActions) .flySchedulePanel { display:none!important; }
 }
 
-/* Fix mobile grid row: desktop sticky sidebar must not reserve a viewport-height row */
+/* Mobile page must grow with its content; keep document scrolling natural */
 @media (max-width:900px) {
+  html, body {
+    min-height:100%!important;
+    height:auto!important;
+    overflow-y:auto!important;
+  }
   .layout {
     display:grid!important;
     grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:auto 1fr!important;
+    grid-template-rows:auto auto!important;
     align-content:start!important;
     align-items:start!important;
+    height:auto!important;
     min-height:100dvh!important;
+    overflow:visible!important;
   }
   .layout>.side {
     grid-row:1!important;
