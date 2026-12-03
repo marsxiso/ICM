@@ -1817,3 +1817,19 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 .productionMobileCard>button span{font-size:18px}
 @media(max-width:900px){.qcProductionPage .productionDesktopTable{display:none!important}.qcProductionPage .productionMobileCards{display:grid;grid-template-columns:1fr;gap:10px}.qcProductionHead{align-items:center!important}.qcProductionHead .secondary{min-height:40px;padding:8px 12px}}
 @media(min-width:901px){.qcProductionPage .productionMobileCards{display:none!important}}
+
+/* Compact fly-control inspection form */
+.flyInlineField{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0;color:#a4b8be;font-size:12px}
+.flyInlineField>.formField{flex:0 1 66%;min-width:0;margin:0}
+.flyInlineField>.formField>span:empty{display:none}
+.flySetupButtons{display:flex;gap:8px;margin-left:auto}
+.flySetupButtons button{min-width:44px;padding:9px 14px;border:1px solid #3b5057;border-radius:8px;background:#101c22;color:#edf5f5}
+.flySetupButtons button.active{background:#1768ad;border-color:#2994e6;color:#fff}
+.flyAttentionRow{display:flex;justify-content:flex-end;margin:12px 0}
+.flyAttentionRow .checkField{display:flex;align-items:center;gap:8px;margin:0;text-align:right}
+.flyMeasurementTable{margin:14px 0;border-top:1px solid #30464d}
+.flyMeasurementRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,42%);align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #30464d}
+.flyMeasurementRow b{font-size:12px;color:#dce8e8;line-height:1.35}
+.flyMeasurementRow input{width:100%;min-width:0;background:#101c22;border:1px solid #3b5057;border-radius:8px;padding:10px;color:#edf5f5;outline:none}
+.flyMeasurementRow input:focus{border-color:#83c5b3}
+@media(max-width:600px){.flyInlineField>.formField{flex-basis:68%}.flyMeasurementRow{grid-template-columns:minmax(0,1fr) minmax(105px,40%);gap:8px;padding:11px 0}.flyAttentionRow{margin:10px 0}}
