@@ -156,21 +156,21 @@ function RoleOverview({title,description,metrics,nav,onNavigate,onRefresh}){
  const links=nav.filter(([id])=>id!=='overview');
  const pendingCycles=Number(metrics[0]?.[1]||0), pendingQuantity=Number(metrics[1]?.[1]||0);
  const urgent=pendingCycles>0||pendingQuantity>0;
- const primaryTarget=urgent?'qc':(links.some(([id])=>id==='qc-fly')?'qc-fly':'qc-history');
- const primaryLabel=urgent?'Разобрать очередь ОТК':'Открыть контроль смены';
  const icons={'qc':'✓','qc-history':'◷','qc-fly':'⌁','qc-production':'▣','qc-calendar':'▦','qc-boxes':'▤'};
  return <div className="qcHome">
-  <div className="qcHomeStatusLine"><span className={'qcHomePulse '+(urgent?'attention':'')}></span><b>{urgent?'Требуется внимание':'Очередь контроля свободна'}</b>{urgent&&<span>{pendingCycles} партий · {pendingQuantity.toLocaleString('ru-RU')} деталей</span>}</div>
-  <div className="qcHomeActionStrip">
-   <div className="qcHomeActionHeading"><b>План действий</b><button type="button" className="qcHomeRefresh" onClick={onRefresh}>↻ Обновить</button></div>
-   <button type="button" onClick={()=>onNavigate('qc')}><span className={pendingCycles?'qcHomeTaskDot attention':'qcHomeTaskDot'}></span><b>Очередь ОТК</b><strong>{pendingCycles}</strong><i>↗</i></button>
-   <button type="button" onClick={()=>onNavigate('qc-fly')}><span className="qcHomeTaskDot"></span><b>Летучий контроль</b><i>↗</i></button>
-   <button type="button" onClick={()=>onNavigate('qc-history')}><span className="qcHomeTaskDot"></span><b>История проверок</b><i>↗</i></button>
+  <div className="qcHomeStatusLine">
+   <span className={'qcHomePulse '+(urgent?'attention':'')}></span>
+   <div className="qcHomeStatusCopy"><b>{urgent?'Требуется внимание':'Очередь контроля свободна'}</b>{urgent?<span>{pendingCycles} партий · {pendingQuantity.toLocaleString('ru-RU')} деталей</span>:<small>Текущая очередь ОТК</small>}</div>
+   <button type="button" className="qcHomeRefresh" onClick={onRefresh}>↻ Обновить</button>
   </div>
-  <div className="qcHomeSectionTitle"><h3>Состояние контроля</h3></div>
-  <div className="qcHomeMetrics">{metrics.map(([label,value,note,target],i)=><button type="button" className={'qcHomeMetric metricTone'+i} key={label} onClick={()=>onNavigate(target)}><span className="qcHomeMetricIcon">{['◉','▤','✓','⌁'][i]}</span><span className="qcHomeMetricLabel">{label}</span><b>{value}</b><span className="qcHomeMetricArrow">Открыть ↗</span></button>)}</div>
-  <div className="qcHomeSectionTitle"><h3>Рабочие инструменты</h3></div>
-  <div className="qcHomeLinks">{links.map(([id,ic,label],i)=><button type="button" className={'qcHomeLink '+(i===0?'qcHomeLinkPrimary':'')} key={id} onClick={()=>onNavigate(id)}><span className="qcHomeLinkIcon">{icons[id]||ic}</span><b>{label}</b><i>↗</i></button>)}</div>
+  <section className="qcHomeStatsSection">
+   <div className="qcHomeSectionTitle"><h3>Показатели</h3></div>
+   <div className="qcHomeMetrics">{metrics.map(([label,value,note,target],i)=><article className={'qcHomeMetric metricTone'+i} key={label}><span className="qcHomeMetricIcon">{['◉','▤','✓','⌁'][i]}</span><span className="qcHomeMetricLabel">{label}</span><b>{value}</b></article>)}</div>
+  </section>
+  <section className="qcHomeToolsSection">
+   <div className="qcHomeSectionTitle"><h3>Рабочие разделы</h3></div>
+   <div className="qcHomeLinks">{links.map(([id,ic,label])=><button type="button" className="qcHomeLink" key={id} onClick={()=>onNavigate(id)}><span className="qcHomeLinkIcon">{icons[id]||ic}</span><b>{label}</b><i>›</i></button>)}</div>
+  </section>
  </div>;
 }
 function WorkspaceHero({page,nav,onNavigate}){
