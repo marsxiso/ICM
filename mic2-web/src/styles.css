@@ -2033,8 +2033,8 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   gap:0;
   margin:4px 0 18px;
   padding:0 15px;
-  background:rgba(9,22,30,.38);
-  border:1px solid #30464d;
+  background:linear-gradient(145deg,rgba(20,42,70,.72),rgba(14,29,51,.88));
+  border:1px solid rgba(69,139,210,.38);
   border-radius:12px;
 }
 .settingsEmployee>div{
