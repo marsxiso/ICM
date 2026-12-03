@@ -3623,3 +3623,188 @@ body{background:var(--mic-page)!important;color:var(--mic-text)!important}
  .firstPieceMeasurement{grid-template-columns:minmax(0,1fr) minmax(105px,.72fr);gap:9px;padding:10px 0}
  .firstPieceMeasurement>b{font-size:13px}
 }
+
+/* =========================================================
+   MIC — SINGLE GLOBAL THEME
+   One graphite/slate palette for every page, role and state.
+   ========================================================= */
+:root{
+  color-scheme:dark;
+  --mic-page:#101419;
+  --mic-page-glow:#151f2a;
+  --mic-surface:#1b2835;
+  --mic-surface-raised:#202f3d;
+  --mic-surface-deep:#151f2a;
+  --mic-surface-hover:#263544;
+  --mic-border:#344657;
+  --mic-border-soft:#2a3948;
+  --mic-text:#edf2f6;
+  --mic-muted:#91a2b3;
+  --mic-accent:#9aabbb;
+  --mic-primary:#34485a;
+  --mic-primary-hover:#3a5064;
+  --mic-focus:#91a5b8;
+  --mic-success:#72c6a5;
+  --mic-warning:#e5b86b;
+  --mic-danger:#ef858b;
+}
+html,body,#root{
+  min-height:100%;
+  background:var(--mic-page)!important;
+  color:var(--mic-text)!important;
+  color-scheme:dark!important;
+}
+body{
+  background:var(--mic-page)!important;
+  color:var(--mic-text)!important;
+}
+#root,.layout,main{background:transparent!important;color:var(--mic-text)!important}
+.side{
+  background:#141c25!important;
+  border-color:var(--mic-border-soft)!important;
+  color:var(--mic-text)!important;
+}
+.brand strong,h1,h2,h3,h4,.section,.section strong{color:var(--mic-text)!important}
+.brand small,.sideFoot,p,.muted,.subtle{color:var(--mic-muted)!important}
+.nav{color:#b4c0cb!important;border-color:transparent!important}
+.nav.selected,.nav:hover{
+  background:var(--mic-surface-hover)!important;
+  border-color:var(--mic-border)!important;
+  color:var(--mic-text)!important;
+  box-shadow:inset 3px 0 var(--mic-accent)!important;
+}
+.profile,.metric,.tile,.panel,.cardRecord,.parameterEditor,.measurementInstall,
+.measurementCardItem,.measurementCardSummary,.operatorActiveWork,.operatorNoWork,
+.qcPackCard,.qcCartonStats article,.calendarToolbar,.patternList,.archiveDay,
+.cyclesEmpty,.settingsCard,.settingsEmployee,.pushSetup{
+  background:var(--mic-surface)!important;
+  border:1px solid var(--mic-border)!important;
+  color:var(--mic-text)!important;
+  box-shadow:none!important;
+}
+.tableWrap,.flyScheduleTable,.flySchedulePanel{
+  background:var(--mic-surface-deep)!important;
+  border:1px solid var(--mic-border)!important;
+}
+th{background:var(--mic-surface-raised)!important;color:var(--mic-muted)!important;border-color:var(--mic-border)!important}
+td{color:var(--mic-text)!important;border-color:var(--mic-border-soft)!important}
+tbody tr{background:transparent!important}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)!important}
+tbody tr:hover{background:rgba(145,165,184,.08)!important}
+.empty,.loading,.cyclesEmpty,.qcCartonEmpty{
+  background:var(--mic-surface-deep)!important;
+  border:1px solid var(--mic-border)!important;
+  color:var(--mic-muted)!important;
+}
+button,.primary,.secondary,.smallButton,.menuToggle,.iconButton{
+  font-family:inherit!important;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease!important;
+}
+.primary,.workspaceHeroAction>button,.qcHomeHeroAction button{
+  background:linear-gradient(135deg,var(--mic-primary),#293b4c)!important;
+  border:1px solid #53677a!important;
+  color:var(--mic-text)!important;
+  box-shadow:none!important;
+}
+.primary:hover:not(:disabled),.workspaceHeroAction>button:hover,.qcHomeHeroAction button:hover{
+  background:var(--mic-primary-hover)!important;
+  border-color:#718396!important;
+}
+.secondary,.smallButton,.menuToggle,.iconButton,.qcHomeSecondaryAction{
+  background:#202d3a!important;
+  border:1px solid #3b4d5e!important;
+  color:#dce4eb!important;
+}
+.secondary:hover:not(:disabled),.smallButton:hover:not(:disabled),.menuToggle:hover,.iconButton:hover{
+  background:#2a3a49!important;border-color:#65788a!important;
+}
+input,select,textarea,.formField input,.formField select,.formField textarea,.inlineField{
+  background:#111b25!important;
+  border:1px solid var(--mic-border)!important;
+  color:var(--mic-text)!important;
+}
+input:focus,select:focus,textarea:focus,.formField input:focus,.formField select:focus,.formField textarea:focus{
+  border-color:#718396!important;
+  box-shadow:0 0 0 3px rgba(145,165,184,.14)!important;
+  outline:0!important;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{
+  outline:2px solid var(--mic-focus)!important;outline-offset:2px!important;
+}
+.modalShade{background:rgba(5,9,14,.82)!important;backdrop-filter:blur(5px)!important}
+.modalCard,.loginCard{
+  background:var(--mic-surface)!important;
+  border:1px solid var(--mic-border)!important;
+  color:var(--mic-text)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.4)!important;
+}
+.modalHead,.modalFoot,.modalActions{border-color:var(--mic-border-soft)!important}
+.status{background:#263544!important;border-color:#435465!important;color:var(--mic-text)!important}
+.status.active{background:#183c38!important;border-color:#2d7462!important;color:#91dfc1!important}
+.status.warning,.status.draft{background:#443922!important;border-color:#80633a!important;color:#f1ce8e!important}
+.status.missed{background:#482a35!important;border-color:#7c4657!important;color:#f2a9b5!important}
+.error,.modalError{color:#ff9da5!important}
+.banner.error,.error.banner{background:#38272c!important;border:1px solid #754b55!important}
+.calendarDay,.calendarToolbar,.calendarTop,.calendarViews button{
+  background:var(--mic-surface-deep)!important;
+  border-color:var(--mic-border)!important;color:var(--mic-text)!important;
+}
+.calendarViews button.active,.calendarDay[aria-selected="true"]{
+  background:var(--mic-surface-hover)!important;border-color:#647789!important;
+}
+hr,.flyMobileDivider{border-color:var(--mic-border-soft)!important;background-color:var(--mic-border-soft)!important}
+a{color:#b2c0cd!important}
+a:hover{color:#e0e7ed!important}
+
+/* Loading is not a separate design: it uses the exact same surfaces. */
+.loadingScreen,.loadingScreen.loadingOverlay{
+  position:fixed!important;inset:0!important;
+  width:100%!important;min-height:100vh!important;min-height:100dvh!important;
+  height:100vh!important;height:100dvh!important;
+  display:grid!important;place-items:center!important;
+  padding:20px!important;z-index:100000!important;
+  background:var(--mic-page)!important;
+  color:var(--mic-text)!important;
+}
+.loadingScreen:before,.loadingScreen:after{display:none!important}
+.loadingCard,.loadingScreen.loadingOverlay .loadingCard{
+  width:min(390px,100%)!important;
+  background:var(--mic-surface)!important;
+  border:1px solid var(--mic-border)!important;
+  border-radius:16px!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.38)!important;
+}
+.loadingBrand{color:var(--mic-muted)!important}
+.loadingLogo{filter:none!important}
+.loadingOrbit,.loadingScreen.loadingOverlay .loadingOrbit{
+  border-color:rgba(145,162,179,.2)!important;
+  border-top-color:var(--mic-accent)!important;
+  border-right-color:rgba(145,162,179,.55)!important;
+}
+.loadingOrbit:before,.loadingScreen.loadingOverlay .loadingOrbit:before{
+  border-color:rgba(145,162,179,.2)!important;
+}
+.loadingOrbit i,.loadingScreen.loadingOverlay .loadingOrbit i{
+  background:#c2ceda!important;
+  box-shadow:0 0 10px rgba(145,162,179,.35)!important;
+}
+.loadingOrbit b{background:#aab8c7!important}
+.loadingCard p,.loadingScreen.loadingOverlay .loadingCard p{color:var(--mic-text)!important}
+.loadingCard small,.loadingScreen.loadingOverlay .loadingCard small{color:var(--mic-muted)!important}
+.loadingProgress{
+  background:var(--mic-surface)!important;
+  border-color:var(--mic-border)!important;
+  color:var(--mic-muted)!important;
+}
+.loadingProgressSpinner{
+  border-color:rgba(145,162,179,.22)!important;
+  border-top-color:var(--mic-accent)!important;
+  border-right-color:var(--mic-accent)!important;
+}
+@media(max-width:900px){
+  .side{background:#141c25!important}
+  .panel,.cardRecord,.parameterEditor,.measurementInstall,.metric,.tile,.tableWrap,
+  [class*="Panel"],[class*="panel"],[class*="Card"],[class*="card"],[class*="Metric"],[class*="metric"]{
+    border-radius:13px!important;
+  }
+}
