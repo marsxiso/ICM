@@ -1055,11 +1055,19 @@ app.post('/api/qc/defects/:id/decisions', authenticate, requirePermission('qc:de
   const prior=await c.query('SELECT COALESCE(SUM(decided_quantity),0)::int AS quantity FROM mic2.defect_decisions WHERE defect_id=$1',[defectId]);
   const remaining=d.rows[0].confirmed_quantity-prior.rows[0].quantity;
   if(quantity>remaining)throw Object.assign(new Error(`Для решения осталось ${remaining} деталей`),{status:409});
-  const m={...map[decisionType],from:d.rows[0].source_bucket||'production_pending_qc'};
+  const sourceBucket=d.rows[0].source_bucket||'production_pending_qc';
+  const isolated=await c.query("SELECT COALESCE(SUM(CASE WHEN movement_type='in' THEN quantity WHEN movement_type IN ('out','return_to_production') THEN -quantity ELSE 0 END),0)::int AS quantity FROM mic2.isolator_movements WHERE defect_id=$1",[defectId]);
+  const legacyIsolated=isolated.rows[0].quantity>=quantity;
+  const fromBucket=legacyIsolated?'isolator_external':sourceBucket;
+  const m={...map[decisionType],from:fromBucket};
   const decision=await c.query('INSERT INTO mic2.defect_decisions(defect_id,decision_type,decided_quantity,decision_by,note) VALUES($1,$2,$3,$4,$5) RETURNING id',[defectId,decisionType,quantity,req.employee.id,note||null]);
-  await c.query('INSERT INTO mic2.cycle_quantity_movements(cycle_id,movement_type,from_bucket,to_bucket,quantity,defect_id,entered_by,note) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[d.rows[0].cycle_id,m.movement,m.from,m.to,quantity,defectId,req.employee.id,note||m.disposition]);
+  // Older QC inspections already moved defects into the isolator. Reuse that stock instead of moving it twice.
+  if(!(legacyIsolated&&decisionType==='isolator')){
+   await c.query('INSERT INTO mic2.cycle_quantity_movements(cycle_id,movement_type,from_bucket,to_bucket,quantity,defect_id,entered_by,note) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[d.rows[0].cycle_id,m.movement,m.from,m.to,quantity,defectId,req.employee.id,note||m.disposition]);
+  }
   await c.query('INSERT INTO mic2.defect_dispositions(defect_id,decision_id,disposition_type,quantity,performed_by,confirmed_by,note) VALUES($1,$2,$3,$4,$5,$5,$6)',[defectId,decision.rows[0].id,m.disposition,quantity,req.employee.id,note||null]);
-  if(decisionType==='isolator')await c.query("INSERT INTO mic2.isolator_movements(defect_id,movement_type,quantity,confirmed_by,note) VALUES($1,'in',$2,$3,$4)",[defectId,quantity,req.employee.id,note||null]);
+  if(decisionType==='isolator'&&!legacyIsolated)await c.query("INSERT INTO mic2.isolator_movements(defect_id,movement_type,quantity,confirmed_by,note) VALUES($1,'in',$2,$3,$4)",[defectId,quantity,req.employee.id,note||null]);
+  if(legacyIsolated&&decisionType!=='isolator')await c.query("INSERT INTO mic2.isolator_movements(defect_id,movement_type,quantity,confirmed_by,note) VALUES($1,'out',$2,$3,$4)",[defectId,quantity,req.employee.id,note||m.disposition]);
   if(decisionType==='rework')await c.query('INSERT INTO mic2.rework_records(defect_id,quantity_sent,note) VALUES($1,$2,$3)',[defectId,quantity,note||null]);
   const total=prior.rows[0].quantity+quantity,newStatus=total>=d.rows[0].confirmed_quantity?'resolved':'active';
   await c.query("UPDATE mic2.defects SET defect_status=$2,closed_at=CASE WHEN $2='resolved' THEN now() ELSE NULL END WHERE id=$1",[defectId,newStatus]);
@@ -1250,18 +1258,7 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
         VALUES($1,$2,$3,$4,'active',$5) RETURNING id,confirmed_quantity,defect_description,defect_status
       `,[cycleId,req.employee.id,defective,description,sourceBucket]);
       defect=d.rows[0];
-      await c.query(`
-        INSERT INTO mic2.cycle_quantity_movements(cycle_id,movement_type,from_bucket,to_bucket,quantity,defect_id,entered_by,note)
-        VALUES($1,'qc_to_isolator',$6,'isolator_external',$2,$3,$4,$5)
-      `,[cycleId,defective,defect.id,req.employee.id,'Дефектные детали перемещены в изолятор после приёмки ОТК',sourceBucket]);
-      await c.query(`
-        INSERT INTO mic2.isolator_movements(defect_id,movement_type,quantity,confirmed_by,note)
-        VALUES($1,'in',$2,$3,$4)
-      `,[defect.id,defective,req.employee.id,'Поступление в изолятор по итогам приёмки ОТК']);
-      await c.query(`
-        INSERT INTO mic2.defect_dispositions(defect_id,disposition_type,quantity,performed_by,confirmed_by,note)
-        VALUES($1,'isolator_in',$2,$3,$3,$4)
-      `,[defect.id,defective,req.employee.id,'Автоматическое помещение в изолятор при приёмке ОТК']);
+      // Defect registration reserves the quantity for a decision; physical movement happens only after "Зафиксировать" in the defect decisions page.
     }
     if(good>0){
       await c.query(`
