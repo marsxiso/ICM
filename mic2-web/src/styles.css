@@ -2857,3 +2857,25 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
 .archiveClear{align-self:flex-end;background:transparent;border:0;color:#83bdf3;font-size:11px;padding:2px 0}
 .cyclesEmpty{padding:24px;border:1px dashed #354151;border-radius:12px;background:#151e2a}
 @media(max-width:600px){.cyclesPage{gap:11px}.cyclesToolbar,.cyclesArchiveHead{align-items:flex-start}.cyclesToolbar h2,.cyclesArchiveHead h2{font-size:15px}.cycleCard{padding:13px;gap:10px;border-radius:13px}.cycleProduct{font-size:15px}.cycleStats strong{font-size:21px}.cycleCardFoot .secondary{font-size:10px;padding:7px 9px}.archiveDateFilter{align-items:flex-start;flex-direction:column;gap:5px}.archiveDateFilter input{max-width:100%;width:145px}.archiveGrid{padding:9px}}
+
+
+/* Compact production archive day navigation and keep installation beside product */
+.cycleProductLine{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;min-width:0}
+.cycleProductLine .cycleProduct{min-width:0}
+.cycleInstall{flex:0 0 auto;color:#91a5bd;font-size:10px;white-space:nowrap}
+.cycleInstall b{color:#eaf1f8;font-weight:700}
+.archiveDateControls{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.archiveDateCaption{font-size:10px;color:#aab8c8}
+.archiveDateStepper{display:flex;align-items:center;gap:4px}
+.archiveDateStepper input{width:142px;min-width:0;background:#182434;border:1px solid #39485c;border-radius:8px;padding:8px 7px;color:#edf4ff;font:inherit;font-size:12px;color-scheme:dark}
+.archiveDayButton,.archiveResetButton{width:31px;height:34px;display:grid;place-items:center;border:1px solid #39485c;border-radius:8px;background:#1a2939;color:#dce8f5;font-size:20px;line-height:1;padding:0}
+.archiveResetButton{width:26px;height:26px;margin-left:1px;border:0;background:#263444;color:#aebdd0;font-size:19px}
+.archiveDayButton:active,.archiveResetButton:active{background:#34516b}
+@media(max-width:600px){
+ .cyclesArchiveHead{align-items:flex-start!important;gap:8px}
+ .archiveDateControls{align-items:flex-end}
+ .archiveDateStepper input{width:132px}
+ .cycleProductLine{gap:4px 9px}
+ .cycleProductLine .cycleProduct{font-size:14px}
+ .cycleInstall{font-size:9px}
+}
