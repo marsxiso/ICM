@@ -4165,3 +4165,44 @@ button:focus-visible,[role="button"]:focus-visible{
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* Typography correction: lighter weights and clearer reading rhythm */
+html,body,#root,button,input,select,textarea{
+ font-weight:400!important;
+ letter-spacing:normal!important;
+}
+h1,h2,h3,h4,.pageTitle,.workspaceTitle{
+ font-weight:600!important;
+ letter-spacing:-.025em!important;
+}
+b,strong,th,.nav,.primary,.secondary,.smallButton{
+ font-weight:600!important;
+}
+p,small,label,.muted,.eyebrow,.qcOpsHero p,.qcOpsSection p,
+.qcOpsSummaryGrid>button>span,.qcOpsRowMain>span,.qcOpsEvent small,
+.qcOpsMiniStats span,.qcOpsUnread,.qcOpsTag{
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+.qcOpsHero h2,.qcOpsSection h3,.qcOpsSummary h3{
+ font-weight:600!important;
+ letter-spacing:-.02em!important;
+}
+.qcOpsSummaryGrid>button>b,.qcOpsMiniStats b,.qcOpsQty>b{
+ font-weight:600!important;
+}
+.qcOpsHero p,.qcOpsSection p,.qcOpsSummaryGrid>button>span,
+.qcOpsRowMain>span,.qcOpsEvent small,.qcOpsMiniStats span{
+ font-size:12px!important;
+ line-height:1.45!important;
+}
+.qcOpsHero h2{font-size:20px!important}
+.qcOpsSection h3{font-size:16px!important}
+.qcOpsSummaryGrid>button>b{font-size:22px!important}
+@media(max-width:700px){
+ .qcOpsHero p,.qcOpsSection p,.qcOpsSummaryGrid>button>span,
+ .qcOpsRowMain>span,.qcOpsEvent small,.qcOpsMiniStats span{
+  font-size:12px!important;
+ }
+}
