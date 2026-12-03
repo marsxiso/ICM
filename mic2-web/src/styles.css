@@ -1529,3 +1529,48 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
  .firstPieceRow{align-items:stretch;flex-direction:column}
  .firstPieceRow button{width:100%}
 }
+
+/* Mobile layout override: navigation becomes a full-width top bar, never a side column */
+@media (max-width: 900px) {
+  html, body, #root { width:100%; min-width:0; overflow-x:hidden; }
+  .layout { display:grid!important; grid-template-columns:minmax(0,1fr)!important; width:100%; min-width:0; }
+  .side {
+    position:relative!important; inset:auto!important; width:100%!important;
+    height:auto!important; min-height:0!important; max-height:none!important;
+    overflow:visible!important; display:flex!important; flex-direction:column!important;
+    padding:12px 14px!important; border:0!important;
+    border-bottom:1px solid #263b59!important;
+  }
+  .sideTop { width:100%!important; min-width:0!important; display:flex!important; align-items:center!important; justify-content:space-between!important; }
+  .brand { margin:0!important; flex:0 0 auto!important; }
+  .menuToggle { display:block!important; flex:0 0 auto!important; }
+  .side:not(.menuOpen) .nav,
+  .side:not(.menuOpen) .sideDivider { display:none!important; }
+  .side.menuOpen .nav { display:flex!important; width:100%!important; margin:4px 0!important; }
+  .side.menuOpen .sideDivider { display:block!important; }
+  main { width:100%!important; min-width:0!important; max-width:100%!important; padding:18px 14px 32px!important; overflow-x:hidden; }
+  main>header { width:100%!important; min-width:0!important; margin:0 0 18px!important; }
+  .workspaceHero,.firstPiecePanel,.flySchedulePanel,.panel,.settingsPage { width:100%!important; max-width:100%!important; min-width:0!important; }
+  .workspaceHero { display:flex!important; flex-direction:column!important; gap:16px!important; padding:17px!important; }
+  .workspaceHero>* { min-width:0!important; max-width:100%!important; }
+  .workspaceHero .quickJump,.workspaceHero .heroQuick,.workspaceHero .quickPanel { width:100%!important; max-width:100%!important; }
+  .flyPageToolbar { display:flex!important; flex-wrap:wrap!important; gap:10px!important; align-items:flex-start!important; }
+  .flyPageToolbar>div:first-child { width:100%!important; }
+  .flyPageToolbar .tableActions { width:100%!important; justify-content:flex-end!important; }
+  .firstPieceRow { align-items:stretch!important; flex-direction:column!important; }
+  .firstPieceRow button { width:100%!important; }
+  .tableWrap { max-width:100%!important; }
+}
+@media (max-width: 600px) {
+  main { padding:15px 11px 26px!important; }
+  h1 { font-size:21px!important; line-height:1.2!important; }
+  .workspaceHero { border-radius:13px!important; }
+  .workspaceHero h2,.workspaceHero h3 { overflow-wrap:anywhere; }
+  .section { gap:10px; align-items:flex-start; flex-wrap:wrap; }
+  .section>div { min-width:0; }
+  .metrics,.tiles { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .settingsGrid { grid-template-columns:minmax(0,1fr)!important; }
+  .modalShade { padding:10px!important; }
+  .modalCard { width:100%!important; max-height:94dvh!important; padding:15px!important; }
+  .tableActions button { min-height:38px; }
+}
