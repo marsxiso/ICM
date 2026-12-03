@@ -1380,7 +1380,10 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
         CASE WHEN $2='rework_pending_qc' THEN 0 ELSE COALESCE((SELECT SUM(confirmed_quantity) FROM mic2.defects WHERE cycle_id=$1 AND defect_status IN ('awaiting_decision','active')),0)::int END AS reserved
     `,[cycleId,sourceBucket]);
     const available=Math.max(0,balances.rows[0].pending-balances.rows[0].reserved);
-    if(good+defective>available)throw Object.assign(new Error(`Для контроля доступно только ${available} деталей`),{status:409});
+    // Первую деталь контролёр проверяет до регистрации выпуска оператором.
+    // Это контрольный образец, поэтому при нулевом остатке не блокируем проверку и не создаём движение складского количества.
+    const checkable=Math.max(available,inspectionType==='first_piece'?1:0);
+    if(good+defective>checkable)throw Object.assign(new Error(`Для контроля доступно только ${available} деталей`),{status:409});
     const inspection=await c.query(`
       INSERT INTO mic2.qc_inspections(cycle_id,controller_id,inspection_type,card_id,completed_at,comment)
       VALUES($1,$2,$5,$3,now(),$4) RETURNING id
@@ -1400,7 +1403,7 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
       defect=d.rows[0];
       // Defect registration reserves the quantity for a decision; physical movement happens only after "Зафиксировать" in the defect decisions page.
     }
-    if(good>0){
+    if(good>0&&(balances.rows[0].pending-balances.rows[0].reserved)>=good){
       await c.query(`
         INSERT INTO mic2.cycle_quantity_movements(cycle_id,movement_type,from_bucket,to_bucket,quantity,entered_by,note)
         VALUES($1,'qc_good',$5,'good_unboxed',$2,$3,$4)
