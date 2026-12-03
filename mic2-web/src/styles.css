@@ -4206,3 +4206,37 @@ p,small,label,.muted,.eyebrow,.qcOpsHero p,.qcOpsSection p,
   font-size:12px!important;
  }
 }
+
+
+/* Readability pass: restrained weights, softer contrast hierarchy */
+:root{
+ --mic-text:#e8edf2;
+ --mic-muted:#b3bfca;
+}
+html,body,#root,button,input,select,textarea{
+ font-weight:400!important;
+}
+h1,h2,h3,h4,.pageTitle,.workspaceTitle,
+.qcOpsHero h2,.qcOpsSection h3,.qcOpsSummary h3{
+ font-weight:550!important;
+ letter-spacing:-.018em!important;
+}
+b,strong,th,.nav,.primary,.secondary,.smallButton{
+ font-weight:500!important;
+}
+.qcOpsSummaryGrid>button>b,.qcOpsMiniStats b,.qcOpsQty>b{
+ font-weight:550!important;
+}
+.qcOpsHero .eyebrow,.qcOpsEyebrow,.eyebrow{
+ font-weight:500!important;
+ letter-spacing:.045em!important;
+}
+.qcOpsHero p,.qcOpsSection p,.qcOpsSummaryGrid>button>span,
+.qcOpsRowMain>span,.qcOpsEvent small,.qcOpsMiniStats span,
+.qcOpsTag,.qcOpsUnread,small,.muted,label{
+ color:var(--mic-muted)!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+.qcOpsSummaryGrid>button>b{font-size:21px!important}
+.qcOpsSummaryGrid>button>span{font-size:12px!important;line-height:1.45!important}
