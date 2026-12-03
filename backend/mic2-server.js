@@ -727,12 +727,12 @@ app.get('/api/qc/fly-control/:id', authenticate, requirePermission('qc:fly:read'
 });
 
 app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'), async(req,res,next)=>{
- const b=req.body||{},cycleId=Number(b.cycle_id),sample=Number(b.sample_quantity),installationNoInput=b.installation_no==null?null:Number(b.installation_no),
+ const b=req.body||{},cycleId=Number(b.cycle_id),sample=Number(b.sample_quantity),
   defectQty=Number(b.defect_quantity||0),result=String(b.inspection_result||''),
   description=typeof b.defect_description==='string'?b.defect_description.trim():'',
   actionRequired=Boolean(b.action_required),comment=typeof b.comment==='string'?b.comment.trim():'';
  const measurements=Array.isArray(b.measurements)?b.measurements:[];
- if(!Number.isSafeInteger(cycleId)||cycleId<1||(installationNo!==null&&(!Number.isSafeInteger(installationNo)||installationNo<1))||!Number.isSafeInteger(sample)||sample<1||
+ if(!Number.isSafeInteger(cycleId)||cycleId<1||!Number.isSafeInteger(sample)||sample<1||
   !Number.isSafeInteger(defectQty)||defectQty<0||defectQty>sample||
   !['pass','fail','observation'].includes(result)||
   (result==='fail'&&(defectQty<1||!description))||
