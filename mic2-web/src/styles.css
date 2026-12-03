@@ -3330,7 +3330,7 @@ option{background:#182434!important;color:var(--app-text)!important}
 .panel,.cardRecord,.parameterEditor,.measurementInstall,.metric,.tile,.tableWrap,
 .loginCard,.modalCard,.measurementCardItem,.measurementCardSummary,
 [class*="Panel"],[class*="panel"],[class*="Card"],[class*="card"],[class*="Metric"],[class*="metric"]{
- background-color:var(--app-surface-raised)!important;border-color:var(--app-border)!important;
+ background:var(--app-surface-raised)!important;border-color:var(--app-border)!important;
  box-shadow:0 8px 24px #050b1426!important
 }
 .tile:hover,.metricClickable:hover,.measurementCardSummary:hover,[class*="Card"]:hover{
