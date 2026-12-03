@@ -2738,3 +2738,80 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
   color:#f0f1f3!important;
   -webkit-text-fill-color:#f0f1f3!important;
 }
+
+/* Mobile record hierarchy for production batches and other master-data lists */
+.dataTableMobile{display:none}
+@media(max-width:600px){
+  .dataTableDesktop{display:none!important}
+  .dataTableMobile{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;width:100%!important;min-width:0!important;
+  }
+  .recordCard{
+    min-width:0!important;width:100%!important;box-sizing:border-box!important;
+    padding:14px!important;border-radius:16px!important;
+    border:1px solid rgba(148,160,177,.17)!important;
+    background:linear-gradient(145deg,#222832 0%,#191e26 100%)!important;
+    box-shadow:0 7px 20px rgba(0,0,0,.15)!important;
+  }
+  .recordCardHead{
+    display:flex!important;align-items:center!important;gap:9px!important;
+    min-width:0!important;padding-bottom:11px!important;
+    border-bottom:1px solid rgba(148,160,177,.13)!important;
+  }
+  .recordCardHead>strong{font-size:14px!important;color:#edf0f3!important;min-width:0!important}
+  .recordEyebrow{
+    color:#9ca8b7!important;font-size:9px!important;font-weight:700!important;
+    letter-spacing:.09em!important;
+  }
+  .recordCardHead>.recordEyebrow{margin-right:auto!important}
+  .recordCardHead>.recordStatus{margin-left:auto!important}
+  .recordStatus{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;padding:5px 9px!important;border-radius:999px!important;
+    font-size:10px!important;font-weight:650!important;white-space:nowrap!important;
+  }
+  .recordStatus.isActive{background:rgba(107,145,124,.16)!important;color:#b8d0c0!important;border:1px solid rgba(126,165,143,.22)!important}
+  .recordStatus.isDone{background:rgba(143,151,164,.13)!important;color:#c1c7d0!important;border:1px solid rgba(143,151,164,.18)!important}
+  .recordProduct{
+    padding:13px 0 12px!important;color:#f0f2f5!important;
+    font-size:15px!important;font-weight:650!important;line-height:1.4!important;
+    overflow-wrap:anywhere!important;
+  }
+  .recordStats{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;margin:0 0 12px!important;
+  }
+  .recordStats>div{
+    display:flex!important;flex-direction:column!important;gap:6px!important;
+    min-width:0!important;padding:11px!important;border-radius:12px!important;
+    background:rgba(11,15,21,.34)!important;border:1px solid rgba(148,160,177,.11)!important;
+  }
+  .recordStats span,.recordOwner>span,.recordDetail>span{
+    color:#9da8b6!important;font-size:10px!important;font-weight:550!important;
+    line-height:1.35!important;
+  }
+  .recordStats strong{color:#eef0f3!important;font-size:19px!important;font-weight:650!important;line-height:1.1!important}
+  .recordStats strong small{font-size:10px!important;color:#aab4c1!important;font-weight:500!important}
+  .recordOwner{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:10px!important;padding-top:10px!important;border-top:1px solid rgba(148,160,177,.11)!important;
+  }
+  .recordOwner strong{min-width:0!important;text-align:right!important;color:#dce1e7!important;font-size:11px!important;font-weight:550!important;overflow-wrap:anywhere!important}
+  .recordActions{display:flex!important;gap:8px!important;margin-top:12px!important}
+  .recordActions button{width:100%!important;min-height:40px!important}
+  .recordDetails{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding-top:4px!important}
+  .recordDetail{
+    display:grid!important;grid-template-columns:minmax(92px,36%) minmax(0,1fr)!important;
+    gap:10px!important;align-items:start!important;padding:9px 0!important;
+    border-bottom:1px solid rgba(148,160,177,.09)!important;
+  }
+  .recordDetail:last-child{border-bottom:0!important}
+  .recordDetail strong{
+    min-width:0!important;color:#e3e7ec!important;font-size:11px!important;
+    font-weight:550!important;line-height:1.4!important;text-align:left!important;
+    overflow-wrap:anywhere!important;
+  }
+  .section{align-items:flex-start!important;gap:10px!important}
+  .section>.tableActions{flex-wrap:wrap!important;justify-content:flex-end!important}
+}
