@@ -146,11 +146,37 @@ function CardsTable({data,refresh,create,activate}){
 }
 function InspectionHistory({data,refresh}){
  const rows=(data.inspections||[]).filter(r=>!['first_piece','fly_control'].includes(r.inspection_type));
- function renderTable(items){
-  return items.length?<div className="tableWrap"><table><thead><tr><th>Дата проверки</th><th>Контейнер</th><th>Изделие</th><th>Контролёр</th><th>Тип</th><th>Замеры</th><th>Комментарий</th></tr></thead><tbody>{items.map(r=><tr key={r.id}><td>{new Date(r.started_at).toLocaleString('ru-RU')}</td><td>№ {r.bin_id}</td><td>{r.product_name_snapshot}</td><td>{r.controller_name}</td><td>{({scheduled_round:'Итоговая приёмка ОТК',defect_recheck:'Повторная',rework_acceptance:'После доработки',isolator_return:'Возврат из изолятора'}[r.inspection_type]||r.inspection_type)}</td><td>{r.measured_parameters??0}</td><td>{r.comment||'—'}</td></tr>)}</tbody></table></div>:<div className="empty">Записей по контролю готовой продукции нет.</div>;
- }
- return <><div className="section"><div><h2>Контроль готовой продукции</h2><p>Здесь отображаются результаты итоговой приёмки ОТК. Первичная проверка и летучий контроль находятся в разделе «Летучий контроль».</p></div><button className="secondary" onClick={refresh}>Обновить ↻</button></div>{renderTable(rows)}</>;
+ const [dateFrom,setDateFrom]=useState(''),[dateTo,setDateTo]=useState(''),[selected,setSelected]=useState(null);
+ const typeLabel={scheduled_round:'Итоговая приёмка',defect_recheck:'Повторная проверка',rework_acceptance:'Приёмка после доработки',isolator_return:'Возврат из изолятора'};
+ const fmtDate=v=>v?new Date(v).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+ const filtered=rows.filter(r=>{const day=String(r.started_at||'').slice(0,10);return (!dateFrom||day>=dateFrom)&&(!dateTo||day<=dateTo);}).sort((a,b)=>new Date(b.started_at)-new Date(a.started_at));
+ const detailRows=selected?[
+  ['Дата проверки',fmtDate(selected.started_at)],
+  ['Контейнер',selected.bin_id?'№ '+selected.bin_id:'—'],
+  ['Изделие',selected.product_name_snapshot||'—'],
+  ['Контролёр',selected.controller_name||'—'],
+  ['Тип проверки',typeLabel[selected.inspection_type]||selected.inspection_type||'—'],
+  ['Количество замеров',selected.measured_parameters??0],
+  ['Принято, шт.',selected.accepted_count??null],
+  ['Отклонено, шт.',selected.rejected_count??null],
+  ['Комментарий',selected.comment||'—']
+ ].filter(x=>x[1]!==null):[];
+ return <>
+  <div className="section"><div><h2>История проверок ОТК</h2><p>{filtered.length} записей</p></div><button className="secondary" onClick={refresh}>Обновить ↻</button></div>
+  <div className="historyFilters">
+   <label className="historyDateField">С даты<input type="date" value={dateFrom} max={dateTo||undefined} onChange={e=>setDateFrom(e.target.value)}/></label>
+   <label className="historyDateField">По дату<input type="date" value={dateTo} min={dateFrom||undefined} onChange={e=>setDateTo(e.target.value)}/></label>
+   <button type="button" className="secondary historyReset" disabled={!dateFrom&&!dateTo} onClick={()=>{setDateFrom('');setDateTo('');}}>Сбросить</button>
+  </div>
+  {filtered.length?<div className="inspectionHistoryList">{filtered.map(r=><button type="button" className="inspectionHistoryCard" key={r.id} onClick={()=>setSelected(r)}>
+   <span className="inspectionHistoryMain"><b>{r.product_name_snapshot||'Изделие'}</b><small>{fmtDate(r.started_at)}</small></span>
+   <span className="inspectionHistoryMeta"><span>Контейнер: {r.bin_id?'№ '+r.bin_id:'—'}</span><span>{typeLabel[r.inspection_type]||r.inspection_type||'Проверка'}</span><span>Контролёр: {r.controller_name||'—'}</span></span>
+   <span className="inspectionHistoryMeasures">{r.measured_parameters??0} замеров</span><span className="inspectionHistoryArrow">›</span>
+  </button>)}</div>:<div className="empty">{rows.length?'За выбранный период записей нет.':'Записей по контролю готовой продукции нет.'}</div>}
+  {selected&&<div className="modalShade" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null);}}><div className="modalCard inspectionDetailModal"><div className="modalHead"><h2>Подробности проверки</h2><button type="button" className="secondary" onClick={()=>setSelected(null)}>Закрыть</button></div><div className="inspectionDetailRows">{detailRows.map(([label,value])=><div className="inspectionDetailRow" key={label}><span>{label}</span><b>{value}</b></div>)}</div></div></div>}
+ </>;
 }
+
 function RoleLinks({nav,onNavigate}){return <><div className="section"><div><h2>Рабочие разделы</h2></div></div><div className="tiles">{nav.filter(([id])=>id!=='overview').map(([id,ic,label])=><button className="tile" key={id} type="button" onClick={()=>onNavigate(id)}><i>{ic}</i><b>{label}</b></button>)}</div></>;}
 function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
  const pending=ops?.pending||[],fly=ops?.fly||[],isolator=ops?.isolator||[],rework=ops?.rework||[],packable=ops?.packable||[],history=ops?.history||[];
