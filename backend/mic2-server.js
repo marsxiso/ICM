@@ -676,9 +676,12 @@ app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), a
     f.id AS fly_event_id,f.inspection_result,f.defect_quantity,qc.full_name AS controller_name
     FROM mic2.qc_fly_control_schedule_events se JOIN mic2.production_cycles c ON c.id=se.cycle_id
     JOIN mic2.employees op ON op.id=c.responsible_employee_id
+    LEFT JOIN mic2.qc_control_schedules cs ON cs.product_id=c.product_id
+    LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=c.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
     LEFT JOIN mic2.qc_inspections i ON i.id=se.completed_inspection_id LEFT JOIN mic2.employees qc ON qc.id=i.controller_id
     LEFT JOIN mic2.qc_fly_control_events f ON f.inspection_id=i.id
     WHERE se.scheduled_for::date=CURRENT_DATE AND (c.cycle_status='active' OR se.status IN ('missed','completed'))
+     AND (NOT COALESCE(cs.first_piece_required,TRUE) OR (fp.completed_at IS NOT NULL AND se.scheduled_for>=fp.completed_at+interval '3 hours'))
     ORDER BY se.scheduled_for ASC,c.bin_id`),
    pool.query(`SELECT j.id,j.action,j.details,j.created_at,se.scheduled_for,se.cycle_id,c.bin_id,c.product_name_snapshot,e.full_name AS actor_name
     FROM mic2.qc_fly_control_journal j JOIN mic2.qc_fly_control_schedule_events se ON se.id=j.schedule_event_id
