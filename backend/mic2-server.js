@@ -1687,6 +1687,16 @@ app.post('/api/materials', authenticate, requirePermission('materials:write'), a
   }catch(e){await client.query('ROLLBACK').catch(()=>{});next(e);}finally{client.release();}
 });
 
+app.post('/api/materials/documents/:documentId/check', authenticate, requirePermission('materials:inspect'), async(req,res,next)=>{
+  try{
+    const id=Number(req.params.documentId);
+    if(!Number.isSafeInteger(id)||id<1)return res.status(400).json({ok:false,message:'Некорректный документ'});
+    const r=await pool.query(`UPDATE mic2.incoming_material_documents SET checked=$2,checked_by=$3,checked_at=CASE WHEN $2 THEN now() ELSE NULL END WHERE id=$1 RETURNING id,checked`,[id,req.body?.checked===true,req.employee.id]);
+    if(!r.rowCount)return res.status(404).json({ok:false,message:'Документ не найден'});
+    res.json({ok:true,document:r.rows[0]});
+  }catch(e){next(e);}
+});
+
 app.post('/api/materials/items/:itemId/inspect', authenticate, requirePermission('materials:inspect'), async(req,res,next)=>{
   const b=req.body||{}, itemId=Number(req.params.itemId), qty=Number(b.checked_quantity);
   const decision=b.decision;
