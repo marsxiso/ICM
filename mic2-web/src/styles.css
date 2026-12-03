@@ -1973,3 +1973,8 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 
 
 .pageHeaderTitle{display:flex;align-items:center;gap:14px;min-width:0}.productionHeaderCount{color:#91a9c7;font-size:13px;font-weight:600;white-space:nowrap}.pageHeaderTitle h1{margin:0}@media(max-width:520px){.pageHeaderTitle{gap:10px;flex-wrap:wrap}.productionHeaderCount{font-size:12px}}
+
+/* Production status aligned to the far edge and readable on mobile */
+.pageHeaderTitle{width:100%;}
+.productionHeaderCount{margin-left:auto;font-size:16px;font-weight:650;color:#b4c9e6;}
+@media(max-width:520px){.pageHeaderTitle{flex-wrap:nowrap;gap:8px}.productionHeaderCount{font-size:15px;}}
