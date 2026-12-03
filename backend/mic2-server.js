@@ -558,7 +558,7 @@ app.get('/api/qc/my-shifts', authenticate, requirePermission('qc:own:shifts'), a
 app.get('/api/qc/production', authenticate, requirePermission('qc:production:read'), async(_req,res,next)=>{
  try{
   const r=await pool.query(`
-   SELECT c.id AS cycle_id,c.bin_id,c.cycle_no,c.started_at,c.product_code_snapshot,
+   SELECT c.id AS cycle_id,c.bin_id,c.cycle_no,c.started_at,c.installation_no,c.product_code_snapshot,
     c.product_name_snapshot,''::text AS setup_code_snapshot,e.full_name AS operator_name,
     COALESCE(outp.output_quantity,0)::int AS output_quantity,
     COALESCE((SELECT first_piece_required FROM mic2.qc_control_schedules WHERE product_id=c.product_id),TRUE) AS first_piece_required,
@@ -584,7 +584,7 @@ app.get('/api/qc/production', authenticate, requirePermission('qc:production:rea
    LEFT JOIN LATERAL(SELECT json_agg(json_build_object('id',mp.id,'parameter_name',mp.parameter_name,'installation_no',mp.installation_no,'drawing_dimension',COALESCE(mp.drawing_dimension,mp.nominal_value),'dimension_prefix',mp.dimension_prefix,'upper_deviation',mp.upper_deviation,'lower_deviation',mp.lower_deviation,
     'nominal_value',mp.nominal_value,'tolerance_text',mp.tolerance_text,'unit',mp.unit,
     'instruction',mp.instruction) ORDER BY mp.installation_no,mp.sort_order) AS parameters
-    FROM mic2.measurement_parameters mp WHERE mp.card_id=mc.id) params ON TRUE
+    FROM mic2.measurement_parameters mp WHERE mp.card_id=mc.id AND mp.installation_no=c.installation_no) params ON TRUE
    WHERE c.cycle_status='active' AND c.production_finished_at IS NULL
    ORDER BY c.started_at,c.bin_id
   `);
@@ -727,7 +727,7 @@ app.get('/api/qc/fly-control/:id', authenticate, requirePermission('qc:fly:read'
 });
 
 app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'), async(req,res,next)=>{
- const b=req.body||{},cycleId=Number(b.cycle_id),sample=Number(b.sample_quantity),installationNo=b.installation_no==null?null:Number(b.installation_no),
+ const b=req.body||{},cycleId=Number(b.cycle_id),sample=Number(b.sample_quantity),installationNoInput=b.installation_no==null?null:Number(b.installation_no),
   defectQty=Number(b.defect_quantity||0),result=String(b.inspection_result||''),
   description=typeof b.defect_description==='string'?b.defect_description.trim():'',
   actionRequired=Boolean(b.action_required),comment=typeof b.comment==='string'?b.comment.trim():'';
@@ -743,7 +743,7 @@ app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'),
  const c=await pool.connect();
  try{
   await c.query('BEGIN');
-  const cycle=await c.query(`SELECT pc.id,pc.card_id,(SELECT COALESCE(SUM(quantity),0)::int FROM mic2.production_output_entries WHERE cycle_id=pc.id) AS output_quantity,
+  const cycle=await c.query(`SELECT pc.id,pc.card_id,pc.installation_no,(SELECT COALESCE(SUM(quantity),0)::int FROM mic2.production_output_entries WHERE cycle_id=pc.id) AS output_quantity,
    COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=pc.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_ends_at,
    COALESCE(s.first_piece_required,TRUE) AS first_piece_required,fp.completed_at AS first_piece_completed_at,
    CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN GREATEST(fp.completed_at+interval '3 hours',date_trunc('day',now())+interval '8 hours') ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
@@ -753,6 +753,8 @@ app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'),
    LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=pc.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
    WHERE pc.id=$1 AND pc.cycle_status='active' AND pc.production_finished_at IS NULL FOR UPDATE OF pc`,[cycleId]);
   if(!cycle.rowCount)throw Object.assign(new Error('Активный производственный цикл не найден'),{status:404});
+  const installationNo=Number(cycle.rows[0].installation_no);
+  if(!Number.isSafeInteger(installationNo)||installationNo<1)throw Object.assign(new Error('Для этого ящика не сохранена установка. Требуется исправить привязку ящика к изделию и установке.'),{status:409});
   // Fly-control sample size is independent of the quantity entered as production output.
   const slot=cycle.rows[0].current_fly_slot;
   if(cycle.rows[0].first_piece_required&&!cycle.rows[0].first_piece_completed_at)
@@ -801,7 +803,7 @@ app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'),
     ORDER BY mc.version_no DESC LIMIT 1`,[cycleId]);
    cardId=fallback.rows[0]?.id||null;
   }
-  const valid=cardId?await c.query('SELECT id FROM mic2.measurement_parameters WHERE card_id=$1 AND ($2::int IS NULL OR installation_no=$2)',[cardId,installationNo]):{rows:[]};
+  const valid=cardId?await c.query('SELECT id FROM mic2.measurement_parameters WHERE card_id=$1 AND installation_no=$2',[cardId,installationNo]):{rows:[]};
   const validIds=valid.rows.map(x=>String(x.id));
   if(measurements.some(m=>!validIds.includes(String(m.parameter_id))||typeof m.measured_value!=='string'||!m.measured_value.trim()))
    throw Object.assign(new Error('В измерениях есть параметры не из выбранной установки карты этого ящика'),{status:400});
@@ -1362,7 +1364,7 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
   const c=await pool.connect();
   try{
     await c.query('BEGIN');
-    const cycle=await c.query("SELECT id,bin_id,product_id,card_id,production_finished_at,cycle_status FROM mic2.production_cycles WHERE id=$1 AND ($2='rework_pending_qc' OR cycle_status='active') FOR UPDATE",[cycleId,sourceBucket]);
+    const cycle=await c.query("SELECT id,bin_id,product_id,card_id,installation_no,production_finished_at,cycle_status FROM mic2.production_cycles WHERE id=$1 AND ($2='rework_pending_qc' OR cycle_status='active') FOR UPDATE",[cycleId,sourceBucket]);
     if(!cycle.rowCount)throw Object.assign(new Error('Активный производственный цикл не найден'),{status:404});
     const inspectionType=sourceBucket==='rework_pending_qc'?'rework_acceptance':(await c.query(`SELECT CASE WHEN COALESCE((SELECT first_piece_required FROM mic2.qc_control_schedules WHERE product_id=(SELECT product_id FROM mic2.production_cycles WHERE id=$1)),TRUE) AND NOT EXISTS(SELECT 1 FROM mic2.qc_inspections WHERE cycle_id=$1 AND inspection_type='first_piece') THEN 'first_piece' ELSE 'scheduled_round' END AS inspection_type`,[cycleId])).rows[0].inspection_type;
     if(inspectionType==='first_piece'&&good+defective!==1)throw Object.assign(new Error('Первичная проверка проводится для одной первой детали'),{status:400});
@@ -1374,8 +1376,9 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
     }
     let validParameters=[];
     if(measurementRows.length){
+      if(!cycle.rows[0].installation_no)throw Object.assign(new Error('Для этого ящика не сохранена установка. Требуется исправить привязку ящика к изделию и установке.'),{status:409});
       if(!cardId)throw Object.assign(new Error('Для этого цикла не назначена карта измерений'),{status:400});
-      const cardParams=await c.query('SELECT id FROM mic2.measurement_parameters WHERE card_id=$1',[cardId]);
+      const cardParams=await c.query('SELECT id FROM mic2.measurement_parameters WHERE card_id=$1 AND installation_no=$2',[cardId,cycle.rows[0].installation_no]);
       validParameters=cardParams.rows.map(x=>String(x.id));
       if(new Set(measurementRows.map(x=>String(x.parameter_id))).size!==measurementRows.length||measurementRows.some(x=>!validParameters.includes(String(x.parameter_id))||typeof x.measured_value!=='string'||!x.measured_value.trim())){
         throw Object.assign(new Error('Проверьте выбранные размеры: заполните фактические значения'),{status:400});
