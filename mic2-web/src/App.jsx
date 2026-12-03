@@ -163,35 +163,34 @@ function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
  const eventLabel=x=>({qc:'Контроль качества',defects:'Дефекты',production:'Производство',shift:'Смена'}[x.category]||'Событие');
  const openQueue=()=>onNavigate('qc');
  return <div className="qcOpsDashboard">
-n>
   <section className="qcOpsSummary">
    <div className="qcOpsSummaryHead"><b>Требуют внимания</b><span>{pending.length+activeFly.length+isolator.length+rework.length}</span></div>
    <div className="qcOpsSummaryGrid">
-    <button type="button" onClick={openQueue}><b>{pending.length}</b><span>позиций в очереди</span></button>
+    <button type="button" onClick={openQueue}><b>{pending.length}</b><span>партий и ящиков в очереди ОТК</span></button>
     <button type="button" onClick={openQueue}><b>{pendingQty.toLocaleString('ru-RU')}</b><span>деталей ожидают ОТК</span></button>
-    <button type="button" onClick={()=>onNavigate('qc-fly')}><b>{activeFly.length}</b><span>летучих интервалов</span></button>
-    <button type="button" onClick={()=>onNavigate('qc-isolator')}><b>{isolator.length+rework.length}</b><span>позиций в изоляторе и доработке</span></button>
+    <button type="button" onClick={()=>onNavigate('qc-fly')}><b>{activeFly.length}</b><span>летучих проверок по графику</span></button>
+    <button type="button" onClick={()=>onNavigate('qc-isolator')}><b>{isolator.length+rework.length}</b><span>случаев изоляции и доработки</span></button>
     <button type="button" onClick={()=>onNavigate('qc-history')}><b>{Number(metrics.inspections_today||0)}</b><span>проверок завершено сегодня</span></button>
    </div>
   </section>
   <section className="qcOpsSection">
-   <div className="qcOpsSectionHead"><div><h3>Очередь приёмки</h3><small>Партии и детали, ожидающие проверки</small></div><button onClick={openQueue}>Вся очередь →</button></div>
+   <div className="qcOpsSectionHead"><div><h3>Очередь приёмки</h3><small>Партии и детали, ожидающие проверки</small></div></div>
    {pending.length?<div className="qcOpsList">{pending.slice(0,5).map((x,i)=><button type="button" className="qcOpsRow" key={x.source_type+'-'+x.cycle_id+'-'+(x.rework_record_id||i)} onClick={openQueue}>
     <span className="qcOpsRowMark">{x.source_type==='rework'?'↻':'ОТК'}</span><span className="qcOpsRowMain"><b>{x.product_name_snapshot||'Изделие'}</b><small>{x.bin_id?'Ящик №'+x.bin_id+' · ':''}{x.responsible_name||'Повторная приёмка'}</small>{x.first_piece_pending&&<em>Ожидает первичной проверки</em>}</span><span className="qcOpsQty"><b>{Number(x.available_quantity||0).toLocaleString('ru-RU')}</b><small>шт.</small></span><i>›</i>
    </button>)}</div>:<div className="qcOpsEmpty">Очередь приёмки свободна</div>}
    {pending.length>5&&<div className="qcOpsMore">И ещё {pending.length-5} позиций в очереди</div>}
   </section>
   <section className="qcOpsSection">
-   <div className="qcOpsSectionHead"><div><h3>Летучий контроль</h3><small>График интервалов на сегодня</small></div><button onClick={()=>onNavigate('qc-fly')}>Открыть график →</button></div>
+   <div className="qcOpsSectionHead"><div><h3>Летучий контроль</h3><small>График проверок на сегодня</small></div></div>
    {activeFly.length?<div className="qcOpsList">{activeFly.slice(0,4).map(x=><button type="button" className="qcOpsRow" key={x.id} onClick={()=>onNavigate('qc-fly')}><span className="qcOpsTime">{fmtTime(x.scheduled_for)}</span><span className="qcOpsRowMain"><b>{x.product_name_snapshot||'Изделие'} · {x.bin_id?'ящик №'+x.bin_id:'цикл '+x.cycle_id}</b><small>{x.operator_name||'Оператор не указан'}</small></span><span className={'qcOpsTag '+(x.status==='pending'?'isDue':'')}>{x.status==='pending'?'К проверке':x.status==='missed'?'Пропущен':'Запланирован'}</span></button>)}</div>:<div className="qcOpsEmpty">Активных интервалов сейчас нет</div>}
    {overdueFly.length>0&&<div className="qcOpsWarning">Пропущено интервалов сегодня: {overdueFly.length}. <button onClick={()=>onNavigate('qc-fly')}>Проверить</button></div>}
   </section>
   <div className="qcOpsTwoCol">
-   <section className="qcOpsSection"><div className="qcOpsSectionHead"><div><h3>Изолятор и доработка</h3><small>Открытые остатки</small></div><button onClick={()=>onNavigate('qc-isolator')}>Открыть →</button></div><div className="qcOpsMiniStats"><div><b>{isolator.reduce((n,x)=>n+Number(x.quantity||0),0)}</b><span>в изоляторе, шт.</span></div><div><b>{rework.reduce((n,x)=>n+Number(x.quantity||0),0)}</b><span>на доработке, шт.</span></div></div></section>
-   <section className="qcOpsSection"><div className="qcOpsSectionHead"><div><h3>Готово к упаковке</h3><small>Принятая продукция</small></div><button onClick={()=>onNavigate('qc-boxes')}>Коробки →</button></div><div className="qcOpsMiniStats"><div><b>{packable.length}</b><span>партий</span></div><div><b>{packable.reduce((n,x)=>n+Number(x.packable_quantity||0),0).toLocaleString('ru-RU')}</b><span>деталей</span></div></div></section>
+   <section className="qcOpsSection"><div className="qcOpsSectionHead"><div><h3>Изолятор и доработка</h3><small>Открытые остатки</small></div></div><div className="qcOpsMiniStats"><div><b>{isolator.reduce((n,x)=>n+Number(x.quantity||0),0)}</b><span>в изоляторе, шт.</span></div><div><b>{rework.reduce((n,x)=>n+Number(x.quantity||0),0)}</b><span>на доработке, шт.</span></div></div></section>
+   <section className="qcOpsSection"><div className="qcOpsSectionHead"><div><h3>Готово к упаковке</h3><small>Принятая продукция</small></div></div><div className="qcOpsMiniStats"><div><b>{packable.length}</b><span>партий</span></div><div><b>{packable.reduce((n,x)=>n+Number(x.packable_quantity||0),0).toLocaleString('ru-RU')}</b><span>деталей</span></div></div></section>
   </div>
   <section className="qcOpsSection">
-   <div className="qcOpsSectionHead"><div><h3>Последние события</h3><small>Уведомления по производству и контролю</small></div><span className="qcOpsUnread">{unread.length?unread.length+' новых':'Все просмотрено'}</span></div>
+   <div className="qcOpsSectionHead"><div><h3>Последние события</h3><small>Уведомления по производству и контролю</small></div></div>
    {(notifications||[]).length?<div className="qcOpsEvents">{notifications.slice(0,5).map(x=><button type="button" className={'qcOpsEvent '+(!x.read_at?'unread':'')} key={x.id} onClick={()=>onNavigate(x.target_page||'qc')}><span className="qcOpsEventDot"></span><span><b>{x.title||eventLabel(x)}</b><small>{x.message}</small></span><time>{fmtDate(x.created_at)} {fmtTime(x.created_at)}</time></button>)}</div>:<div className="qcOpsEmpty">Новых событий пока нет</div>}
   </section>
  </div>;
