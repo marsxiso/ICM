@@ -1467,17 +1467,20 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
     const inspectionType=sourceBucket==='rework_pending_qc'?'rework_acceptance':(await c.query(`SELECT CASE WHEN COALESCE((SELECT first_piece_required FROM mic2.qc_control_schedules WHERE product_id=(SELECT product_id FROM mic2.production_cycles WHERE id=$1)),TRUE) AND NOT EXISTS(SELECT 1 FROM mic2.qc_inspections WHERE cycle_id=$1 AND inspection_type='first_piece') THEN 'first_piece' ELSE 'scheduled_round' END AS inspection_type`,[cycleId])).rows[0].inspection_type;
     if(inspectionType==='first_piece'&&good+defective!==1)throw Object.assign(new Error('Первичная проверка проводится для одной первой детали'),{status:400});
     const measurementRows=Array.isArray(b.measurements)?b.measurements:[];
+    const isFirstPiece=inspectionType==='first_piece';
     let cardId=cycle.rows[0].card_id;
     if(!cardId){
       const fallback=await c.query("SELECT id FROM mic2.measurement_cards WHERE product_id=$1 AND review_status='active' ORDER BY version_no DESC LIMIT 1",[cycle.rows[0].product_id]);
       cardId=fallback.rows[0]?.id||null;
     }
     let validParameters=[];
-    if(measurementRows.length){
+    if(isFirstPiece&&!measurementRows.length)throw Object.assign(new Error('Для первичной проверки необходимо заполнить все размеры по карте измерений'),{status:400});
+    if(measurementRows.length||isFirstPiece){
       if(!cycle.rows[0].installation_no)throw Object.assign(new Error('Для этого ящика не сохранена установка. Требуется исправить привязку ящика к изделию и установке.'),{status:409});
       if(!cardId)throw Object.assign(new Error('Для этого цикла не назначена карта измерений'),{status:400});
       const cardParams=await c.query('SELECT id FROM mic2.measurement_parameters WHERE card_id=$1 AND installation_no=$2',[cardId,cycle.rows[0].installation_no]);
       validParameters=cardParams.rows.map(x=>String(x.id));
+      if(isFirstPiece&&measurementRows.length!==validParameters.length)throw Object.assign(new Error('Заполните все размеры по карте измерений для этой установки'),{status:400});
       if(new Set(measurementRows.map(x=>String(x.parameter_id))).size!==measurementRows.length||measurementRows.some(x=>!validParameters.includes(String(x.parameter_id))||typeof x.measured_value!=='string'||!x.measured_value.trim())){
         throw Object.assign(new Error('Проверьте выбранные размеры: заполните фактические значения'),{status:400});
       }
