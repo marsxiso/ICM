@@ -1794,3 +1794,7 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   .layout>.side:not(.menuOpen) .nav,
   .layout>.side:not(.menuOpen) .sideDivider { display:none!important; }
 }
+
+/* Transparent ICM brand mark replaces the placeholder letter */
+.brandLogo{display:block;width:39px;height:39px;flex:0 0 39px;object-fit:contain;border-radius:0;background:transparent}
+@media(max-width:900px){.brandLogo{width:39px;height:39px;flex-basis:39px}}
