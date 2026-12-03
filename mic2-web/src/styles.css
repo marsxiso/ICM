@@ -1956,3 +1956,19 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   .flyModalCard .flyMeasurementTable{column-gap:12px}
 }
 
+/* Restore breathing room between measurement rows without breaking alignment */
+.flyModalCard .flyMeasurementTable{
+  row-gap:7px;
+}
+.flyModalCard .flyMeasurementHeader>span{
+  padding-bottom:6px;
+}
+.flyModalCard .flyMeasurementRow>b,
+.flyModalCard .flyMeasurementRow>input{
+  padding-top:8px;
+  padding-bottom:8px;
+}
+@media(max-width:600px){
+  .flyModalCard .flyMeasurementTable{row-gap:6px}
+}
+
