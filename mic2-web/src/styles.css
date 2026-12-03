@@ -4034,3 +4034,134 @@ a:hover{color:#e0e7ed!important}
 
 .qcOpsSummaryGrid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
 @media(max-width:700px){.qcOpsSummaryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* MIC Apple-inspired design system: native system typography, calm hierarchy, refined surfaces */
+:root{
+ --mic-page:#101419;
+ --mic-surface:rgba(27,38,50,.88);
+ --mic-surface-raised:rgba(35,48,62,.92);
+ --mic-surface-deep:#151c25;
+ --mic-border:rgba(151,170,190,.19);
+ --mic-border-soft:rgba(151,170,190,.12);
+ --mic-text:#f2f4f7;
+ --mic-muted:#a0adbb;
+ --mic-accent:#a8bacb;
+ color-scheme:dark;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif!important;
+}
+html,body,#root{
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",system-ui,sans-serif!important;
+ -webkit-font-smoothing:antialiased!important;
+ text-rendering:optimizeLegibility!important;
+}
+body{
+ background:var(--mic-page)!important;
+ color:var(--mic-text)!important;
+ font-feature-settings:"kern" 1,"liga" 1!important;
+}
+button,input,select,textarea{
+ font-family:inherit!important;
+ letter-spacing:inherit;
+ -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.pageTitle,.workspaceTitle{
+ letter-spacing:-.035em!important;
+ font-weight:700!important;
+}
+h1{font-size:clamp(22px,2.4vw,30px)!important;line-height:1.16!important}
+h2{font-size:18px!important;line-height:1.25!important}
+h3{font-size:15px!important;line-height:1.3!important}
+p,.muted,small{letter-spacing:-.01em}
+.layout{background:transparent!important}
+.side{
+ background:rgba(20,27,36,.94)!important;
+ border-color:var(--mic-border-soft)!important;
+ backdrop-filter:saturate(140%) blur(22px)!important;
+ -webkit-backdrop-filter:saturate(140%) blur(22px)!important;
+}
+main{color:var(--mic-text)!important}
+main>header{border-color:var(--mic-border-soft)!important}
+.profile,.menuToggle,.notificationButton{
+ border:1px solid var(--mic-border)!important;
+ background:rgba(36,49,64,.78)!important;
+ border-radius:14px!important;
+}
+.tile,.metric,.panel,.cardRecord,.parameterEditor,.measurementInstall,
+.calendarToolbar,.patternList,.qcHomeMetric,.qcHomeLink,.qcOpsSection,
+.qcOpsSummary,.qcOpsHero,.qcOpsRow,.qcPackCard,.operatorWorkCard{
+ border:1px solid var(--mic-border)!important;
+ border-radius:16px!important;
+ background:linear-gradient(180deg,rgba(34,47,62,.88),rgba(25,35,47,.94))!important;
+ box-shadow:0 1px 2px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.025)!important;
+}
+.tile:hover,.qcHomeLink:hover,.qcOpsRow:hover{
+ border-color:rgba(174,194,214,.34)!important;
+ transform:translateY(-1px);
+}
+.primary,.secondary,.smallButton,.workspaceHeroAction>button,
+.qcHomeHeroAction button{
+ min-height:40px!important;
+ border-radius:13px!important;
+ font-weight:650!important;
+ letter-spacing:-.015em!important;
+}
+.primary{
+ background:linear-gradient(180deg,#52677d,#3d5064)!important;
+ border:1px solid rgba(190,207,224,.22)!important;
+ color:#fff!important;
+ box-shadow:0 2px 6px rgba(0,0,0,.16)!important;
+}
+.secondary,.smallButton{
+ background:rgba(47,62,78,.72)!important;
+ border:1px solid var(--mic-border)!important;
+ color:var(--mic-text)!important;
+}
+input,select,textarea,.formField input,.formField select,.formField textarea,
+input.inlineField,select.inlineField,textarea.inlineField{
+ min-height:40px;
+ border-radius:12px!important;
+ border-color:var(--mic-border)!important;
+ background:rgba(17,25,34,.88)!important;
+ color:var(--mic-text)!important;
+}
+input:focus,select:focus,textarea:focus,
+.formField input:focus,.formField select:focus,.formField textarea:focus{
+ outline:none!important;
+ border-color:rgba(177,199,221,.62)!important;
+ box-shadow:0 0 0 3px rgba(157,181,207,.12)!important;
+}
+.tableWrap,.flyScheduleTable,.flySchedulePanel{
+ border:1px solid var(--mic-border)!important;
+ border-radius:16px!important;
+ background:rgba(22,31,42,.92)!important;
+}
+th{font-size:10px!important;letter-spacing:.055em!important;color:#aab7c5!important}
+td{font-size:12px!important}
+.modalShade{backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+.modalCard,.loginCard{
+ border:1px solid var(--mic-border)!important;
+ border-radius:22px!important;
+ background:rgba(25,35,47,.97)!important;
+ box-shadow:0 24px 80px rgba(0,0,0,.42)!important;
+}
+.nav{border-radius:12px!important;min-height:42px!important;font-weight:550!important}
+.nav.selected,.nav:hover{
+ background:rgba(120,145,170,.16)!important;
+ border:1px solid rgba(160,184,207,.15)!important;
+ color:var(--mic-text)!important;
+}
+.badge,.statusBadge,.pill{border-radius:999px!important}
+button:focus-visible,[role="button"]:focus-visible{
+ outline:2px solid rgba(180,202,224,.7)!important;
+ outline-offset:2px!important;
+}
+@media(max-width:900px){
+ .side{background:rgba(20,27,36,.97)!important}
+ main{padding-bottom:max(28px,env(safe-area-inset-bottom))!important}
+ .modalShade{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+ .modalCard{border-radius:20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
