@@ -621,7 +621,7 @@ app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), a
    WITH active AS (
     SELECT c.id AS cycle_id,
      CASE WHEN COALESCE(s.first_piece_required,TRUE)
-       THEN fp.completed_at+interval '3 hours'
+       THEN GREATEST(fp.completed_at+interval '3 hours',date_trunc('day',now())+interval '8 hours')
        ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
      COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=c.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_end
     FROM mic2.production_cycles c
@@ -744,8 +744,8 @@ app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'),
   const cycle=await c.query(`SELECT pc.id,pc.card_id,(SELECT COALESCE(SUM(quantity),0)::int FROM mic2.production_output_entries WHERE cycle_id=pc.id) AS output_quantity,
    COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=pc.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_ends_at,
    COALESCE(s.first_piece_required,TRUE) AS first_piece_required,fp.completed_at AS first_piece_completed_at,
-   CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN fp.completed_at+interval '3 hours' ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
-   (CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN fp.completed_at+interval '3 hours' ELSE date_trunc('day',now())+interval '8 hours' END)
+   CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN GREATEST(fp.completed_at+interval '3 hours',date_trunc('day',now())+interval '8 hours') ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
+   (CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN GREATEST(fp.completed_at+interval '3 hours',date_trunc('day',now())+interval '8 hours') ELSE date_trunc('day',now())+interval '8 hours' END)
     +floor(GREATEST(0,extract(epoch FROM (now()-(CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN fp.completed_at+interval '3 hours' ELSE date_trunc('day',now())+interval '8 hours' END)))/10800))*interval '3 hours' AS current_fly_slot
    FROM mic2.production_cycles pc LEFT JOIN mic2.qc_control_schedules s ON s.product_id=pc.product_id
    LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=pc.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
