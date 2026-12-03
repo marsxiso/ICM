@@ -2714,3 +2714,27 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
   main table tbody td button{white-space:normal!important}
   main table tbody td .status{white-space:normal!important}
 }
+
+/* Lock splash typography to one color from first paint through completion */
+.loadingScreen.loadingOverlay .loadingCard,
+.loadingScreen.loadingOverlay .loadingCard p,
+.loadingScreen.loadingOverlay .loadingCard small,
+.loadingScreen.loadingOverlay .loadingBrand,
+.loadingScreen.loadingOverlay .loadingBrand span,
+.loadingScreen.loadingOverlay .loadingBrand strong,
+.loadingScreen.loadingOverlay .loadingCard [class*="text"],
+.loadingScreen.loadingOverlay .loadingCard [class*="label"]{
+  color:#f0f1f3!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#f0f1f3!important;
+  transition:none!important;
+  animation:none!important;
+}
+.loadingScreen.loadingOverlay .loadingCard small{
+  color:#c0c6cf!important;
+  -webkit-text-fill-color:#c0c6cf!important;
+}
+.loadingScreen.loadingOverlay .loadingCard p{
+  color:#f0f1f3!important;
+  -webkit-text-fill-color:#f0f1f3!important;
+}
