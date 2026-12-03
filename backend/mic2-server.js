@@ -774,7 +774,7 @@ app.get('/api/qc/fly-control/:id', authenticate, requirePermission('qc:fly:read'
   const r=await pool.query(`
    SELECT f.id,f.inspection_id,f.sample_quantity,f.inspection_result,f.defect_quantity,
     f.defect_description,f.action_required,f.created_at,i.cycle_id,i.comment,
-    c.bin_id,c.cycle_no,c.product_code_snapshot,c.product_name_snapshot,''::text AS setup_code_snapshot,
+    c.bin_id,c.cycle_no,c.installation_no,c.product_code_snapshot,c.product_name_snapshot,''::text AS setup_code_snapshot,
     e.full_name AS controller_name,mc.version_no AS card_version,
     COALESCE(json_agg(json_build_object('parameter_name',mp.parameter_name,'installation_no',mp.installation_no,'drawing_dimension',COALESCE(mp.drawing_dimension,mp.nominal_value),'dimension_prefix',mp.dimension_prefix,'upper_deviation',mp.upper_deviation,'lower_deviation',mp.lower_deviation,
      'nominal_value',mp.nominal_value,'tolerance_text',mp.tolerance_text,'unit',mp.unit,
