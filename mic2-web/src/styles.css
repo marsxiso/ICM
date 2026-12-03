@@ -1795,9 +1795,9 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   .layout>.side:not(.menuOpen) .sideDivider { display:none!important; }
 }
 
-/* Transparent ICM brand mark replaces the placeholder letter */
-.brandLogo{display:block;width:39px;height:39px;flex:0 0 39px;object-fit:contain;border-radius:0;background:transparent}
-@media(max-width:900px){.brandLogo{width:39px;height:39px;flex-basis:39px}}
+/* Center the ICM mark in a square matching the mobile menu control */
+.brandLogo{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;object-position:center;border-radius:0;background:transparent}
+@media(max-width:900px){.brandLogo{width:40px;height:40px;flex-basis:40px}}
 
 
 /* Mobile production list: replace the wide data table with clear, touch-friendly batch cards */
