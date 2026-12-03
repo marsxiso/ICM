@@ -842,7 +842,7 @@ app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'),
 });
 
 app.get('/api/products', authenticate, requirePermission('products:read'), async (req,res,next)=>{
-  try { const r=await pool.query("SELECT p.id,p.product_code,p.product_name,p.description,p.box_quantity_norm,p.is_active,COALESCE((SELECT json_agg(json_build_object('id',d.id,'version_no',d.version_no,'original_filename',d.original_filename,'file_uri',d.file_uri,'is_current',d.is_current) ORDER BY d.version_no DESC) FROM mic2.product_drawings d WHERE d.product_id=p.id),'[]') AS drawings FROM mic2.products p WHERE p.is_active OR $1 ORDER BY p.is_active DESC,p.product_name",[req.employee.role_code==='administrator']);res.json({ok:true,products:r.rows}); } catch(e){next(e);}
+  try { const r=await pool.query("SELECT p.id,p.product_code,p.product_name,p.description,p.box_quantity_norm,p.is_active,COALESCE((SELECT json_agg(json_build_object('id',d.id,'version_no',d.version_no,'original_filename',d.original_filename,'file_uri',d.file_uri,'is_current',d.is_current) ORDER BY d.version_no DESC) FROM mic2.product_drawings d WHERE d.product_id=p.id),'[]') AS drawings,COALESCE((SELECT json_agg(DISTINCT mp.installation_no ORDER BY mp.installation_no) FROM mic2.measurement_cards mc JOIN mic2.measurement_parameters mp ON mp.card_id=mc.id WHERE mc.product_id=p.id AND mc.review_status='active'),'[]') AS active_installations FROM mic2.products p WHERE p.is_active OR $1 ORDER BY p.is_active DESC,p.product_name",[req.employee.role_code==='administrator']);res.json({ok:true,products:r.rows}); } catch(e){next(e);}
 });
 
 
@@ -961,15 +961,18 @@ app.post('/api/cycles', authenticate, requirePermission('cycles:write'), async (
 });
 
 app.post('/api/cycles/start-own', authenticate, requirePermission('cycles:own:start'), async (req,res)=>{
- const b=req.body||{},binId=Number(b.bin_id),productId=Number(b.product_id),operatorId=Number(req.employee.id);
- if(!Number.isSafeInteger(binId)||!Number.isSafeInteger(productId))return res.status(400).json({ok:false,message:'Укажите номер контейнера и изделие'});
+ const b=req.body||{},binId=Number(b.bin_id),productId=Number(b.product_id),installationNo=Number(b.installation_no),operatorId=Number(req.employee.id);
+ if(!Number.isSafeInteger(binId)||!Number.isSafeInteger(productId)||!Number.isSafeInteger(installationNo)||installationNo<1)return res.status(400).json({ok:false,message:'Выберите ящик, изделие и установку'});
  const c=await pool.connect();try{await c.query('BEGIN');
  const bin=await c.query("SELECT id FROM mic2.plastic_bins WHERE id=$1 AND bin_status='free' FOR UPDATE",[binId]);if(!bin.rowCount)throw Object.assign(Error('Контейнер не найден или уже находится в работе'),{status:409});
  const p=await c.query('SELECT * FROM mic2.products WHERE id=$1 AND is_active',[productId]);if(!p.rowCount)throw Object.assign(Error('Изделие не найдено или неактивно'),{status:404});
  const active=await c.query("SELECT id FROM mic2.production_cycles WHERE bin_id=$1 AND cycle_status='active'",[binId]);if(active.rowCount)throw Object.assign(Error('Этот контейнер уже используется в активном цикле'),{status:409});
  const n=await c.query('SELECT COALESCE(MAX(cycle_no),0)+1 AS n FROM mic2.production_cycles WHERE bin_id=$1',[binId]);
  const card=await c.query("SELECT id FROM mic2.measurement_cards WHERE product_id=$1 AND review_status='active' ORDER BY version_no DESC LIMIT 1",[productId]);
- const cy=await c.query('INSERT INTO mic2.production_cycles(bin_id,cycle_no,product_id,card_id,started_by,responsible_employee_id,product_code_snapshot,product_name_snapshot) VALUES($1,$2,$3,$4,$5,$5,$6,$7) RETURNING *',[binId,n.rows[0].n,productId,card.rows[0]?.id||null,operatorId,p.rows[0].product_code,p.rows[0].product_name]);
+ if(!card.rowCount)throw Object.assign(Error('Для изделия нет активной карты измерений'),{status:409});
+ const setup=await c.query('SELECT 1 FROM mic2.measurement_parameters WHERE card_id=$1 AND installation_no=$2 LIMIT 1',[card.rows[0].id,installationNo]);
+ if(!setup.rowCount)throw Object.assign(Error('Выбранная установка отсутствует в активной карте изделия'),{status:400});
+ const cy=await c.query('INSERT INTO mic2.production_cycles(bin_id,cycle_no,product_id,card_id,installation_no,started_by,responsible_employee_id,product_code_snapshot,product_name_snapshot) VALUES($1,$2,$3,$4,$5,$6,$6,$7,$8) RETURNING *',[binId,n.rows[0].n,productId,card.rows[0].id,installationNo,operatorId,p.rows[0].product_code,p.rows[0].product_name]);
  await c.query("UPDATE mic2.plastic_bins SET bin_status='occupied' WHERE id=$1",[binId]);
  await c.query('INSERT INTO mic2.cycle_operator_periods(cycle_id,operator_id,approved_by) VALUES($1,$2,$3)',[cy.rows[0].id,operatorId,operatorId]);
  await c.query('COMMIT');res.status(201).json({ok:true,cycle:cy.rows[0]});
