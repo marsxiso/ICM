@@ -2118,3 +2118,37 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   left:21px!important;
   background:#fff!important;
 }
+
+
+/* In-app notification inbox */
+.pageHeaderTitle{position:relative}
+.notificationArea{position:relative;margin-left:auto;flex:0 0 auto}
+.notificationBell{
+  position:relative;width:40px;height:40px;display:grid;place-items:center;
+  border:1px solid #315985;border-radius:11px;background:#142a46;color:#dcecff;
+  font-size:23px;cursor:pointer;transition:background .16s,border-color .16s;
+}
+.notificationBell:hover{background:#1b3b60;border-color:#438bd0}
+.notificationBell>span{
+  position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;padding:0 5px;
+  display:grid;place-items:center;border:2px solid #0b1728;border-radius:99px;
+  background:#1687df;color:#fff;font-size:10px;font-weight:800;
+}
+.notificationPanel{
+  position:absolute;z-index:80;right:0;top:48px;width:min(360px,calc(100vw - 30px));
+  max-height:min(70vh,520px);overflow:auto;border:1px solid #315985;border-radius:14px;
+  background:linear-gradient(145deg,#172b45,#101e32);box-shadow:0 18px 48px rgba(0,0,0,.42);
+}
+.notificationPanelHead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;background:#172b45;border-bottom:1px solid #2b4568;color:#edf4ff}
+.notificationPanelHead button{border:0;background:transparent;color:#68bdff;font-size:11px;font-weight:700;cursor:pointer}
+.notificationEmpty{padding:24px 16px;text-align:center;color:#91a7c7;font-size:12px}
+.notificationItem{width:100%;display:grid;gap:6px;padding:13px 15px;text-align:left;border:0;border-bottom:1px solid rgba(53,78,111,.45);background:transparent;color:#e5efff;cursor:pointer}
+.notificationItem:hover{background:rgba(38,113,184,.13)}
+.notificationItem.unread{background:rgba(28,111,184,.13);box-shadow:inset 3px 0 #2697e8}
+.notificationItem b{font-size:12px}
+.notificationItem span{font-size:11px;line-height:1.45;color:#a8bdd9}
+.notificationItem small{font-size:10px;color:#7792b6}
+@media(max-width:600px){
+ .notificationBell{width:36px;height:36px}
+ .notificationPanel{right:-2px;top:44px;width:min(340px,calc(100vw - 26px))}
+}
