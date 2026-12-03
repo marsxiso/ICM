@@ -1694,3 +1694,42 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   .qcHomeMetric>b { font-size:28px!important; }
   .formHint { font-size:12px!important;line-height:1.5!important;padding:11px!important; }
 }
+
+/* Mobile fly-control: put the actual inspection action on the first screen */
+.flyMobileActions { display:none; }
+@media (max-width:900px) {
+  main:has(.flyMobileActions)>.workspaceHero { display:none!important; }
+  .flyMobileActions {
+    display:flex!important;flex-direction:column!important;gap:12px!important;
+    margin:0 0 16px!important;padding:14px!important;
+    border:1px solid #2d5682!important;border-radius:14px!important;
+    background:linear-gradient(145deg,#172f4e,#101f34)!important;
+  }
+  .flyMobileActionsHead {
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+  }
+  .flyMobileActionsHead .eyebrow { color:#6dc7ff!important;font-size:10px!important;letter-spacing:.12em!important; }
+  .flyMobileActionsHead h2 { margin:4px 0 0!important;font-size:19px!important;color:#f2f7ff!important; }
+  .flyMobileActionsHead button { min-width:44px!important;width:44px!important;padding:8px!important; }
+  .flyMobileTask {
+    display:flex!important;flex-direction:column!important;gap:9px!important;
+    padding:13px!important;border-radius:12px!important;
+    border:1px solid #35577e!important;background:#0d1d31!important;
+  }
+  .flyMobileTaskTop { display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important; }
+  .flyMobileTaskTop b { color:#eaf3ff!important;font-size:14px!important; }
+  .flyMobileTask>strong { color:#d5e7fb!important;font-size:14px!important;line-height:1.35!important; }
+  .flyMobileTask>small { color:#9eb6d5!important;font-size:12px!important;line-height:1.4!important; }
+  .flyMobileTask>button { width:100%!important;min-height:52px!important;font-size:15px!important;font-weight:750!important; }
+  .flyMobileTask>button span { float:right;font-size:18px!important; }
+  .flyMobileIdle {
+    display:flex!important;flex-direction:column!important;gap:5px!important;
+    padding:14px!important;border-radius:11px!important;background:#0d1d31!important;
+    border:1px solid #294666!important;
+  }
+  .flyMobileIdle b { color:#eaf3ff!important;font-size:14px!important; }
+  .flyMobileIdle span { color:#9eb6d5!important;font-size:12px!important; }
+  main:has(.flyMobileActions)>.flyPageToolbar { display:none!important; }
+  main:has(.flyMobileActions) .firstPiecePanel,
+  main:has(.flyMobileActions) .flySchedulePanel { display:none!important; }
+}
