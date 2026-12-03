@@ -1877,3 +1877,47 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
  .flyModalCard .flyMeasurementRow b{font-size:13.5px}
  .flyModalCard .flyMeasurementRow input{min-height:42px;font-size:16px}
 }
+
+/* Fly-control: remove oversized empty columns and align controls tightly */
+.flyModalCard .flyInlineField{
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  justify-content:initial;
+  column-gap:12px;
+  align-items:center;
+}
+.flyModalCard .flyInlineField>.formField{
+  flex:initial;
+  width:100%;
+  min-width:0;
+}
+.flyModalCard .flySetupButtons{
+  margin:0;
+  justify-content:flex-start;
+}
+.flyModalCard .flyMeasurementHeader,
+.flyModalCard .flyMeasurementRow{
+  grid-template-columns:max-content minmax(0,1fr);
+  column-gap:16px;
+}
+.flyModalCard .flyMeasurementHeader{
+  padding-left:3px;
+}
+.flyModalCard .flyMeasurementRow{
+  padding:10px 3px;
+}
+.flyModalCard .flyMeasurementRow b{
+  white-space:nowrap;
+}
+@media(max-width:600px){
+  .flyModalCard .flyInlineField{
+    grid-template-columns:82px minmax(0,1fr);
+    column-gap:10px;
+  }
+  .flyModalCard .flyMeasurementHeader,
+  .flyModalCard .flyMeasurementRow{
+    grid-template-columns:max-content minmax(0,1fr);
+    column-gap:12px;
+  }
+}
+
