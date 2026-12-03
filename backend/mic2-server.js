@@ -561,6 +561,8 @@ app.get('/api/qc/production', authenticate, requirePermission('qc:production:rea
    SELECT c.id AS cycle_id,c.bin_id,c.cycle_no,c.started_at,c.product_code_snapshot,
     c.product_name_snapshot,''::text AS setup_code_snapshot,e.full_name AS operator_name,
     COALESCE(outp.output_quantity,0)::int AS output_quantity,
+    COALESCE((SELECT first_piece_required FROM mic2.qc_control_schedules WHERE product_id=c.product_id),TRUE) AS first_piece_required,
+    EXISTS(SELECT 1 FROM mic2.qc_inspections qi WHERE qi.cycle_id=c.id AND qi.inspection_type='first_piece' AND qi.completed_at IS NOT NULL) AS first_piece_done,
     COALESCE(bal.pending_qc,0)::int AS pending_qc,
     COALESCE(bal.good_quantity,0)::int AS good_quantity,
     COALESCE(bal.rework_quantity,0)::int AS rework_quantity,
