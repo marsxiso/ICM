@@ -165,7 +165,6 @@ function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
  return <div className="qcOpsDashboard">
   <section className="qcOpsHero">
    <div><span className="qcOpsEyebrow">ОПЕРАТИВНАЯ СВОДКА · ОТК</span><h2>Контроль качества</h2><p>Текущая ситуация на производстве и задачи контроля</p></div>
-   <button type="button" className="qcOpsRefresh" onClick={onRefresh} disabled={busy}>↻ Обновить</button>
   </section>
   <section className="qcOpsSummary">
    <div className="qcOpsSummaryHead"><b>Требуют внимания</b><span>{pending.length+activeFly.length+isolator.length+rework.length}</span></div>
