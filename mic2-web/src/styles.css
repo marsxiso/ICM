@@ -850,3 +850,160 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:12px}
  .workspaceHeroAction>button{min-width:0}
 }
 @media(max-width:420px){.workspaceHeroAction{grid-template-columns:minmax(0,1fr)}}
+
+
+/* MIC dark enterprise theme — Salesforce-inspired industrial workspace */
+:root{
+ --mic-bg:#080f1c;
+ --mic-surface:#111d30;
+ --mic-surface-raised:#17263d;
+ --mic-border:#293b56;
+ --mic-accent:#2697f3;
+ --mic-muted:#91a4bf;
+ color-scheme:dark;
+}
+html,body{background:#080f1c;color:#e8effb}
+body{
+ background:
+  radial-gradient(ellipse at 78% -14%,rgba(28,103,183,.19),transparent 40%),
+  radial-gradient(ellipse at 4% 100%,rgba(20,65,112,.13),transparent 34%),
+  #080f1c;
+}
+.layout{grid-template-columns:252px minmax(0,1fr);background:transparent}
+.side{
+ background:linear-gradient(180deg,#0d192b 0%,#0a1424 100%);
+ border-right:1px solid #22344f;
+ box-shadow:8px 0 28px rgba(0,0,0,.12);
+ padding:22px 14px;
+}
+.brand{margin:0 8px 30px}
+.mark{
+ background:linear-gradient(140deg,#39b6ff,#1768d2);
+ color:#fff;border-radius:12px;
+ box-shadow:0 5px 16px rgba(27,128,228,.26);
+}
+.brand strong{color:#f4f8ff;letter-spacing:.08em}
+.brand small{color:#8095b3}
+.nav{
+ color:#a8b8d0;border-radius:9px;padding:11px 12px;
+ margin:3px 0;font-size:12px;transition:background .15s,color .15s;
+}
+.nav i{color:#8ea8c9}
+.nav.selected,.nav:hover{
+ background:linear-gradient(90deg,rgba(31,130,230,.28),rgba(31,130,230,.09));
+ color:#fff;box-shadow:inset 3px 0 #2697f3;
+}
+.nav.selected i,.nav:hover i{color:#55b5ff}
+main{padding:25px clamp(18px,2.1vw,36px) 48px}
+main>header{
+ min-height:72px;margin:0 0 23px;padding:14px 19px;
+ border:1px solid #2a3e5b;border-radius:13px;
+ background:linear-gradient(105deg,rgba(19,37,62,.98),rgba(15,28,47,.98));
+ box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+main>header h1{color:#f1f6ff;font-size:clamp(21px,1.5vw,27px);letter-spacing:-.035em}
+h2,h3{color:#edf4ff}
+p{color:#91a4bf}
+.profile{background:#101f35;border:1px solid #2c4262;border-radius:11px;padding:5px 8px}
+.profile b{color:#edf4ff}
+.profile small{color:#8fa4c2}
+.avatar{background:linear-gradient(140deg,#43b6ff,#1d70d2);color:white}
+.primary{
+ background:linear-gradient(135deg,#2189e8,#1268c7);
+ border:1px solid #399ef5;color:#fff;
+ box-shadow:0 4px 13px rgba(20,112,205,.2);
+}
+.primary:hover{filter:brightness(1.1)}
+.secondary,.menuToggle{
+ background:#172943;border:1px solid #344d70;color:#d4e3f8;
+}
+.secondary:hover,.menuToggle:hover{background:#203858;border-color:#4774a8}
+.metrics,.metrics.compact,.operatorStats{gap:12px}
+.metric,.tile,.panel,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcCartonStats article{
+ background:linear-gradient(145deg,#15243a,#101d30);
+ border:1px solid #293e5d;border-radius:13px;
+ box-shadow:0 7px 20px rgba(0,0,0,.13);
+}
+.metric{padding:17px 19px;min-height:100px}
+.metric small,.metric span{color:#91a6c4}
+.metric strong{color:#f3f7ff;font-variant-numeric:tabular-nums}
+.metric span{color:#55b8ff}
+.metric:hover{border-color:#397fc1}
+.section{margin:25px 0 13px}
+.section h2{color:#eef5ff}
+.tiles{gap:12px}
+.tile{color:#eaf2ff}
+.tile i{color:#55b5ff}
+.tile:hover,.tile:focus-visible{
+ background:linear-gradient(145deg,#1a3150,#142640);
+ border-color:#397fc1;box-shadow:0 9px 22px rgba(0,0,0,.18);
+}
+.tableWrap{
+ background:#101d30;border:1px solid #293e5d;border-radius:13px;
+ box-shadow:0 7px 20px rgba(0,0,0,.12);
+}
+table{border-collapse:separate;border-spacing:0}
+th{
+ background:#192b45;color:#9eb5d5;border-bottom:1px solid #2b4161;
+ font-size:10px;font-weight:700;letter-spacing:.065em;
+}
+td{color:#dce7f7;border-bottom:1px solid rgba(47,68,99,.58)}
+tbody tr:hover td{background:rgba(38,151,243,.075)}
+.empty,.loading{
+ color:#9bb0ce;background:rgba(17,29,48,.82);
+ border:1px dashed #344b6b;border-radius:12px;
+}
+.login{background:radial-gradient(ellipse at 50% 0%,rgba(32,112,194,.2),transparent 42%),#080f1c}
+.loginCard,.modalCard{
+ background:linear-gradient(145deg,#15243a,#101c2e);
+ border:1px solid #2c4262;border-radius:17px;
+ box-shadow:0 25px 80px rgba(0,0,0,.38);
+}
+.loginCard p,.formField,.loginCard label{color:#a7bad5}
+.loginCard input,.formField input,.formField select,.formField textarea,.inlineField{
+ background:#0b1728;border:1px solid #344b6c;color:#edf4ff;
+}
+.loginCard input:focus,.formField input:focus,.formField select:focus,.formField textarea:focus{
+ border-color:#2999f3;box-shadow:0 0 0 3px rgba(41,153,243,.12);
+}
+.modalShade{background:rgba(3,8,16,.82);backdrop-filter:blur(5px)}
+.modalHead{border-bottom-color:#2b4161}
+.modalActions,.modalFoot{border-top-color:#2b4161}
+.parameterEditor,.cardRecord{background:#101e32;border-color:#2b4161}
+.parameterList span{background:#192c47;border-color:#344d70;color:#c5d8f2}
+.status{background:#1b2d47;color:#c2d4ed;border:1px solid #30496c}
+.status.active{background:#123d38;color:#8ce4c5;border-color:#1d6b5b}
+.status.missed{background:#48232c;color:#ffaaa9;border-color:#8f3d4c}
+.status.draft{background:#44351d;color:#f2d18a;border-color:#705629}
+.workspaceHero{
+ border-color:#2c5480;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(35,145,239,.23),transparent 52%),
+  linear-gradient(115deg,#152d4b,#12243b 72%);
+ box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+.workspaceHero .eyebrow,.workspaceHeroStatus{color:#82c7ff}
+.workspaceHeroMain h2{color:#f1f7ff}
+.workspaceHeroMain p{color:#a4b8d4}
+.workspaceHeroStatus span{background:#35b8ff;box-shadow:0 0 0 4px rgba(53,184,255,.13)}
+.workspaceHeroAction{background:rgba(7,18,33,.52);border-color:#31577e}
+.workspaceHeroAction>span{color:#83c9ff}
+.workspaceHeroAction>b{color:#e3efff}
+.workspaceHeroAction>button{
+ border-color:#3a9df0;background:linear-gradient(110deg,#187bd5,#1767bd);color:#fff;
+}
+.workspaceHeroAction>button.workspaceHeroSecondary{border-color:#365477;background:#172b46;color:#d2e3fa}
+.error{color:#ffaaa9}
+.banner{background:#3b2029;border:1px solid #7d3b4b;border-radius:9px;padding:11px 13px}
+.sideFoot{border-color:#253a57;color:#8197b7}
+@media(max-width:1050px){
+ .layout{grid-template-columns:220px minmax(0,1fr)}
+}
+@media(max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .side{background:#0d192b;border-bottom:1px solid #263b59}
+}
+@media(max-width:600px){
+ main>header{background:#12223a;border-color:#2b4161}
+ .profile{background:transparent;border:0}
+}
