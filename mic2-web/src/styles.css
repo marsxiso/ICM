@@ -3026,3 +3026,21 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
  .cycleOwnerName{align-items:center}
  .cycleCardFoot:empty{display:none}
 }
+
+
+/* Render date navigation as clear, centered chevron glyphs */
+.cyclesArchiveHeader .archiveDayButton{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:0!important;
+ font-family:Arial,sans-serif!important;
+ font-size:27px!important;
+ font-weight:400!important;
+ line-height:1!important;
+ color:#dce8f5!important;
+ text-indent:0!important;
+}
+.cyclesArchiveHeader .archiveDayButton:before{content:none!important;display:none!important}
+.cyclesArchiveHeader .archiveDayButton.previousDay,
+.cyclesArchiveHeader .archiveDayButton.nextDay{padding-bottom:3px!important}
