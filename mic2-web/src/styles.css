@@ -2956,7 +2956,7 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
 /* Mobile production cards: no empty status row; align metadata on the product row */
 .cycleCardTop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;padding:0;border:0}
 .cycleProductLine{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;min-width:0}
-.cycleProductLine .cycleProduct{flex:1 1 100%;min-width:0;margin:0;font-size:15px;line-height:1.25}
+.cycleProductLine .cycleProduct{flex:1 1 110px;min-width:0;margin:0;font-size:15px;line-height:1.25}
 .cycleInstall,.cycleBin{font-size:12px;line-height:1.25}
 .cycleProductLine>.recordStatus{margin-left:auto;flex:0 0 auto}
 .cyclesArchiveHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0}
