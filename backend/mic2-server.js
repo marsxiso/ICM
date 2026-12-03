@@ -1058,7 +1058,7 @@ app.post('/api/qc/defects/:id/decisions', authenticate, requirePermission('qc:de
   const sourceBucket=d.rows[0].source_bucket||'production_pending_qc';
   const isolated=await c.query("SELECT COALESCE(SUM(CASE WHEN movement_type='in' THEN quantity WHEN movement_type IN ('out','return_to_production') THEN -quantity ELSE 0 END),0)::int AS quantity FROM mic2.isolator_movements WHERE defect_id=$1",[defectId]);
   const legacyIsolated=isolated.rows[0].quantity>=quantity;
-  const fromBucket=legacyIsolated?'isolator':sourceBucket;
+  const fromBucket=legacyIsolated?'isolator_external':sourceBucket;
   const m={...map[decisionType],from:fromBucket};
   const decision=await c.query('INSERT INTO mic2.defect_decisions(defect_id,decision_type,decided_quantity,decision_by,note) VALUES($1,$2,$3,$4,$5) RETURNING id',[defectId,decisionType,quantity,req.employee.id,note||null]);
   // Older QC inspections already moved defects into the isolator. Reuse that stock instead of moving it twice.
