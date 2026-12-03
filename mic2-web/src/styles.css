@@ -4378,7 +4378,7 @@ b,strong,th,.nav,.primary,.secondary,.smallButton{
 }
 @keyframes micSpin{to{transform:rotate(360deg)}}
 
-.pageMotion{animation:micPageEnter var(--mic-motion-slow) var(--mic-ease-out) both;transform-origin:top center}
+.pageMotion{animation:micPageFade var(--mic-motion-slow) var(--mic-ease-out) both;transform:none!important;}
 .pageMotion .pageHeader{animation:micCardEnter 260ms var(--mic-ease-out) both}
 .pageMotion .metrics>.metric,
 .pageMotion .tiles>.tile,
@@ -4439,3 +4439,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(130,150,173,.1
   transition-duration:.01ms!important;
  }
 }
+
+
+/* Lightweight loading feedback: never cover or clip the active workspace */
+.pageLoadingIndicator{position:fixed;z-index:1200;top:0;left:0;right:0;height:3px;pointer-events:none;background:rgba(132,153,176,.10);overflow:hidden}
+.pageLoadingIndicator:before{content:"";display:block;width:34%;height:100%;background:#91a8c0;box-shadow:0 0 10px rgba(145,168,192,.35);animation:micLoadingSweep 1.15s ease-in-out infinite}
+.pageLoadingIndicator span{display:none}
+.pageLoadingIndicator small{position:absolute;top:9px;right:12px;padding:5px 9px;border:1px solid #344250;border-radius:8px;background:#18222d;color:#b9c5d2;font-size:10px;box-shadow:0 5px 18px #0003}
+@keyframes micLoadingSweep{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
+@keyframes micPageFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.pageLoadingIndicator:before{animation:none;width:100%}.pageMotion{animation:none!important}}
