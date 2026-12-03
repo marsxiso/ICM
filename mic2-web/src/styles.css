@@ -3897,3 +3897,28 @@ a:hover{color:#e0e7ed!important}
  .qcHomeLink{min-height:46px!important}
  .qcHomeLink>b{font-size:11px!important}
 }
+
+
+/* Final mobile metric cleanup: readable labels, proportional values, no icon tiles */
+.qcHomeStatusLine .qcHomeRefresh{display:none!important}
+.qcHomeMetric{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:8px!important;min-height:82px!important;
+ padding:12px 13px!important;cursor:default!important
+}
+.qcHomeMetricIcon{display:none!important}
+.qcHomeMetricLabel{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:var(--mic-muted)!important;font-size:12px!important;font-weight:600!important;
+ line-height:1.35!important;letter-spacing:0!important;text-align:left!important
+}
+.qcHomeMetric>b{
+ display:block!important;margin:0!important;padding:0!important;
+ color:var(--mic-text)!important;font-size:21px!important;font-weight:750!important;
+ line-height:1.05!important;text-align:left!important
+}
+@media(max-width:420px){
+ .qcHomeMetric{min-height:76px!important;padding:10px 11px!important;gap:7px!important}
+ .qcHomeMetricLabel{font-size:12px!important;line-height:1.35!important}
+ .qcHomeMetric>b{font-size:20px!important}
+}
