@@ -3255,3 +3255,131 @@ a,.archiveClear,.cycleInstall,.cycleFinishedAt,.cyclesArchiveChevron,
   border:1px solid #50627a!important;color:#eaf1f2!important;font-size:11px!important
  }
 }
+
+
+/* =========================================================
+   MIC unified application theme — shared by every role/page
+   ========================================================= */
+:root{
+ --app-bg:#101216;
+ --app-bg-soft:#141a24;
+ --app-surface:#182434;
+ --app-surface-raised:#1d2b3d;
+ --app-surface-hover:#22334a;
+ --app-border:#34465d;
+ --app-border-soft:#2a3a50;
+ --app-text:#edf4ff;
+ --app-muted:#91a4bf;
+ --app-accent:#2787df;
+ --app-accent-hover:#3698f0;
+ --app-accent-soft:#173b60;
+ --app-success:#72c6a5;
+ --app-warning:#e5b86b;
+ --app-danger:#ef858b;
+ color-scheme:dark;
+}
+html,body,#root{min-height:100%;background:var(--app-bg)!important;color:var(--app-text)!important}
+body{background:radial-gradient(ellipse at 50% -18%,#1b2b42 0%,transparent 48%),var(--app-bg)!important}
+*{scrollbar-color:#40536d #151d29}
+::selection{background:#285b8c;color:#fff}
+main{background:transparent!important;color:var(--app-text)!important}
+main>header{border-bottom:1px solid var(--app-border-soft)!important;padding-bottom:18px!important;margin-bottom:24px!important}
+main>header h1,h1,h2,h3,h4{color:var(--app-text)!important;letter-spacing:-.025em}
+p,.muted,.subtle{color:var(--app-muted)!important}
+.side{background:#121a27!important;border-color:var(--app-border-soft)!important;color:var(--app-text)!important}
+.brand .mark{background:linear-gradient(145deg,#2c9bed,#1762a9)!important;color:#fff!important}
+.brand strong{color:var(--app-text)!important}
+.brand small,.sideFoot{color:var(--app-muted)!important}
+.nav{color:#aab9cf!important;border:1px solid transparent!important;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.nav.selected,.nav:hover{background:#1d3551!important;border-color:#2d4d70!important;color:#f2f7ff!important}
+.nav i{color:#91b5dc!important}
+.profile{background:var(--app-surface)!important;border-color:var(--app-border)!important;color:var(--app-text)!important}
+.avatar{background:#245b8b!important;color:#eff7ff!important}
+button,.primary,.secondary,.smallButton,.menuToggle,.iconButton{
+ font-family:inherit!important;font-weight:700!important;transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{
+ outline:2px solid #58a9ed!important;outline-offset:2px!important
+}
+.primary{
+ background:linear-gradient(180deg,#2c91e8,#1974c6)!important;
+ border:1px solid #3c9bec!important;color:#fff!important;
+ box-shadow:0 3px 10px #061a3040!important
+}
+.primary:hover:not(:disabled){background:linear-gradient(180deg,#3b9df0,#2383d8)!important;transform:translateY(-1px)}
+.secondary,.smallButton,.menuToggle,.iconButton{
+ background:#25364c!important;border:1px solid #405672!important;color:#e4efff!important
+}
+.secondary:hover:not(:disabled),.smallButton:hover:not(:disabled),.menuToggle:hover:not(:disabled),.iconButton:hover:not(:disabled){
+ background:#304762!important;border-color:#557394!important
+}
+button:disabled,.primary:disabled,.secondary:disabled{opacity:.48!important;cursor:not-allowed!important;transform:none!important}
+input,select,textarea,.formField input,.formField select,.formField textarea,.inlineField{
+ background:#111b29!important;border:1px solid #3a4d66!important;color:var(--app-text)!important;border-radius:9px!important
+}
+input::placeholder,textarea::placeholder{color:#7488a4!important}
+input:focus,select:focus,textarea:focus,.formField input:focus,.formField select:focus,.formField textarea:focus{
+ border-color:#4b9ce2!important;box-shadow:0 0 0 3px #2584d322!important;outline:0!important
+}
+option{background:#182434!important;color:var(--app-text)!important}
+.panel,.cardRecord,.parameterEditor,.measurementInstall,.metric,.tile,.tableWrap,
+.loginCard,.modalCard,.parameterEditor,.measurementCardItem,.measurementCardSummary,
+[class*="Panel"],[class*="panel"],[class*="Card"],[class*="card"],[class*="Metric"],[class*="metric"]{
+ color:var(--app-text)!important
+}
+.panel,.cardRecord,.parameterEditor,.measurementInstall,.metric,.tile,.tableWrap,
+.loginCard,.modalCard,.measurementCardItem,.measurementCardSummary,
+[class*="Panel"],[class*="panel"],[class*="Card"],[class*="card"],[class*="Metric"],[class*="metric"]{
+ background-color:var(--app-surface-raised)!important;border-color:var(--app-border)!important;
+ box-shadow:0 8px 24px #050b1426!important
+}
+.tile:hover,.metricClickable:hover,.measurementCardSummary:hover,[class*="Card"]:hover{
+ border-color:#496b91!important
+}
+.section{color:var(--app-text)!important}
+.section h2,.section h3,.section h4,.section strong{color:var(--app-text)!important}
+.section p{color:var(--app-muted)!important}
+.tableWrap{background:var(--app-surface)!important;overflow:auto!important}
+table{color:var(--app-text)!important}
+th{background:#1b2a3d!important;color:#a8bad2!important;border-color:var(--app-border)!important}
+td{color:#dce7f7!important;border-color:#2d3e55!important}
+tbody tr{background:transparent!important}
+tbody tr:nth-child(even){background:#1b293b55!important}
+tbody tr:hover{background:#2b405b66!important}
+.empty,.loading{color:var(--app-muted)!important}
+.status{border-color:#435873!important;background:#26374d!important;color:#dce9fa!important}
+.status.active{background:#183c38!important;border-color:#2d7462!important;color:#91dfc1!important}
+.status.warning{background:#44351f!important;border-color:#80633a!important;color:#f1ce8e!important}
+.status.draft{background:#253a55!important;border-color:#3b5f87!important;color:#b9d8fa!important}
+.status.missed{background:#482a35!important;border-color:#7c4657!important;color:#f2a9b5!important}
+.error,.modalError{color:#ff9da5!important}
+.banner.error,.error.banner{background:#482a35!important;border:1px solid #824957!important;border-radius:10px!important;padding:12px!important}
+.modalShade{background:#050a12c9!important;backdrop-filter:blur(5px)!important}
+.modalCard{background:#192638!important;border:1px solid #405572!important;color:var(--app-text)!important}
+.modalHead{border-bottom:1px solid var(--app-border)!important}
+.modalHead h2{color:var(--app-text)!important}
+.modalFoot,.modalActions{border-color:var(--app-border)!important}
+.loginCard{background:#192638!important;border-color:#405572!important}
+.loginCard input{background:#111b29!important}
+.loginCard input:focus{border-color:#4b9ce2!important}
+.loginCard .primary{background:linear-gradient(180deg,#2c91e8,#1974c6)!important}
+.calendarDay,.calendarToolbar,.calendarTop,.calendarViews button{
+ background:var(--app-surface)!important;border-color:var(--app-border)!important;color:var(--app-text)!important
+}
+.calendarViews button.active,.calendarDay[aria-selected="true"]{background:#214a70!important;border-color:#3d83bc!important}
+hr,.flyMobileDivider{border-color:var(--app-border)!important;background-color:var(--app-border)!important}
+a{color:#78baf0}
+a:hover{color:#a4d4ff}
+@media(max-width:900px){
+ main{padding:18px 14px 36px!important}
+ main>header{margin-bottom:18px!important;padding-bottom:13px!important}
+ main>header h1{font-size:21px!important}
+ .side{background:#121a27!important}
+ .panel,.cardRecord,.parameterEditor,.measurementInstall,.metric,.tile,.tableWrap,
+ [class*="Panel"],[class*="panel"],[class*="Card"],[class*="card"],[class*="Metric"],[class*="metric"]{
+  border-radius:13px!important
+ }
+ .section{gap:10px!important;align-items:flex-start!important}
+ .section h2,.section h3{font-size:15px!important}
+ button,.primary,.secondary,.smallButton{min-height:38px}
+}
