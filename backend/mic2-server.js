@@ -1124,9 +1124,19 @@ app.post('/api/qc/isolator/:id/movements', authenticate, requirePermission('qc:d
   const stock=await c.query("SELECT COALESCE(SUM(CASE WHEN movement_type='in' THEN quantity WHEN movement_type IN ('out','return_to_production') THEN -quantity ELSE 0 END),0)::int AS quantity FROM mic2.isolator_movements WHERE defect_id=$1",[defectId]);
   const remaining=stock.rows[0].quantity;
   if(quantity>remaining)throw Object.assign(new Error('В изоляторе осталось '+remaining+' деталей'),{status:409});
+  // Legacy QC inspections placed stock in isolator_external; newer decisions use isolator.
+  // Debit the bucket that actually holds this defect's balance to keep the quantity ledger consistent.
+  const ledger=await c.query(`SELECT
+    COALESCE(SUM(CASE WHEN to_bucket='isolator_external' THEN quantity WHEN from_bucket='isolator_external' THEN -quantity ELSE 0 END),0)::int AS external_quantity,
+    COALESCE(SUM(CASE WHEN to_bucket='isolator' THEN quantity WHEN from_bucket='isolator' THEN -quantity ELSE 0 END),0)::int AS internal_quantity
+    FROM mic2.cycle_quantity_movements WHERE defect_id=$1`,[defectId]);
+  const externalQuantity=Math.max(0,ledger.rows[0].external_quantity);
+  const internalQuantity=Math.max(0,ledger.rows[0].internal_quantity);
+  const fromBucket=externalQuantity>=quantity?'isolator_external':internalQuantity>=quantity?'isolator':null;
+  if(!fromBucket)throw Object.assign(new Error('Не удалось определить остаток детали в количественном учёте. Обратитесь к администратору.'),{status:409});
   const m=map[actionType];
   await c.query("INSERT INTO mic2.isolator_movements(defect_id,movement_type,quantity,confirmed_by,note) VALUES($1,$2,$3,$4,$5)",[defectId,m.isolatorMovement,quantity,req.employee.id,note||actionType]);
-  await c.query('INSERT INTO mic2.cycle_quantity_movements(cycle_id,movement_type,from_bucket,to_bucket,quantity,defect_id,entered_by,note) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[d.rows[0].cycle_id,m.movement,'isolator',m.to,quantity,defectId,req.employee.id,note||actionType]);
+  await c.query('INSERT INTO mic2.cycle_quantity_movements(cycle_id,movement_type,from_bucket,to_bucket,quantity,defect_id,entered_by,note) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[d.rows[0].cycle_id,m.movement,fromBucket,m.to,quantity,defectId,req.employee.id,note||actionType]);
   await c.query('INSERT INTO mic2.defect_dispositions(defect_id,decision_id,disposition_type,quantity,performed_by,confirmed_by,note) VALUES($1,NULL,$2,$3,$4,$4,$5)',[defectId,m.disposition,quantity,req.employee.id,note||null]);
   await c.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data,reason)
    VALUES($1,$2,'isolator_disposition','defect',$3,$4::jsonb,$5::jsonb,$6)`,
