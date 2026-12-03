@@ -153,10 +153,8 @@ function InspectionHistory({data,refresh}){
 }
 function RoleLinks({nav,onNavigate}){return <><div className="section"><div><h2>Рабочие разделы</h2></div></div><div className="tiles">{nav.filter(([id])=>id!=='overview').map(([id,ic,label])=><button className="tile" key={id} type="button" onClick={()=>onNavigate(id)}><i>{ic}</i><b>{label}</b></button>)}</div></>;}
 function RoleOverview({title,description,metrics,nav,onNavigate,onRefresh}){
- const links=nav.filter(([id])=>id!=='overview');
  const pendingCycles=Number(metrics[0]?.[1]||0), pendingQuantity=Number(metrics[1]?.[1]||0);
  const urgent=pendingCycles>0||pendingQuantity>0;
- const icons={'qc':'✓','qc-history':'◷','qc-fly':'⌁','qc-production':'▣','qc-calendar':'▦','qc-boxes':'▤'};
  return <div className="qcHome">
   <div className="qcHomeStatusLine">
    <span className={'qcHomePulse '+(urgent?'attention':'')}></span>
@@ -165,10 +163,6 @@ function RoleOverview({title,description,metrics,nav,onNavigate,onRefresh}){
   <section className="qcHomeStatsSection">
    <div className="qcHomeSectionTitle"><h3>Показатели</h3></div>
    <div className="qcHomeMetrics">{metrics.map(([label,value,note,target],i)=><article className={'qcHomeMetric metricTone'+i} key={label}><span className="qcHomeMetricLabel">{label}</span><b>{value}</b></article>)}</div>
-  </section>
-  <section className="qcHomeToolsSection">
-   <div className="qcHomeSectionTitle"><h3>Рабочие разделы</h3></div>
-   <div className="qcHomeLinks">{links.map(([id,ic,label])=><button type="button" className="qcHomeLink" key={id} onClick={()=>onNavigate(id)}><span className="qcHomeLinkIcon">{icons[id]||ic}</span><b>{label}</b><i>›</i></button>)}</div>
   </section>
  </div>;
 }
