@@ -3044,3 +3044,42 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
 .cyclesArchiveHeader .archiveDayButton:before{content:none!important;display:none!important}
 .cyclesArchiveHeader .archiveDayButton.previousDay,
 .cyclesArchiveHeader .archiveDayButton.nextDay{padding-bottom:3px!important}
+
+
+/* Mobile navigation opens as an overlay drawer; keep the active page in place */
+@media(max-width:900px){
+ .side.menuOpen{
+  position:fixed!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  z-index:1000!important;
+  display:flex!important;
+  flex-direction:column!important;
+  max-height:min(82vh,720px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  padding:12px 15px 16px!important;
+  background:#121f27!important;
+  border:1px solid #30464d!important;
+  border-radius:0 0 16px 16px!important;
+  box-shadow:0 18px 40px #0009!important;
+ }
+ .side.menuOpen:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:#050b10a8;
+ }
+ .side.menuOpen .sideTop{flex:0 0 auto}
+ .side.menuOpen .nav{
+  display:flex!important;
+  flex:0 0 auto;
+  width:100%;
+  margin:4px 0!important;
+  padding:11px 12px!important;
+ }
+ .side.menuOpen .sideDivider{display:block;flex:0 0 1px;margin:8px 0;background:#30464d}
+ .side.menuOpen .navLabel{display:inline}
+}
