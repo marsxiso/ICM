@@ -1007,3 +1007,168 @@ tbody tr:hover td{background:rgba(38,151,243,.075)}
  main>header{background:#12223a;border-color:#2b4161}
  .profile{background:transparent;border:0}
 }
+
+
+/* Final blue-only pass: override legacy teal/green component styles */
+:root{
+ --mic-bg:#080f1c;
+ --mic-surface:#111d30;
+ --mic-surface-raised:#17263d;
+ --mic-border:#293b56;
+ --mic-muted:#91a4bf;
+ --mic-accent:#2697f3;
+ --accent:#2697f3;
+ --line:#293b56;
+ --surface-2:#17263d;
+ --text:#e8effb;
+ --muted:#91a4bf;
+}
+html,body{background-color:#080f1c;color:#e8effb}
+main .tableWrap th,
+.tableWrap th,
+.flyScheduleTable th{
+ background:#1a2c47!important;
+ color:#a9c5e8!important;
+ border-bottom:1px solid #30496c!important;
+}
+main .tableWrap tbody tr:hover,
+main .tableWrap tbody tr:hover td,
+.flyScheduleTable tbody tr:hover,
+tbody tr:hover{background:#1b3150!important}
+.tableWrap,.flyScheduleTable,.flySchedulePanel{
+ background:#101d30!important;border-color:#293e5d!important;
+}
+.profile .secondary,.profile button.secondary{
+ background:#172943!important;border-color:#344d70!important;color:#d4e3f8!important;
+}
+.primary,.workspaceHeroAction>button,.qcHomeHeroAction button{
+ background:linear-gradient(135deg,#2189e8,#1268c7)!important;
+ border-color:#399ef5!important;color:#fff!important;
+}
+.primary:hover:not(:disabled),.workspaceHeroAction>button:hover,.qcHomeHeroAction button:hover{
+ background:linear-gradient(135deg,#299af5,#1975d4)!important;
+}
+.secondary,.menuToggle,.qcHomeSecondaryAction{
+ background:#172943!important;border-color:#344d70!important;color:#d4e3f8!important;
+}
+.secondary:hover:not(:disabled),.menuToggle:hover{
+ background:#203858!important;border-color:#4774a8!important;
+}
+.nav.selected{
+ background:linear-gradient(100deg,#183d62,#152d4b)!important;
+ border-color:#285b8c!important;color:#eff7ff!important;
+ box-shadow:inset 3px 0 #2697f3!important;
+}
+.nav:hover:not(.selected){background:#172a44!important;color:#eaf3ff!important}
+.metric,.tile,.panel,.operatorActiveWork,.operatorNoWork,.qcPackCard,
+.qcCartonStats article,.qcCartonEmpty,.parameterEditor,.cardRecord,
+.measurementInstall,.sheetPreview,.measurementCardItem,.flySchedulePanel,
+.patternList,.patternItem,.calendarToolbar,.calendarGrid,.calendarWeekday,
+.dayDetailRow,.formHint,.qcCartonDetailGrid>div{
+ background:linear-gradient(145deg,#15243a,#101d30)!important;
+ border-color:#293e5d!important;color:#e8effb;
+}
+.metric:hover,.tile:hover,.tile:focus-visible,
+.qcCartonFilters button:hover,.metricClickable:hover{
+ border-color:#397fc1!important;
+ background:#1a3150!important;
+}
+.status.active,.status.selected,.qcCartonFilters button.selected{
+ background:#173b60!important;border-color:#2d6598!important;color:#a9d8ff!important;
+}
+.status.draft{background:#44351d!important;border-color:#705629!important;color:#f2d18a!important}
+.status.warning{background:#3b321d!important;border-color:#705a2b!important;color:#f0d38d!important}
+.status.missed,.status.danger{background:#48232c!important;border-color:#8f3d4c!important;color:#ffaaa9!important}
+.checkField input{accent-color:#2697f3!important}
+.formField input,.formField select,.formField textarea,.inlineField,
+.qcCartonActionModal input,.qcCartonSearch,.decisionForm select,
+.decisionForm input{
+ background:#0b1728!important;border-color:#344b6c!important;color:#edf4ff!important;
+}
+.formField input:focus,.formField select:focus,.formField textarea:focus,
+.inlineField:focus,.qcCartonActionModal input:focus,.qcCartonSearch:focus{
+ border-color:#2999f3!important;box-shadow:0 0 0 3px rgba(41,153,243,.14)!important;
+}
+.calendarDay,.calendarDay.today,.calendarDay.weekend{
+ background:#111f34!important;border-color:#293e5d!important;
+}
+.calendarDay.today{box-shadow:inset 0 0 0 1px #2865a0}
+.calendarDate{color:#e1edff!important}
+.calendarDate:hover{background:#1b3658!important}
+.calendarWeekday{background:#1a2c47!important;color:#a9c5e8!important}
+.dayShift,.shiftEvent.dayShift,.calendarShiftDay{
+ background:#18395a!important;border-left-color:#3a9df0!important;color:#dceeff!important;
+}
+.nightShift,.shiftEvent.nightShift{
+ background:#292d52!important;border-left-color:#8b91ef!important;color:#e5e6ff!important;
+}
+.qcShift,.shiftEvent.qcShift{
+ background:#40331e!important;border-left-color:#d6a64f!important;color:#f6e5bd!important;
+}
+.calendarLegend .legendDay{background:#3a9df0!important}
+.calendarLegend .legendNight{background:#8b91ef!important}
+.calendarLegend .legendQc{background:#d6a64f!important}
+.qcCartonNumber,.measurementCardChevron,.qcHomeRefresh,
+.qcHomeMetricArrow,.qcHomeActionStrip>button i{color:#65baff!important}
+.qcPackProgress,.qcCartonFill{background:#263c59!important}
+.qcPackProgress span,.qcCartonFill span{
+ background:linear-gradient(90deg,#197bd2,#55b7ff)!important;
+}
+.qcCartonFilters button{
+ background:#172943!important;border-color:#344d70!important;color:#c5d8f2!important;
+}
+.qcCartonFilters button b{color:#eef6ff!important}
+.qcHomeHero{
+ background:
+  radial-gradient(ellipse at 78% 48%,rgba(38,151,243,.19),transparent 35%),
+  linear-gradient(112deg,#152d4b,#12243b 68%,#101d30)!important;
+ border-color:#2c5480!important;
+}
+.qcHomeHero .eyebrow,.qcHomeHeroStatus{color:#82c7ff!important}
+.qcHomeHero h2{color:#f1f7ff!important}
+.qcHomeHero p{color:#a4b8d4!important}
+.qcHomePulse{background:#35b8ff!important;box-shadow:0 0 0 4px rgba(53,184,255,.13)!important}
+.qcHomeRing{
+ border-color:#3c78ad!important;
+ background:radial-gradient(circle,#1d4770 0%,#152f4c 65%,#101d30 66%)!important;
+ box-shadow:0 0 35px rgba(38,151,243,.14),inset 0 0 22px rgba(77,166,235,.1)!important;
+}
+.qcHomeRing span{color:#b8d9f8!important}
+.qcHomeRing b{color:#80c8ff!important}
+.qcHomeOrbit{border-color:rgba(95,174,239,.18)!important}
+.qcHomeMetric,.qcHomeLink,.qcHomeActionHeading,
+.qcHomeActionStrip>button{
+ background:linear-gradient(145deg,#15243a,#101d30)!important;
+ border-color:#293e5d!important;color:#e8effb!important;
+}
+.qcHomeMetric:hover,.qcHomeLink:hover,.qcHomeActionStrip>button:hover{
+ background:#1a3150!important;border-color:#397fc1!important;
+}
+.qcHomeMetricIcon,.qcHomeLinkIcon{
+ background:#1b3d60!important;color:#80c8ff!important;
+}
+.qcHomeMetricLabel,.qcHomeMetric>small,.qcHomeLink small,
+.qcHomeActionHeading>small{color:#91a4bf!important}
+.qcHomeMetric>b{color:#f3f7ff!important}
+.qcHomeLinkPrimary{background:#17365a!important;border-color:#326da5!important}
+.qcHomeTaskDot{background:#35b8ff!important}
+.qcHomeHeroAction{background:rgba(7,18,33,.58)!important;border-color:#31577e!important}
+.qcHomeHeroAction>span{color:#83c9ff!important}
+.qcHomeHeroAction>b{color:#e3efff!important}
+.qcHomeActionStrip>button i{color:#65baff!important}
+.qcCartonTimelineDot{background:#35a8f4!important}
+.qcCartonTimelineItem:not(:last-child):before{background:#30496c!important}
+.qcCartonTimelineItem p{color:#b7c8df!important}
+.parameterList span{background:#192c47!important;border-color:#344d70!important;color:#c5d8f2!important}
+.measurementCardSummary:hover{background:#1a3150!important}
+.measurementCardChevron{color:#65baff!important}
+.flyScheduleTable th{background:#1a2c47!important;color:#a9c5e8!important}
+.flyScheduleTable td{border-bottom-color:#293e5d!important}
+.flyJournalEmpty b{color:#dceaff!important}
+.flyJournalEmpty span{color:#91a4bf!important}
+.workspaceHero{
+ background:radial-gradient(ellipse at 12% 0%,rgba(35,145,239,.2),transparent 52%),linear-gradient(115deg,#152d4b,#12243b 72%)!important;
+ border-color:#2c5480!important;
+}
+.workspaceHeroAction{background:rgba(7,18,33,.52)!important;border-color:#31577e!important}
+.workspaceHeroAction>button{background:linear-gradient(110deg,#187bd5,#1767bd)!important}
