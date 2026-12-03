@@ -2626,3 +2626,28 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
   border-radius:50%!important;animation:micQuietSpin .8s linear infinite!important;
 }
 @keyframes micQuietSpin{to{transform:rotate(360deg)}}
+
+/* During every data load show only the branded splash, never a second inline loader */
+.loadingScreen.loadingOverlay{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:100vh!important;min-height:100dvh!important;
+  z-index:100000!important;
+  display:grid!important;place-items:center!important;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(116,132,151,.12),transparent 38%),
+    radial-gradient(ellipse at 85% 5%,rgba(88,103,122,.12),transparent 32%),
+    linear-gradient(160deg,#171b22 0%,#101318 58%,#0d1015 100%)!important;
+}
+.loadingScreen.loadingOverlay .loadingCard{
+  background:linear-gradient(155deg,rgba(34,40,49,.98),rgba(22,27,34,.98))!important;
+  border-color:rgba(151,165,183,.2)!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.035)!important;
+}
+.loadingScreen.loadingOverlay .loadingOrbit{
+  border-top-color:#aab8c7!important;border-right-color:rgba(170,184,199,.48)!important;
+}
+.loadingScreen.loadingOverlay .loadingOrbit:before{border-color:rgba(170,184,199,.2)!important}
+.loadingScreen.loadingOverlay .loadingOrbit i{background:#c2ceda!important;box-shadow:0 0 13px rgba(170,184,199,.55)!important}
+.loadingScreen.loadingOverlay .loadingCard p{color:#eef0f3!important}
+.loadingScreen.loadingOverlay .loadingCard small{color:#a1aab6!important}
