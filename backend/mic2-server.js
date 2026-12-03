@@ -186,7 +186,7 @@ const ROLE_ACCESS = Object.freeze({
   cnc_operator: ['dashboard:read', 'bins:read', 'products:read', 'cycles:own:read', 'cycles:own:start', 'output:own:write', 'shift_schedule:own:read'],
   qc_controller: ['dashboard:read', 'qc:queue:read', 'qc:inspect:write', 'qc:own:read', 'qc:cards:read', 'qc:defects:read', 'qc:own:shifts', 'qc:production:read', 'qc:fly:read', 'qc:fly:write'],
   qc_manager: ['dashboard:read', 'qc:queue:read', 'qc:inspect:write', 'qc:all:read', 'qc:cards:read', 'qc:cards:write', 'qc:defects:read', 'qc:defects:decide', 'qc:own:shifts', 'qc:production:read', 'qc:fly:read', 'qc:fly:write', 'shift_schedule:read', 'shift_schedule:write'],
-  technical_director: ['dashboard:read', 'products:read', 'reports:read'],
+  technical_director: ['dashboard:read', 'products:read', 'reports:read', 'materials:read'],
 });
 function requireRoles(...roles) {
   return (req,res,next) => roles.includes(req.employee.role_code)
@@ -1603,6 +1603,155 @@ app.post('/api/cycles/:id/output', authenticate, requirePermission('output:own:w
     if(finish&&!cycle.rows[0].production_finished_at)await c.query('UPDATE mic2.production_cycles SET production_finished_at=NOW() WHERE id=$1',[req.params.id]);
     await c.query('COMMIT');res.status(201).json({ok:true,entry:entry.rows[0],production_finished:finish});
   }catch(e){await c.query('ROLLBACK').catch(()=>{});if(e.status)return res.status(e.status).json({ok:false,message:e.message});next(e);}finally{c.release();}
+});
+
+
+// Incoming customer-supplied raw material. Production can only allocate QC-admitted stock.
+app.get('/api/materials', authenticate, requirePermission('materials:read'), async (req,res,next)=>{
+  try {
+    const r=await pool.query(`
+      SELECT r.id,r.receipt_no,r.received_at,r.supplier_name,r.customer_name,r.status,
+        COUNT(i.id)::int AS item_count,
+        COALESCE(SUM(i.received_quantity),0)::numeric(14,3) AS received_total,
+        COALESCE(SUM(i.admitted_quantity-i.allocated_quantity-i.consumed_quantity),0)::numeric(14,3) AS available_total
+      FROM mic2.incoming_material_receipts r
+      LEFT JOIN mic2.incoming_material_items i ON i.receipt_id=r.id
+      GROUP BY r.id ORDER BY r.received_at DESC,r.id DESC
+    `);
+    res.json({ok:true,receipts:r.rows});
+  } catch(e){next(e);}
+});
+
+app.get('/api/materials/production-cycles', authenticate, requirePermission('materials:allocate'), async (_req,res,next)=>{
+  try {
+    const r=await pool.query(`
+      SELECT c.id,c.cycle_no,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
+        c.cycle_status,c.started_at
+      FROM mic2.production_cycles c
+      WHERE c.cycle_status='active'
+      ORDER BY c.started_at DESC
+    `);
+    res.json({ok:true,cycles:r.rows});
+  } catch(e){next(e);}
+});
+
+app.get('/api/materials/:receiptId', authenticate, requirePermission('materials:read'), async(req,res,next)=>{
+  try {
+    const receipt=await pool.query('SELECT * FROM mic2.incoming_material_receipts WHERE id=$1',[req.params.receiptId]);
+    if(!receipt.rowCount)return res.status(404).json({ok:false,message:'Поступление не найдено'});
+    const items=await pool.query(`
+      SELECT i.*,
+        COALESCE((SELECT json_agg(d ORDER BY d.id) FROM mic2.incoming_material_documents d WHERE d.item_id=i.id),'[]'::json) AS documents,
+        COALESCE((SELECT json_agg(x ORDER BY x.inspected_at DESC) FROM mic2.incoming_material_inspections x WHERE x.item_id=i.id),'[]'::json) AS inspections,
+        COALESCE((SELECT json_agg(json_build_object('id',a.id,'cycle_id',a.cycle_id,'cycle_no',c.cycle_no,'bin_id',c.bin_id,'product_name',c.product_name_snapshot,'allocated_quantity',a.allocated_quantity,'returned_quantity',a.returned_quantity,'consumed_quantity',a.consumed_quantity,'unit_code',i.unit_code,'allocated_at',a.allocated_at) ORDER BY a.allocated_at DESC) FROM mic2.incoming_material_allocations a JOIN mic2.production_cycles c ON c.id=a.cycle_id WHERE a.item_id=i.id),'[]'::json) AS allocations
+      FROM mic2.incoming_material_items i WHERE i.receipt_id=$1 ORDER BY i.line_no
+    `,[req.params.receiptId]);
+    res.json({ok:true,receipt:receipt.rows[0],items:items.rows});
+  } catch(e){next(e);}
+});
+
+app.post('/api/materials', authenticate, requirePermission('materials:write'), async(req,res,next)=>{
+  const b=req.body||{}, items=Array.isArray(b.items)?b.items:[];
+  if(!String(b.supplier_name||'').trim()||!items.length)return res.status(400).json({ok:false,message:'Укажите поставщика и хотя бы одну позицию сырья'});
+  const validUnits=['kg','pcs','m','sheet','bar','other'];
+  for(const [i,x] of items.entries()){
+    if(!String(x.material_name||'').trim()||!String(x.steel_grade||'').trim()||!String(x.material_size||'').trim()||!validUnits.includes(x.unit_code)||!Number.isFinite(Number(x.received_quantity))||Number(x.received_quantity)<=0)
+      return res.status(400).json({ok:false,message:'Проверьте наименование, марку, размер, единицу и количество в строке '+(i+1)});
+  }
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    const r=await client.query(`INSERT INTO mic2.incoming_material_receipts(receipt_no,supplier_name,customer_name,delivery_note_no,general_note,created_by)
+      VALUES('PENDING',$1,$2,$3,$4,$5) RETURNING id`,
+      [String(b.supplier_name).trim(),b.customer_name||null,b.delivery_note_no||null,b.general_note||null,req.employee.id]);
+    const receiptId=r.rows[0].id, receiptNo='DM-'+new Date().getFullYear()+'-'+String(receiptId).padStart(6,'0');
+    await client.query('UPDATE mic2.incoming_material_receipts SET receipt_no=$2 WHERE id=$1',[receiptId,receiptNo]);
+    for(let i=0;i<items.length;i++){
+      const x=items[i];
+      const it=await client.query(`INSERT INTO mic2.incoming_material_items(receipt_id,line_no,material_name,steel_grade,material_size,batch_no,unit_code,unit_label,received_quantity,note)
+        VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) RETURNING id`,
+        [receiptId,i+1,String(x.material_name).trim(),String(x.steel_grade).trim(),String(x.material_size).trim(),x.batch_no||null,x.unit_code,x.unit_label||null,Number(x.received_quantity),x.note||null]);
+      const docs=Array.isArray(x.documents)?x.documents:[];
+      for(const d of docs){
+        if(!['delivery_note','quality_certificate','material_passport','other'].includes(d.document_type))continue;
+        await client.query(`INSERT INTO mic2.incoming_material_documents(item_id,document_type,document_no,file_uri,original_filename,note)
+          VALUES($1,$2,$3,$4,$5,$6)`,
+          [it.rows[0].id,d.document_type,d.document_no||null,d.file_uri||null,d.original_filename||null,d.note||null]);
+      }
+    }
+    await client.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,after_data)
+      VALUES($1,$2,'material_receipt_created','material_receipt',$3,$4::jsonb)`,
+      [req.employee.id,req.employee.role_code,receiptId,JSON.stringify({receipt_no:receiptNo,item_count:items.length})]);
+    await client.query('COMMIT');
+    res.status(201).json({ok:true,receipt_id:receiptId,receipt_no:receiptNo});
+  }catch(e){await client.query('ROLLBACK').catch(()=>{});next(e);}finally{client.release();}
+});
+
+app.post('/api/materials/items/:itemId/inspect', authenticate, requirePermission('materials:inspect'), async(req,res,next)=>{
+  const b=req.body||{}, itemId=Number(req.params.itemId), qty=Number(b.checked_quantity);
+  const decision=b.decision;
+  if(!Number.isSafeInteger(itemId)||itemId<1||!Number.isFinite(qty)||qty<=0||!['admitted','quarantine','rejected'].includes(decision))
+    return res.status(400).json({ok:false,message:'Укажите количество и решение ОТК'});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    const ir=await client.query(`SELECT i.*,r.id AS receipt_id FROM mic2.incoming_material_items i
+      JOIN mic2.incoming_material_receipts r ON r.id=i.receipt_id WHERE i.id=$1 FOR UPDATE OF i`,[itemId]);
+    if(!ir.rowCount)throw Object.assign(new Error('Позиция сырья не найдена'),{status:404});
+    const item=ir.rows[0];
+    const already=Number(item.admitted_quantity)+Number(item.quarantined_quantity)+Number(item.rejected_quantity);
+    if(qty>Number(item.received_quantity)-already)throw Object.assign(new Error('Количество проверки превышает непроверенный остаток'),{status:409});
+    const docs=await client.query(`SELECT document_type,BOOL_AND(checked) AS checked FROM mic2.incoming_material_documents WHERE item_id=$1 GROUP BY document_type`,[itemId]);
+    const docMap=Object.fromEntries(docs.rows.map(x=>[x.document_type,x.checked]));
+    const allDocs=['delivery_note','quality_certificate','material_passport'].every(k=>docMap[k]===true);
+    const flags=['document_match','grade_match','characteristics_match','quantity_match'];
+    const allMatch=flags.every(k=>b[k]===true);
+    const visualIssue=['visual_corrosion','visual_damage','visual_deformation','visual_contamination'].some(k=>b[k]===true)||!!String(b.visual_other||'').trim();
+    if(decision==='admitted'&&(!allDocs||!allMatch||visualIssue))
+      throw Object.assign(new Error('Допуск невозможен: проверьте все три документа, совпадение данных и отсутствие визуальных замечаний'),{status:409});
+    const ins=await client.query(`INSERT INTO mic2.incoming_material_inspections(item_id,controller_id,document_match,grade_match,characteristics_match,quantity_match,visual_corrosion,visual_damage,visual_deformation,visual_contamination,visual_other,decision,checked_quantity,comment)
+      VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING id`,
+      [itemId,req.employee.id,b.document_match===true,b.grade_match===true,b.characteristics_match===true,b.quantity_match===true,b.visual_corrosion===true,b.visual_damage===true,b.visual_deformation===true,b.visual_contamination===true,b.visual_other||null,decision,qty,b.comment||null]);
+    const column=decision==='admitted'?'admitted_quantity':decision==='quarantine'?'quarantined_quantity':'rejected_quantity';
+    await client.query(`UPDATE mic2.incoming_material_items SET ${column}=${column}+$2 WHERE id=$1`,[itemId,qty]);
+    await client.query(`INSERT INTO mic2.incoming_material_movements(item_id,movement_type,quantity,unit_code,performed_by,note)
+      VALUES($1,$2,$3,$4,$5,$6)`,[itemId,decision,qty,item.unit_code,req.employee.id,b.comment||null]);
+    await client.query(`UPDATE mic2.incoming_material_receipts SET status=CASE
+      WHEN EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.quarantined_quantity>0) THEN 'quarantine'
+      WHEN EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity>0)
+       AND NOT EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity+x.quarantined_quantity+x.rejected_quantity<x.received_quantity) THEN 'admitted'
+      WHEN EXISTS(SELECT 1 FROM mic2.incoming_material_items x WHERE x.receipt_id=$1 AND x.admitted_quantity>0) THEN 'partially_admitted'
+      ELSE 'pending_qc' END,updated_at=now() WHERE id=$1`,[item.receipt_id]);
+    await client.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,after_data,reason)
+      VALUES($1,$2,'material_inspected','material_item',$3,$4::jsonb,$5)`,
+      [req.employee.id,req.employee.role_code,itemId,JSON.stringify({inspection_id:ins.rows[0].id,decision,quantity:qty,unit_code:item.unit_code}),b.comment||null]);
+    await client.query('COMMIT');res.status(201).json({ok:true,inspection_id:ins.rows[0].id,decision});
+  }catch(e){await client.query('ROLLBACK').catch(()=>{});if(e.status)return res.status(e.status).json({ok:false,message:e.message});next(e);}finally{client.release();}
+});
+
+app.post('/api/materials/items/:itemId/allocate', authenticate, requirePermission('materials:allocate'), async(req,res,next)=>{
+  const b=req.body||{}, itemId=Number(req.params.itemId), cycleId=Number(b.cycle_id), qty=Number(b.quantity);
+  if(!Number.isSafeInteger(itemId)||itemId<1||!Number.isSafeInteger(cycleId)||cycleId<1||!Number.isFinite(qty)||qty<=0)
+    return res.status(400).json({ok:false,message:'Укажите производственное задание и количество'});
+  const client=await pool.connect();
+  try{
+    await client.query('BEGIN');
+    const ir=await client.query('SELECT * FROM mic2.incoming_material_items WHERE id=$1 FOR UPDATE',[itemId]);
+    if(!ir.rowCount)throw Object.assign(new Error('Позиция сырья не найдена'),{status:404});
+    const item=ir.rows[0], available=Number(item.admitted_quantity)-Number(item.allocated_quantity)-Number(item.consumed_quantity);
+    if(qty>available)throw Object.assign(new Error('Недостаточно допущенного остатка сырья'),{status:409});
+    const cycle=await client.query("SELECT id FROM mic2.production_cycles WHERE id=$1 AND cycle_status='active' FOR UPDATE",[cycleId]);
+    if(!cycle.rowCount)throw Object.assign(new Error('Активное производственное задание не найдено'),{status:404});
+    const a=await client.query(`INSERT INTO mic2.incoming_material_allocations(item_id,cycle_id,allocated_quantity,allocated_by,note)
+      VALUES($1,$2,$3,$4,$5) RETURNING id`,[itemId,cycleId,qty,req.employee.id,b.note||null]);
+    await client.query('UPDATE mic2.incoming_material_items SET allocated_quantity=allocated_quantity+$2 WHERE id=$1',[itemId,qty]);
+    await client.query(`INSERT INTO mic2.incoming_material_movements(item_id,allocation_id,movement_type,quantity,unit_code,performed_by,note)
+      VALUES($1,$2,'allocated',$3,$4,$5,$6)`,[itemId,a.rows[0].id,qty,item.unit_code,req.employee.id,b.note||null]);
+    await client.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,after_data)
+      VALUES($1,$2,'material_allocated','material_allocation',$3,$4::jsonb)`,
+      [req.employee.id,req.employee.role_code,a.rows[0].id,JSON.stringify({item_id:itemId,cycle_id:cycleId,quantity:qty,unit_code:item.unit_code})]);
+    await client.query('COMMIT');res.status(201).json({ok:true,allocation_id:a.rows[0].id,available_after:available-qty,unit_code:item.unit_code});
+  }catch(e){await client.query('ROLLBACK').catch(()=>{});if(e.status)return res.status(e.status).json({ok:false,message:e.message});next(e);}finally{client.release();}
 });
 
 app.use((error, _req, res, _next) => {
