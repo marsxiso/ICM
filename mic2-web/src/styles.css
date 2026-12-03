@@ -850,3 +850,123 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:12px}
  .workspaceHeroAction>button{min-width:0}
 }
 @media(max-width:420px){.workspaceHeroAction{grid-template-columns:minmax(0,1fr)}}
+
+
+
+/* ICM corporate visual theme — dark industrial navy with cyan accents */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+:root{
+  font-family:Montserrat,Manrope,Arial,sans-serif;
+  color:#edf3f7;
+  background:#080f17;
+  --mic-bg:#080f17;
+  --mic-panel:#111d29;
+  --mic-panel-2:#172635;
+  --mic-border:#2a3c4d;
+  --mic-muted:#9aabba;
+  --mic-cyan:#19b8eb;
+  --mic-cyan-2:#078dc5;
+  --mic-white:#f5f8fb;
+  --mic-good:#2b9958;
+  --mic-warn:#d99b32;
+  --mic-bad:#c94343;
+}
+html,body,#root{min-height:100%;background:#080f17}
+body{background:radial-gradient(ellipse at 70% 0%,#142b3c 0%,transparent 42%),linear-gradient(135deg,#080f17,#0b1520 60%,#0a111a);color:var(--mic-white)}
+button,input,select,textarea{font-family:inherit}
+.layout{grid-template-columns:258px minmax(0,1fr);background:transparent}
+.side{position:relative;background:linear-gradient(180deg,#0d1823 0%,#0a141e 75%,#101e2b 100%);border-right:1px solid #26394a;padding:22px 14px;box-shadow:8px 0 30px #0002}
+.side:after{content:"";position:absolute;left:0;right:0;bottom:0;height:150px;pointer-events:none;background:linear-gradient(0deg,#122b3b66,transparent)}
+.sideTop{padding:3px 8px 18px;margin-bottom:12px;border-bottom:1px solid #26394a}
+.side .brand{gap:11px;margin:0}
+.side .mark{width:38px;height:38px;border-radius:8px;background:linear-gradient(135deg,#20c5f3,#087eaf);color:white;box-shadow:0 0 22px #08aee933}
+.brand strong{font-size:18px;letter-spacing:.04em;color:#f5f8fb}
+.brand small{color:#92a7b9}
+.nav{position:relative;z-index:1;width:100%;min-height:41px;margin:3px 0;padding:10px 12px;border:1px solid transparent;border-radius:7px;color:#c0ccd6;font-size:11px;font-weight:600;letter-spacing:-.01em;transition:background .16s,border-color .16s,color .16s}
+.nav i{width:21px;color:#b9c9d6;font-size:16px}
+.nav:hover{background:#142c3d;border-color:#244b62;color:#fff}
+.nav.selected{background:linear-gradient(100deg,#079ed3,#075276);border-color:#16b5e7;color:white;box-shadow:0 5px 18px #007db733}
+.nav.selected i{color:#fff}
+.navBadge{margin-left:auto;background:#e44b50;color:white;border-radius:12px;padding:2px 7px;font-size:10px}
+.sideDivider{height:1px;background:#26394a;margin:13px 5px}
+main{padding:27px 32px 48px;min-width:0;background:transparent}
+main>header{min-height:48px;margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid #26394a}
+main>header h1{font-size:23px;font-weight:700;letter-spacing:-.035em;color:#f6f9fc}
+.profile{background:#111f2c;border:1px solid #2b4052;border-radius:9px;padding:5px 7px 5px 6px}
+.profile b{font-size:11px;color:#edf3f7}.profile small{font-size:9px;color:#9aabba}
+.avatar{background:#e8f4fa;color:#12324a;font-weight:800}
+.primary{background:linear-gradient(105deg,#0ba6d8,#087eaf);border:1px solid #1cb9eb;border-radius:7px;color:#fff;box-shadow:0 5px 14px #008fc033}
+.primary:hover{filter:brightness(1.12)}
+.secondary{background:#152738;border:1px solid #35516a;border-radius:7px;color:#d9e7f1}
+.secondary:hover{background:#1b3449;border-color:#1b9cc9}
+.eyebrow,.navTitle{color:#28b8e7}
+h1,h2,h3,h4{color:#f4f7fa}
+h2{font-size:15px;font-weight:700;letter-spacing:-.02em}
+p{color:#9aabba;line-height:1.55}
+.section{margin:27px 0 13px}
+.section h2{display:flex;align-items:center;gap:10px}
+.section h2:before{content:"";display:inline-block;width:4px;height:20px;background:#17b7e7;border-radius:2px}
+.metrics{gap:12px}
+.metric{position:relative;overflow:hidden;background:linear-gradient(145deg,#172737,#101c29);border:1px solid #34495b;border-radius:9px;padding:17px 18px;box-shadow:0 8px 20px #0002}
+.metric:after{content:"";position:absolute;right:-28px;top:-35px;width:95px;height:95px;border:1px solid #20b6e622;border-radius:50%}
+.metric small{font-size:10px;color:#a8b8c6;font-weight:600}
+.metric strong{font-size:29px;font-weight:700;color:#fff;margin:11px 0 4px;letter-spacing:-.045em}
+.metric span{font-size:10px;color:#9bb2c3}
+.tiles{gap:11px}
+.tile{position:relative;overflow:hidden;min-height:112px;background:linear-gradient(135deg,#1b3042,#101d2b);border:1px solid #344a5d;border-radius:8px;padding:17px;box-shadow:0 7px 18px #0002}
+.tile:after{content:"";position:absolute;right:-1px;bottom:-1px;width:40px;height:40px;background:linear-gradient(135deg,transparent 49%,#078fc7 50%,#12b8e8 100%)}
+.tile i{color:#23bce9;font-size:22px}
+.tile b{font-size:11px;font-weight:700;color:#f1f6fa}
+.tile small{color:#9aabba}
+.tile:hover,.tile:focus-visible{background:linear-gradient(135deg,#203d53,#142b3e);border-color:#159fce;transform:translateY(-2px)}
+.tableWrap{background:#111e2a;border:1px solid #34495b;border-radius:9px;box-shadow:0 8px 24px #0002}
+table{width:100%}
+th{background:#192a3a;color:#a9bac8;font-size:9px;font-weight:700;letter-spacing:.06em;padding:13px 15px;border-bottom:1px solid #34495b}
+td{color:#e0e8ef;font-size:11px;padding:13px 15px;border-bottom:1px solid #263949}
+tr:hover td{background:#182b3b}
+.status{border:1px solid #3b5267;border-radius:5px;background:#1a3043;color:#d4e4ef;font-weight:600}
+.status.active{background:#143c36;border-color:#237c63;color:#8ee0c1}
+.status.warning,.status.draft{background:#44351d;border-color:#80612b;color:#f0cb7c}
+.status.missed{background:#47262c;border-color:#8f4248;color:#ffaaa5}
+.status.archived{background:#293541;color:#a7b3bd}
+.modalCard,.loginCard{background:linear-gradient(145deg,#172838,#101c28);border:1px solid #354c60;border-radius:12px}
+.modalCard{box-shadow:0 24px 80px #0009}
+.formField,.loginCard label{color:#b4c3ce}
+.formField input,.formField select,.loginCard input,.inlineField{background:#0b1722;border:1px solid #3b5267;border-radius:7px;color:#f0f5f8}
+.formField input:focus,.formField select:focus,.loginCard input:focus,.inlineField:focus{border-color:#18b8e8;box-shadow:0 0 0 2px #18b8e822}
+.parameterEditor,.cardRecord,.measurementInstall,.sheetPreview{background:#111f2c;border-color:#33495c;border-radius:9px}
+.parameterEditor>b,.installHeading{color:#edf4f8}
+.parameterList span{background:#183044;border-color:#35536b;color:#c7d9e6}
+.calendarToolbar,.calendarGrid,.patternList{background:#111f2c;border-color:#34495b}
+.calendarWeekday{background:#192b3c;border-color:#34495b;color:#a9bac8}
+.calendarDay{border-color:#2b4052}
+.calendarDay.today{background:#173246}
+.calendarViews{background:#0b1722}
+.calendarViews button{color:#9fb0bf}
+.calendarViews button.active{background:#075b7d;color:white}
+.dayShift{background:#153b39;border-left-color:#21bd98}
+.nightShift{background:#1b3555;border-left-color:#68a8ed}
+.qcShift{background:#49381f;border-left-color:#e0ad55}
+.modalShade{background:#02070dcc}
+.error{color:#ffaaa5}
+.loading,.empty{color:#a1b2c0}
+.login{background:radial-gradient(ellipse at 50% 20%,#193c54,transparent 55%),#080f17}
+.loginCard{box-shadow:0 24px 90px #0008}
+.loginCard .brand strong{font-size:21px}
+.loginCard .primary{padding:13px}
+.operatorActiveWork,.operatorNoWork{background:#132434;border:1px solid #34495b;border-radius:9px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .side{background:#0c1823}
+ main{padding:22px 18px 38px}
+}
+@media(max-width:600px){
+ main{padding:18px 12px 30px}
+ main>header{align-items:flex-start;gap:12px}
+ main>header h1{font-size:20px}
+ .profile{gap:6px}
+ .metrics,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metric{padding:13px}
+ .metric strong{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
