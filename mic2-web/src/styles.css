@@ -3537,3 +3537,21 @@ body{background:var(--mic-page)!important;color:var(--mic-text)!important}
  .flyMeasurementValues{grid-template-columns:1fr!important}
  .flyMeasurementValues>div+div{border-left:0!important;border-top:1px solid #35495c!important}
 }
+
+
+/* Fly inspection details: one compact table, no nested measurement cards */
+.flyDetailModal .flyMeasurementsTable{width:100%;max-width:100%;overflow-x:auto}
+.flyDetailModal .flyMeasurementsTable table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse}
+.flyDetailModal .flyMeasurementsTable th,
+.flyDetailModal .flyMeasurementsTable td{padding:9px 7px!important;font-size:11px!important;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+.flyDetailModal .flyMeasurementsTable th:first-child,
+.flyDetailModal .flyMeasurementsTable td:first-child{width:22%}
+.flyDetailModal .flyMeasurementsTable th:nth-child(2),
+.flyDetailModal .flyMeasurementsTable td:nth-child(2){width:39%}
+.flyDetailModal .flyMeasurementsTable th:nth-child(3),
+.flyDetailModal .flyMeasurementsTable td:nth-child(3){width:39%}
+@media(max-width:700px){
+ .flyDetailModal .flyMeasurementsTable table{min-width:0!important}
+ .flyDetailModal .flyMeasurementsTable th,
+ .flyDetailModal .flyMeasurementsTable td{padding:8px 5px!important;font-size:10px!important}
+}
