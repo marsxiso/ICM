@@ -163,9 +163,7 @@ function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
  const eventLabel=x=>({qc:'Контроль качества',defects:'Дефекты',production:'Производство',shift:'Смена'}[x.category]||'Событие');
  const openQueue=()=>onNavigate('qc');
  return <div className="qcOpsDashboard">
-  <section className="qcOpsHero">
-   <div><span className="qcOpsEyebrow">ОПЕРАТИВНАЯ СВОДКА · ОТК</span><h2>Контроль качества</h2><p>Текущая ситуация на производстве и задачи контроля</p></div>
-  </section>
+n>
   <section className="qcOpsSummary">
    <div className="qcOpsSummaryHead"><b>Требуют внимания</b><span>{pending.length+activeFly.length+isolator.length+rework.length}</span></div>
    <div className="qcOpsSummaryGrid">
