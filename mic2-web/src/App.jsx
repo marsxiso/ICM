@@ -174,6 +174,7 @@ function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
     <button type="button" onClick={openQueue}><b>{pendingQty.toLocaleString('ru-RU')}</b><span>деталей ожидают ОТК</span></button>
     <button type="button" onClick={()=>onNavigate('qc-fly')}><b>{activeFly.length}</b><span>летучих интервалов</span></button>
     <button type="button" onClick={()=>onNavigate('qc-isolator')}><b>{isolator.length+rework.length}</b><span>позиций в изоляторе и доработке</span></button>
+    <button type="button" onClick={()=>onNavigate('qc-history')}><b>{Number(metrics.inspections_today||0)}</b><span>проверок завершено сегодня</span></button>
    </div>
   </section>
   <section className="qcOpsSection">
