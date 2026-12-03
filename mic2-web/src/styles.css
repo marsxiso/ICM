@@ -2025,3 +2025,24 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 @keyframes micLoadingSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.loadingOrbit{animation:none}}
 @media(max-width:480px){.loadingCard{padding:32px 22px 29px;border-radius:19px}.loadingCard p{font-size:16px}}
+
+
+/* Employee details in account settings */
+.settingsEmployee{
+  display:grid;
+  gap:0;
+  margin:4px 0 18px;
+  padding:0 15px;
+  background:rgba(9,22,30,.38);
+  border:1px solid #30464d;
+  border-radius:12px;
+}
+.settingsEmployee>div{
+  display:grid;
+  gap:5px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(112,145,157,.16);
+}
+.settingsEmployee>div:last-child{border-bottom:0}
+.settingsEmployee small{color:#8ba3ad;font-size:10px}
+.settingsEmployee b{color:#e4eef1;font-size:13px;font-weight:600;overflow-wrap:anywhere}
