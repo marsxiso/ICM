@@ -1066,7 +1066,7 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
    FROM (
     SELECT dd.id AS event_id,d.id AS defect_id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
      d.defect_description,d.confirmed_quantity,'decision'::text AS event_type,
-     CASE dd.decision_type WHEN 'with_good_product' THEN 'Принято как годное'
+     CASE WHEN EXISTS(SELECT 1 FROM mic2.audit_log al WHERE al.action='admin_scrap_returned_to_isolator' AND al.before_data->>'event_type'='decision' AND al.before_data->>'event_id'=dd.id::text) THEN 'Возвращено в изолятор' WHEN dd.decision_type='with_good_product' THEN 'Принято как годное'
       WHEN 'isolator' THEN 'Направлено в изолятор' WHEN 'rework' THEN 'Направлено на доработку'
       WHEN 'scrap' THEN 'Окончательно списано в брак' ELSE dd.decision_type END AS event_label,
      dd.decided_quantity AS quantity,dd.decided_at AS event_at,e.full_name AS employee_name,dd.note
@@ -1077,7 +1077,7 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
     UNION ALL
     SELECT im.id AS event_id,d.id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
      d.defect_description,d.confirmed_quantity,'isolator_disposal'::text,
-     'Окончательно списано в брак',im.quantity,im.occurred_at,e.full_name,COALESCE(im.note,'')
+     CASE WHEN EXISTS(SELECT 1 FROM mic2.audit_log al WHERE al.action='admin_scrap_returned_to_isolator' AND al.before_data->>'event_type'='isolator_disposal' AND al.before_data->>'event_id'=im.id::text) THEN 'Возвращено в изолятор' ELSE 'Окончательно списано в брак' END,im.quantity,im.occurred_at,e.full_name,COALESCE(im.note,'')
     FROM mic2.isolator_movements im
     JOIN mic2.defects d ON d.id=im.defect_id
     JOIN mic2.production_cycles c ON c.id=d.cycle_id
