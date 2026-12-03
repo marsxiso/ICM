@@ -617,13 +617,20 @@ app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), a
   const ownOnly=req.employee.role_code==='qc_controller';
   const created=await pool.query(`
    WITH active AS (
-    SELECT c.id AS cycle_id,date_trunc('day',now())+interval '8 hours' AS shift_start,
+    SELECT c.id AS cycle_id,
+     CASE WHEN COALESCE(s.first_piece_required,TRUE)
+       THEN fp.completed_at+interval '3 hours'
+       ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
      COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=c.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_end
-    FROM mic2.production_cycles c WHERE c.cycle_status='active' AND c.production_finished_at IS NULL
+    FROM mic2.production_cycles c
+    LEFT JOIN mic2.qc_control_schedules s ON s.product_id=c.product_id
+    LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=c.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
+    WHERE c.cycle_status='active' AND c.production_finished_at IS NULL
+     AND (NOT COALESCE(s.first_piece_required,TRUE) OR fp.completed_at IS NOT NULL)
    ), slots AS (
     SELECT a.cycle_id,g.slot AS scheduled_for,LEAST(g.slot+interval '3 hours',a.shift_end) AS window_end
-    FROM active a CROSS JOIN LATERAL generate_series(a.shift_start,a.shift_end-interval '1 microsecond',interval '3 hours') g(slot)
-    WHERE a.shift_end>a.shift_start
+    FROM active a CROSS JOIN LATERAL generate_series(a.fly_start,a.shift_end-interval '1 microsecond',interval '3 hours') g(slot)
+    WHERE a.shift_end>a.fly_start
    )
    INSERT INTO mic2.qc_fly_control_schedule_events(cycle_id,scheduled_for,window_end)
    SELECT cycle_id,scheduled_for,window_end FROM slots
@@ -729,18 +736,28 @@ app.post('/api/qc/fly-control', authenticate, requirePermission('qc:fly:write'),
  const c=await pool.connect();
  try{
   await c.query('BEGIN');
-  const cycle=await c.query("SELECT pc.id,pc.card_id,(SELECT COALESCE(SUM(quantity),0)::int FROM mic2.production_output_entries WHERE cycle_id=pc.id) AS output_quantity,COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=pc.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_ends_at,date_trunc('day',now())+interval '8 hours'+floor(GREATEST(0,extract(epoch FROM (now()-(date_trunc('day',now())+interval '8 hours')))/10800))*interval '3 hours' AS current_fly_slot FROM mic2.production_cycles pc WHERE pc.id=$1 AND pc.cycle_status='active' AND pc.production_finished_at IS NULL FOR UPDATE OF pc",[cycleId]);
+  const cycle=await c.query(`SELECT pc.id,pc.card_id,(SELECT COALESCE(SUM(quantity),0)::int FROM mic2.production_output_entries WHERE cycle_id=pc.id) AS output_quantity,
+   COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=pc.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_ends_at,
+   COALESCE(s.first_piece_required,TRUE) AS first_piece_required,fp.completed_at AS first_piece_completed_at,
+   CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN fp.completed_at+interval '3 hours' ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
+   (CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN fp.completed_at+interval '3 hours' ELSE date_trunc('day',now())+interval '8 hours' END)
+    +floor(GREATEST(0,extract(epoch FROM (now()-(CASE WHEN COALESCE(s.first_piece_required,TRUE) THEN fp.completed_at+interval '3 hours' ELSE date_trunc('day',now())+interval '8 hours' END)))/10800))*interval '3 hours' AS current_fly_slot
+   FROM mic2.production_cycles pc LEFT JOIN mic2.qc_control_schedules s ON s.product_id=pc.product_id
+   LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=pc.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
+   WHERE pc.id=$1 AND pc.cycle_status='active' AND pc.production_finished_at IS NULL FOR UPDATE OF pc`,[cycleId]);
   if(!cycle.rowCount)throw Object.assign(new Error('Активный производственный цикл не найден'),{status:404});
   // Fly-control sample size is independent of the quantity entered as production output.
   const slot=cycle.rows[0].current_fly_slot;
-  const slotCheck=await c.query('SELECT now()>=$1::timestamptz AND $1::timestamptz<$2::timestamptz AS allowed',[slot,cycle.rows[0].shift_ends_at]);
-  if(!slotCheck.rows[0].allowed)throw Object.assign(new Error('Летучий контроль проводится по расписанию: в 08:00 и далее каждые 3 часа до конца смены'),{status:409});
+  if(cycle.rows[0].first_piece_required&&!cycle.rows[0].first_piece_completed_at)
+   throw Object.assign(new Error('Сначала проведите первичную проверку первой детали'),{status:409});
+  const slotCheck=await c.query('SELECT $1::timestamptz IS NOT NULL AND now()>=$1::timestamptz AND $1::timestamptz<$2::timestamptz AS allowed',[slot,cycle.rows[0].shift_ends_at]);
+  if(!slotCheck.rows[0].allowed)throw Object.assign(new Error('Летучий контроль доступен через 3 часа после первичной проверки, затем каждые 3 часа до конца смены'),{status:409});
   // Ensure all expected slots exist even if the client calls this endpoint directly.
   await c.query(`INSERT INTO mic2.qc_fly_control_schedule_events(cycle_id,scheduled_for,window_end,status)
    SELECT $1,g.slot,LEAST(g.slot+interval '3 hours',$2::timestamptz),'scheduled'
-   FROM generate_series(date_trunc('day',now())+interval '8 hours',$2::timestamptz-interval '1 microsecond',interval '3 hours') g(slot)
-   WHERE $2::timestamptz>date_trunc('day',now())+interval '8 hours'
-   ON CONFLICT(cycle_id,scheduled_for) DO NOTHING`,[cycleId,cycle.rows[0].shift_ends_at]);
+   FROM generate_series($3::timestamptz,$2::timestamptz-interval '1 microsecond',interval '3 hours') g(slot)
+   WHERE $3::timestamptz IS NOT NULL AND $2::timestamptz>$3::timestamptz
+   ON CONFLICT(cycle_id,scheduled_for) DO NOTHING`,[cycleId,cycle.rows[0].shift_ends_at,cycle.rows[0].fly_start]);
   // Close expired earlier slots, then refuse to skip any interval still open.
   await c.query(`UPDATE mic2.qc_fly_control_schedule_events
    SET status='missed',updated_at=now()
@@ -1360,7 +1377,7 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
     const inspection=await c.query(`
       INSERT INTO mic2.qc_inspections(cycle_id,controller_id,inspection_type,card_id,completed_at,comment)
       VALUES($1,$2,$5,$3,now(),$4) RETURNING id
-    `,[cycleId,req.employee.id,cycle.rows[0].card_id,comment||null,sourceBucket==='rework_pending_qc'?'rework_acceptance':'scheduled_round']);
+    `,[cycleId,req.employee.id,cycle.rows[0].card_id,comment||null,sourceBucket==='rework_pending_qc'?'rework_acceptance':(await c.query(`SELECT CASE WHEN COALESCE((SELECT first_piece_required FROM mic2.qc_control_schedules WHERE product_id=(SELECT product_id FROM mic2.production_cycles WHERE id=$1)),TRUE) AND NOT EXISTS(SELECT 1 FROM mic2.qc_inspections WHERE cycle_id=$1 AND inspection_type='first_piece') THEN 'first_piece' ELSE 'scheduled_round' END AS inspection_type`,[cycleId])).rows[0].inspection_type]);
     for(const m of measurementRows){
       await c.query(`
         INSERT INTO mic2.qc_measurement_results(inspection_id,parameter_id,measured_value,comment)
