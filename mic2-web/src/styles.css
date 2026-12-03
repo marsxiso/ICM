@@ -2129,6 +2129,7 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   font-size:19px;cursor:pointer;transition:background .16s,border-color .16s;
 }
 .notificationBell:hover{background:#1b3b60;border-color:#438bd0}
+.notificationBellIcon{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .notificationBell>span{
   position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;padding:0 5px;
   display:grid;place-items:center;border:2px solid #0b1728;border-radius:99px;
