@@ -1058,7 +1058,7 @@ app.get('/api/cycles', authenticate, requirePermission('cycles:read','cycles:own
     const operatorFilter=req.employee.role_code==='cnc_operator';
     const r=await pool.query(`
       SELECT c.id,c.bin_id,c.cycle_no,c.cycle_status,c.started_at,c.ended_at,
-        c.product_name_snapshot,c.product_code_snapshot,''::text AS setup_code_snapshot,
+        c.product_name_snapshot,c.product_code_snapshot,c.installation_no,''::text AS setup_code_snapshot,
         e.full_name AS responsible_name,
         COALESCE(outp.quantity,0)::int AS physical_quantity,
         COALESCE(pending.quantity,0)::int AS pending_qc
