@@ -45,6 +45,13 @@ END $;
 
 UPDATE mic2.notifications SET event_key='legacy:'||id::text WHERE event_key IS NULL;
 UPDATE mic2.notifications SET message=COALESCE(message,title,'Уведомление') WHERE message IS NULL;
+DO $
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_constraint WHERE conname='notifications_category_check' AND conrelid='mic2.notifications'::regclass) THEN
+    ALTER TABLE mic2.notifications DROP CONSTRAINT notifications_category_check;
+  END IF;
+END $;
+
 ALTER TABLE mic2.notifications
   ALTER COLUMN recipient_employee_id SET NOT NULL,
   ALTER COLUMN event_key SET NOT NULL,
