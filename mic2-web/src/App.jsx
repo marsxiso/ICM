@@ -426,7 +426,7 @@ function DataTable({page,data,refresh,create,roleCode,employeeId,output,qcInspec
    setArchiveDate([next.getFullYear(),String(next.getMonth()+1).padStart(2,'0'),String(next.getDate()).padStart(2,'0')].join('-'));
   };
   const renderCycle=(r,isArchived=false)=><article className="cycleCard" key={r.id}>
-   <div className="cycleCardTop">{isArchived&&<small className="cycleCardDate">{r.started_at?new Date(r.started_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}</small>}<strong>Партия №{String(r.cycle_no??r.id).padStart(3,'0')}</strong><span className={'recordStatus '+(r.cycle_status==='active'?'isActive':'isDone')}>{r.cycle_status==='active'?'Активна':'Завершена'}</span></div>
+   <div className="cycleCardTop">{isArchived&&<small className="cycleCardDate">{r.started_at?new Date(r.started_at).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):''}</small>}<span className={'recordStatus '+(r.cycle_status==='active'?'isActive':'isDone')}>{r.cycle_status==='active'?'Активна':'Завершена'}</span></div>
    <div className="cycleProductLine"><div className="cycleProduct">{r.product_name_snapshot||'Изделие не указано'}</div><span className="cycleInstall">Уст. <b>{r.installation_no??'—'}</b></span><span className="cycleBin">Ящик <b>№{String(r.bin_id).padStart(3,'0')}</b></span></div>
    <div className="cycleStats"><div><span>Изготовлено</span><strong>{r.physical_quantity??0} <small>шт.</small></strong></div><div><span>Ожидает ОТК</span><strong>{r.pending_qc??0} <small>шт.</small></strong></div></div>
    <div className="cycleOwner"><span>Ответственный</span><b>{r.responsible_name||'Не назначен'}</b></div>
@@ -434,14 +434,16 @@ function DataTable({page,data,refresh,create,roleCode,employeeId,output,qcInspec
   </article>;
   return <section className="cyclesPage">
    <div className="cyclesToolbar"><div><h2>Активные партии</h2><p>{activeRows.length} в работе</p></div>{canCreate&&<button className="primary" onClick={()=>create('cycle')}>Открыть партию</button>}</div>
-   {activeRows.length?<div className="cyclesGrid">{activeRows.map(renderCycle)}</div>:<div className="empty cyclesEmpty">На текущий момент активных партий нет</div>}
-   <details className="cyclesArchiveSection" open={archiveOpen} onToggle={e=>setArchiveOpen(e.currentTarget.open)}>
-    <summary className="cyclesArchiveToggle"><h2>Архив партий</h2><span className="cyclesArchiveChevron">⌄</span></summary>
-    <div className="cyclesArchiveBody">
-     <div className="archiveDateControls"><div className="archiveDateStepper"><button type="button" className="archiveDayButton" aria-label="Предыдущий день" onClick={()=>shiftArchiveDate(-1)}>‹</button><input aria-label="Выбрать дату архива" type="date" value={archiveDate} onChange={e=>setArchiveDate(e.target.value)}/><button type="button" className="archiveDayButton" aria-label="Следующий день" onClick={()=>shiftArchiveDate(1)}>›</button>{archiveDate&&<button type="button" className="archiveResetButton" aria-label="Сбросить фильтр даты" onClick={()=>setArchiveDate('')}>×</button>}</div></div>
-     {archiveDays.length?archiveDays.map(day=><div className="archiveDateGroup" key={day}><div className="cyclesGrid archiveGrid">{archiveGroups[day].map(r=>renderCycle(r,true))}</div></div>):<div className="empty cyclesEmpty">{archiveDate?'За выбранную дату завершённых партий нет':'Завершённых партий пока нет'}</div>}
+   {activeRows.length?<div className="cyclesGrid">{activeRows.map(r=>renderCycle(r,false))}</div>:<div className="empty cyclesEmpty">На текущий момент активных партий нет</div>}
+   <section className="cyclesArchiveSection">
+    <div className="cyclesArchiveHeader">
+     <button type="button" className="cyclesArchiveToggle" aria-expanded={archiveOpen} onClick={()=>setArchiveOpen(v=>!v)}><h2>Архив</h2><span className="cyclesArchiveChevron">{archiveOpen?'⌃':'⌄'}</span></button>
+     {archiveOpen&&<div className="archiveDateStepper"><button type="button" className="archiveDayButton" aria-label="Предыдущий день" onClick={()=>shiftArchiveDate(-1)}>‹</button><input aria-label="Выбрать дату архива" type="date" value={archiveDate} onChange={e=>setArchiveDate(e.target.value)}/><button type="button" className="archiveDayButton" aria-label="Следующий день" onClick={()=>shiftArchiveDate(1)}>›</button><button type="button" className="archiveResetButton" aria-label="Сбросить фильтр даты" disabled={!archiveDate} onClick={()=>setArchiveDate('')}>×</button></div>}
     </div>
-   </details>
+    {archiveOpen&&<div className="cyclesArchiveBody">
+     {archiveDays.length?archiveDays.map(day=><div className="archiveDateGroup" key={day}><div className="cyclesGrid archiveGrid">{archiveGroups[day].map(r=>renderCycle(r,true))}</div></div>):<div className="empty cyclesEmpty">{archiveDate?'За выбранную дату завершённых партий нет':'Завершённых партий пока нет'}</div>}
+    </div>}
+   </section>
   </section>;
  }
  return <><div className="section"><div><h2>{TITLES[page]}</h2><p>{rows.length} записей</p></div><div className="tableActions"><button className="secondary" onClick={refresh}>Обновить ↻</button>{page==='bins'&&roleCode==='administrator'&&<button className="primary" onClick={()=>create('bin')}>Добавить контейнер</button>}{page==='bins'&&roleCode==='cnc_operator'&&<button className="primary" onClick={()=>create('cycle')}>Взять ящик в работу</button>}{canCreate&&<button className="primary" onClick={()=>create('cycle')}>Открыть партию</button>}{page==='products'&&['production_manager','administrator'].includes(roleCode)&&<button className="primary" onClick={()=>create('product')}>Добавить изделие</button>}</div></div>
