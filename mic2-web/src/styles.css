@@ -3586,3 +3586,25 @@ body{background:var(--mic-page)!important;color:var(--mic-text)!important}
  .flyDetailModal .flyInspectionMeta{display:block!important;margin:8px 0 12px!important;color:#aab8c7!important;font-size:12px!important;line-height:1.45!important}
  .flyDetailModal .flyInspectionMeta strong{color:#eaf1f2!important;font-weight:800!important}
 }
+
+
+/* Fly inspection details: clear hierarchy, no redundant title or metric cards */
+.flyDetailHeader{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:15px;border-bottom:1px solid #35495c}
+.flyDetailHeader>div{min-width:0}
+.flyDetailHeader h2{margin:0!important;font-size:21px!important;line-height:1.25!important;font-weight:800!important;color:#f0f4f8!important}
+.flyDetailHeader p{margin:7px 0 0!important;color:#aab8c7!important;font-size:13px!important;line-height:1.45!important}
+.flyDetailClose{flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important;padding:0!important;display:grid!important;place-items:center!important;border:1px solid #3b5064!important;border-radius:11px!important;background:#1d2b39!important;color:#eaf1f2!important;font-size:25px!important;font-weight:400!important;line-height:1!important}
+.flyDetailFacts{display:flex;flex-direction:column;gap:11px;padding:15px 0 16px;border-bottom:1px solid #35495c;color:#aab8c7;font-size:13px}
+.flyDetailFacts>span{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.flyDetailFacts b{color:#f0f4f8;font-size:14px;font-weight:750;text-align:right}
+.flyDetailFacts .flyDetailResult{align-items:center}
+.flyDetailFacts .flyDetailResult .status{font-size:12px}
+.flyDetailModal .flyMeasurementsTitle{margin-top:17px!important}
+@media(max-width:700px){
+ .flyDetailModal{padding:16px!important}
+ .flyDetailHeader h2{font-size:19px!important}
+ .flyDetailHeader p{font-size:12px!important}
+ .flyDetailFacts{gap:10px;padding:13px 0}
+ .flyDetailFacts b{font-size:13px}
+ .flyDetailClose{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+}
