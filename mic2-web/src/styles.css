@@ -3008,3 +3008,21 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
  .cycleOwnerName span,.cycleOwnerName b,.cycleFinishedAt{font-size:9px}
  .cyclesArchiveHeader .archiveDayButton{height:34px}
 }
+
+
+/* Equal card geometry for active and archived production cycles */
+.cycleCard{box-sizing:border-box;width:100%;min-width:0}
+.cycleProductLine{min-height:18px}
+.cycleStats{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.cycleStats>div{min-width:0;min-height:57px;display:flex;flex-direction:column;justify-content:center}
+.cycleOwner{min-height:18px;box-sizing:border-box}
+.cycleOwnerArchived{min-height:18px}
+@media(max-width:600px){
+ .cycleCard{min-height:136px;padding:12px;gap:9px}
+ .cycleProductLine{min-height:18px;align-items:center}
+ .cycleStats{height:57px;min-height:57px;gap:8px}
+ .cycleStats>div{height:57px;min-height:57px;padding:8px 10px}
+ .cycleOwner,.cycleOwnerArchived{min-height:18px;padding-top:0;align-items:center}
+ .cycleOwnerName{align-items:center}
+ .cycleCardFoot:empty{display:none}
+}
