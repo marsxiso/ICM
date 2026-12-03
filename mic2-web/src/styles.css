@@ -3508,3 +3508,32 @@ body{background:var(--mic-page)!important;color:var(--mic-text)!important}
  .flyDetailModal{max-height:82dvh!important;padding:14px!important}
  .flyDetailModal .modalHead h2{font-size:14px!important}
 }
+
+
+/* Compact measurement cards inside fly-control detail dialog */
+.flyDetailModal{width:min(560px,calc(100vw - 36px))!important;max-height:min(78dvh,760px)!important;padding:20px!important}
+.flyDetailModal>p{line-height:1.45}
+.flyMeasurementsTitle{margin:18px 0 10px!important;padding-top:14px;border-top:1px solid #344657;font-size:16px!important}
+.flyMeasurementsList{display:flex;flex-direction:column;gap:9px}
+.flyMeasurementItem{overflow:hidden;border:1px solid #3b5064;border-radius:12px;background:#1d2b39}
+.flyMeasurementInstall{padding:9px 12px;border-bottom:1px solid #35495c;background:#223244;color:#e5edf5;font-size:12px;font-weight:750}
+.flyMeasurementValues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.flyMeasurementValues>div{min-width:0;padding:11px 12px;display:flex;flex-direction:column;gap:6px}
+.flyMeasurementValues>div+div{border-left:1px solid #35495c}
+.flyMeasurementValues span{color:#9eafc2;font-size:10px;line-height:1.3}
+.flyMeasurementValues strong{color:#f0f4f8;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .flyDetailShade{padding:16px!important}
+ .flyDetailModal{width:min(540px,calc(100vw - 32px))!important;max-height:76dvh!important;padding:15px!important;border-radius:15px!important}
+ .flyDetailModal .modalHead{top:-15px!important;margin-bottom:10px!important;padding:7px 0 10px!important}
+ .flyDetailModal .metrics{gap:7px!important}
+ .flyDetailModal .metric{padding:9px!important}
+ .flyDetailModal .metric .value{font-size:23px!important}
+ .flyMeasurementsTitle{margin-top:14px!important;padding-top:12px!important}
+ .flyMeasurementValues>div{padding:10px!important}
+ .flyMeasurementValues strong{font-size:14px!important}
+}
+@media(max-width:360px){
+ .flyMeasurementValues{grid-template-columns:1fr!important}
+ .flyMeasurementValues>div+div{border-left:0!important;border-top:1px solid #35495c!important}
+}
