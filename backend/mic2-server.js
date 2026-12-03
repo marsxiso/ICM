@@ -1054,7 +1054,32 @@ app.get('/api/bins', authenticate, requirePermission('bins:read'), async (_req,r
 });
 
 app.get('/api/cycles', authenticate, requirePermission('cycles:read','cycles:own:read'), async (req,res,next)=>{
-  try { const operatorFilter=req.employee.role_code==='cnc_operator'; const r=await pool.query("SELECT c.id,c.bin_id,c.cycle_no,c.cycle_status,c.started_at,c.ended_at,c.product_name_snapshot,c.product_code_snapshot,''::text AS setup_code_snapshot,e.full_name AS responsible_name,COALESCE(SUM(CASE WHEN b.bucket NOT IN ('rework_external','isolator_external','packed','scrapped') THEN b.quantity ELSE 0 END),0)::int AS physical_quantity,COALESCE(SUM(CASE WHEN b.bucket='production_pending_qc' THEN b.quantity ELSE 0 END),0)::int AS pending_qc FROM mic2.production_cycles c JOIN mic2.employees e ON e.id=c.responsible_employee_id LEFT JOIN mic2.v_cycle_quantity_balances b ON b.cycle_id=c.id GROUP BY c.id,e.full_name HAVING (NOT $1 OR c.responsible_employee_id=$2) ORDER BY c.started_at DESC LIMIT 300",[operatorFilter,req.employee.id]);res.json({ok:true,cycles:r.rows}); } catch(e){next(e);}
+  try {
+    const operatorFilter=req.employee.role_code==='cnc_operator';
+    const r=await pool.query(`
+      SELECT c.id,c.bin_id,c.cycle_no,c.cycle_status,c.started_at,c.ended_at,
+        c.product_name_snapshot,c.product_code_snapshot,''::text AS setup_code_snapshot,
+        e.full_name AS responsible_name,
+        COALESCE(outp.quantity,0)::int AS physical_quantity,
+        COALESCE(pending.quantity,0)::int AS pending_qc
+      FROM mic2.production_cycles c
+      JOIN mic2.employees e ON e.id=c.responsible_employee_id
+      LEFT JOIN LATERAL (
+        SELECT COALESCE(SUM(quantity),0)::int AS quantity
+        FROM mic2.production_output_entries
+        WHERE cycle_id=c.id
+      ) outp ON TRUE
+      LEFT JOIN LATERAL (
+        SELECT COALESCE(SUM(quantity),0)::int AS quantity
+        FROM mic2.v_cycle_quantity_balances
+        WHERE cycle_id=c.id AND bucket='production_pending_qc'
+      ) pending ON TRUE
+      WHERE (NOT $1 OR c.responsible_employee_id=$2)
+      ORDER BY c.started_at DESC
+      LIMIT 300
+    `,[operatorFilter,req.employee.id]);
+    res.json({ok:true,cycles:r.rows});
+  } catch(e){next(e);}
 });
 
 
