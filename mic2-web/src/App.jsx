@@ -107,20 +107,24 @@ function RoleOverview({title,description,metrics,nav,onNavigate,onRefresh}){
  const urgent=pendingCycles>0||pendingQuantity>0;
  const primaryTarget=urgent?'qc':(links.some(([id])=>id==='qc-fly')?'qc-fly':'qc-history');
  const primaryLabel=urgent?'Разобрать очередь ОТК':'Открыть контроль смены';
- const primaryNote=urgent?pendingCycles+' партий · '+pendingQuantity.toLocaleString('ru-RU')+' деталей ожидают контроля':'Очередь сейчас свободна — можно проверить план контроля и историю';
  const icons={'qc':'✓','qc-history':'◷','qc-fly':'⌁','qc-production':'▣','qc-calendar':'▦','qc-boxes':'▤'};
- const descriptions={'qc':'Партии, ожидающие проверки и решения контролёра','qc-history':'Результаты проверок и история действий','qc-fly':'Контрольные точки по времени смены','qc-production':'Текущие партии, операторы и выпуск','qc-calendar':'Назначенные смены и посещаемость','qc-boxes':'Принятая продукция и упаковка по нормам'};
  return <div className="qcHome">
-  <section className="qcHomeHero"><div className="qcHomeHeroText"><span className="eyebrow">MIC · РАБОЧАЯ СМЕНА</span><h2>{title}</h2><p>{description||'Оперативная панель контроля качества и задач смены'}</p><div className="qcHomeHeroStatus"><span className={'qcHomePulse '+(urgent?'attention':'')}></span>{urgent?'Требуется внимание: есть продукция в очереди':'Очередь контроля свободна'}</div></div><div className="qcHomeHeroAction"><span>СЛЕДУЮЩЕЕ ДЕЙСТВИЕ</span><b>{primaryNote}</b><button type="button" onClick={()=>onNavigate(primaryTarget)}>{primaryLabel} ↗</button><button type="button" className="qcHomeSecondaryAction" onClick={()=>onNavigate('qc-fly')}>Летучий контроль ↗</button></div></section>
-  <section className="qcHomeActionStrip"><div className="qcHomeActionHeading"><span className="eyebrow">ПЛАН ДЕЙСТВИЙ</span><b>{urgent?'Сначала разберите очередь контроля':'Очередь свободна — проверьте контроль смены'}</b><small>{urgent?'Не оставляйте партии без решения ОТК':'Проверьте, не подошло ли время очередной летучей проверки'}</small><button type="button" className="qcHomeRefresh" onClick={onRefresh}>↻ Обновить показатели</button></div><button type="button" onClick={()=>onNavigate('qc')}><span className={pendingCycles?'qcHomeTaskDot attention':'qcHomeTaskDot'}></span><span><b>Очередь ОТК</b><small>{pendingCycles} партий · {pendingQuantity.toLocaleString('ru-RU')} деталей</small></span><i>↗</i></button><button type="button" onClick={()=>onNavigate('qc-fly')}><span className="qcHomeTaskDot"></span><span><b>Летучий контроль</b><small>Открыть журнал контрольных точек</small></span><i>↗</i></button><button type="button" onClick={()=>onNavigate('qc-history')}><span className="qcHomeTaskDot"></span><span><b>История проверок</b><small>Проверить результаты</small></span><i>↗</i></button></section>
-  <div className="qcHomeSectionTitle"><div><h3>Состояние контроля</h3><p>Оперативные показатели на текущий момент</p></div><span>ОБНОВЛЯЕТСЯ ИЗ СИСТЕМЫ</span></div>
-  <div className="qcHomeMetrics">{metrics.map(([label,value,note,target],i)=><button type="button" className={'qcHomeMetric metricTone'+i} key={label} onClick={()=>onNavigate(target)}><span className="qcHomeMetricIcon">{['◉','▤','✓','⌁'][i]}</span><span className="qcHomeMetricLabel">{label}</span><b>{value}</b><small>{note}</small><span className="qcHomeMetricArrow">Открыть раздел ↗</span></button>)}</div>
-  <div className="qcHomeSectionTitle"><div><h3>Рабочие инструменты</h3><p>Быстрый переход к основным задачам контролёра</p></div></div>
-  <div className="qcHomeLinks">{links.map(([id,ic,label],i)=><button type="button" className={'qcHomeLink '+(i===0?'qcHomeLinkPrimary':'')} key={id} onClick={()=>onNavigate(id)}><span className="qcHomeLinkIcon">{icons[id]||ic}</span><span><b>{label}</b><small>{descriptions[id]||'Открыть рабочий раздел'}</small></span><i>↗</i></button>)}</div>
-  <div className="qcHomeFooter"><span>Все действия фиксируются в журнале системы</span></div>
+  <section className="qcHomeHero">
+   <div className="qcHomeHeroText"><h2>{title}</h2><div className="qcHomeHeroStatus"><span className={'qcHomePulse '+(urgent?'attention':'')}></span>{urgent?'Требуется внимание':'Очередь контроля свободна'}</div></div>
+   <div className="qcHomeHeroAction"><b>{urgent?pendingCycles+' партий · '+pendingQuantity.toLocaleString('ru-RU')+' деталей ожидают контроля':'Очередь свободна'}</b><button type="button" onClick={()=>onNavigate(primaryTarget)}>{primaryLabel} ↗</button></div>
+  </section>
+  <div className="qcHomeActionStrip">
+   <div className="qcHomeActionHeading"><b>План действий</b><button type="button" className="qcHomeRefresh" onClick={onRefresh}>↻ Обновить</button></div>
+   <button type="button" onClick={()=>onNavigate('qc')}><span className={pendingCycles?'qcHomeTaskDot attention':'qcHomeTaskDot'}></span><b>Очередь ОТК</b><strong>{pendingCycles}</strong><i>↗</i></button>
+   <button type="button" onClick={()=>onNavigate('qc-fly')}><span className="qcHomeTaskDot"></span><b>Летучий контроль</b><i>↗</i></button>
+   <button type="button" onClick={()=>onNavigate('qc-history')}><span className="qcHomeTaskDot"></span><b>История проверок</b><i>↗</i></button>
+  </div>
+  <div className="qcHomeSectionTitle"><h3>Состояние контроля</h3></div>
+  <div className="qcHomeMetrics">{metrics.map(([label,value,note,target],i)=><button type="button" className={'qcHomeMetric metricTone'+i} key={label} onClick={()=>onNavigate(target)}><span className="qcHomeMetricIcon">{['◉','▤','✓','⌁'][i]}</span><span className="qcHomeMetricLabel">{label}</span><b>{value}</b><span className="qcHomeMetricArrow">Открыть ↗</span></button>)}</div>
+  <div className="qcHomeSectionTitle"><h3>Рабочие инструменты</h3></div>
+  <div className="qcHomeLinks">{links.map(([id,ic,label],i)=><button type="button" className={'qcHomeLink '+(i===0?'qcHomeLinkPrimary':'')} key={id} onClick={()=>onNavigate(id)}><span className="qcHomeLinkIcon">{icons[id]||ic}</span><b>{label}</b><i>↗</i></button>)}</div>
  </div>;
 }
-
 function WorkspaceHero({page,nav,onNavigate}){
  const descriptions={
   schedule:'Планируйте смены, распределяйте сотрудников и контролируйте рабочее время.',
