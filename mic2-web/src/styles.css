@@ -1833,3 +1833,23 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 .flyMeasurementRow input{width:100%;min-width:0;background:#101c22;border:1px solid #3b5057;border-radius:8px;padding:10px;color:#edf5f5;outline:none}
 .flyMeasurementRow input:focus{border-color:#83c5b3}
 @media(max-width:600px){.flyInlineField>.formField{flex-basis:68%}.flyMeasurementRow{grid-template-columns:minmax(0,1fr) minmax(105px,40%);gap:8px;padding:11px 0}.flyAttentionRow{margin:10px 0}}
+
+/* Refined fly-control form */
+.flyModalCard{background:linear-gradient(155deg,#172b43 0%,#102035 58%,#0d1b2d 100%);border:1px solid #355477;border-radius:18px;padding:16px;box-shadow:0 22px 65px #020916a8}
+.flyModalCard .formField{gap:8px;margin:12px 0;color:#a9bfd9;font-size:11px;font-weight:650;letter-spacing:.015em}
+.flyModalCard .formField input,.flyModalCard .formField select{min-height:44px;background:#0a1728;border:1px solid #355174;border-radius:10px;padding:11px 12px;color:#eff6ff;font-size:14px;box-shadow:inset 0 1px 2px #02091455}
+.flyModalCard .formField input:focus,.flyModalCard .formField select:focus{border-color:#45a4f5;box-shadow:0 0 0 3px #2689db25}
+.flyModalCard .flyInlineField{margin:15px 0;color:#a9bfd9;font-size:11px;font-weight:700}
+.flyModalCard .flySetupButtons{gap:7px}
+.flyModalCard .flySetupButtons button{min-width:42px;height:40px;padding:0 14px;border:1px solid #385678;border-radius:10px;background:#0b1a2c;color:#c6d9ee;font-size:13px;font-weight:750;transition:background .15s,border-color .15s,transform .15s}
+.flyModalCard .flySetupButtons button.active{background:linear-gradient(135deg,#2186d5,#1768b2);border-color:#4aaaff;color:#fff;box-shadow:0 4px 14px #0879d64d}
+.flyModalCard .flyInlineField>.formField{flex-basis:68%}
+.flyModalCard .flyMeasurementTable{margin:17px 0 12px;border-top:1px solid #355174}
+.flyMeasurementHeader,.flyMeasurementRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,40%);align-items:center;gap:12px}
+.flyMeasurementHeader{padding:11px 3px 9px;color:#7899bd;font-size:9px;font-weight:800;letter-spacing:.11em}
+.flyModalCard .flyMeasurementRow{padding:12px 3px;border-bottom:1px solid #2a4260}
+.flyModalCard .flyMeasurementRow b{font-size:12px;font-weight:700;color:#e3efff;line-height:1.45}
+.flyModalCard .flyMeasurementRow input{min-height:42px;background:#091728;border:1px solid #385678;border-radius:9px;padding:9px 11px;color:#f4f8ff;font-size:14px;font-weight:650;box-shadow:inset 0 1px 2px #02091455}
+.flyModalCard .flyMeasurementRow input:focus{border-color:#45a4f5;box-shadow:0 0 0 3px #2689db25}
+.flyModalCard .modalFoot,.flyModalCard .modalActions{margin-top:14px}
+@media(max-width:600px){.flyModalCard{padding:14px}.flyModalCard .flyMeasurementHeader,.flyModalCard .flyMeasurementRow{grid-template-columns:minmax(0,1fr) minmax(104px,40%);gap:9px}.flyModalCard .flyMeasurementRow{padding:11px 2px}}
