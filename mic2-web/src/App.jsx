@@ -415,7 +415,6 @@ function DataTable({page,data,refresh,create,roleCode,employeeId,output,qcInspec
  const hasActions=page==='cycles'||page==='qc'||(page==='products'&&roleCode==='administrator');
  if(page==='cycles'){
   const dateKey=value=>{if(!value)return '';const d=new Date(value);if(Number.isNaN(d.getTime()))return '';return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
-  const dateLabel=key=>{if(!key)return 'Дата не указана';const [y,m,d]=key.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});};
   const activeRows=rows.filter(r=>r.cycle_status==='active');
   const archivedRows=rows.filter(r=>r.cycle_status!=='active').filter(r=>!archiveDate||dateKey(r.started_at)===archiveDate);
   const archiveGroups=archivedRows.reduce((groups,r)=>{const key=dateKey(r.started_at)||'unknown';(groups[key]||(groups[key]=[])).push(r);return groups;},{});
