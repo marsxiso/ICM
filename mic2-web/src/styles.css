@@ -856,9 +856,9 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:12px}
 :root{
  --mic-bg:#080f1c;
  --mic-surface:#111d30;
- --mic-surface-raised:#17263d;
+ --mic-surface-raised:#1e2938;
  --mic-border:#293b56;
- --mic-accent:#2697f3;
+ --mic-accent:#8fa3bd;
  --mic-muted:#91a4bf;
  color-scheme:dark;
 }
@@ -891,7 +891,7 @@ body{
 .nav i{color:#8ea8c9}
 .nav.selected,.nav:hover{
  background:linear-gradient(90deg,rgba(31,130,230,.28),rgba(31,130,230,.09));
- color:#fff;box-shadow:inset 3px 0 #2697f3;
+ color:#fff;box-shadow:inset 3px 0 #8fa3bd;
 }
 .nav.selected i,.nav:hover i{color:#55b5ff}
 main{padding:25px clamp(18px,2.1vw,36px) 48px}
@@ -915,31 +915,31 @@ p{color:#91a4bf}
 }
 .primary:hover{filter:brightness(1.1)}
 .secondary,.menuToggle{
- background:#172943;border:1px solid #344d70;color:#d4e3f8;
+ background:#1e2938;border:1px solid #344256;color:#d4e3f8;
 }
 .secondary:hover,.menuToggle:hover{background:#203858;border-color:#4774a8}
 .metrics,.metrics.compact,.operatorStats{gap:12px}
 .metric,.tile,.panel,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcCartonStats article{
- background:linear-gradient(145deg,#15243a,#101d30);
- border:1px solid #293e5d;border-radius:13px;
+ background:linear-gradient(145deg,#1e2938,#121e2d);
+ border:1px solid #29384b;border-radius:13px;
  box-shadow:0 7px 20px rgba(0,0,0,.13);
 }
 .metric{padding:17px 19px;min-height:100px}
 .metric small,.metric span{color:#91a6c4}
 .metric strong{color:#f3f7ff;font-variant-numeric:tabular-nums}
 .metric span{color:#55b8ff}
-.metric:hover{border-color:#397fc1}
+.metric:hover{border-color:#788da8}
 .section{margin:25px 0 13px}
 .section h2{color:#eef5ff}
 .tiles{gap:12px}
 .tile{color:#eaf2ff}
 .tile i{color:#55b5ff}
 .tile:hover,.tile:focus-visible{
- background:linear-gradient(145deg,#1a3150,#142640);
- border-color:#397fc1;box-shadow:0 9px 22px rgba(0,0,0,.18);
+ background:linear-gradient(145deg,#1e2938,#142640);
+ border-color:#788da8;box-shadow:0 9px 22px rgba(0,0,0,.18);
 }
 .tableWrap{
- background:#101d30;border:1px solid #293e5d;border-radius:13px;
+ background:#121e2d;border:1px solid #29384b;border-radius:13px;
  box-shadow:0 7px 20px rgba(0,0,0,.12);
 }
 table{border-collapse:separate;border-spacing:0}
@@ -955,13 +955,13 @@ tbody tr:hover td{background:rgba(38,151,243,.075)}
 }
 .login{background:radial-gradient(ellipse at 50% 0%,rgba(32,112,194,.2),transparent 42%),#080f1c}
 .loginCard,.modalCard{
- background:linear-gradient(145deg,#15243a,#101c2e);
+ background:linear-gradient(145deg,#1e2938,#101c2e);
  border:1px solid #2c4262;border-radius:17px;
  box-shadow:0 25px 80px rgba(0,0,0,.38);
 }
 .loginCard p,.formField,.loginCard label{color:#a7bad5}
 .loginCard input,.formField input,.formField select,.formField textarea,.inlineField{
- background:#0b1728;border:1px solid #344b6c;color:#edf4ff;
+ background:#111923;border:1px solid #344b6c;color:#edf4ff;
 }
 .loginCard input:focus,.formField input:focus,.formField select:focus,.formField textarea:focus{
  border-color:#2999f3;box-shadow:0 0 0 3px rgba(41,153,243,.12);
@@ -969,28 +969,28 @@ tbody tr:hover td{background:rgba(38,151,243,.075)}
 .modalShade{background:rgba(3,8,16,.82);backdrop-filter:blur(5px)}
 .modalHead{border-bottom-color:#2b4161}
 .modalActions,.modalFoot{border-top-color:#2b4161}
-.parameterEditor,.cardRecord{background:#101e32;border-color:#2b4161}
-.parameterList span{background:#192c47;border-color:#344d70;color:#c5d8f2}
-.status{background:#1b2d47;color:#c2d4ed;border:1px solid #30496c}
+.parameterEditor,.cardRecord{background:#121e2d;border-color:#2b4161}
+.parameterList span{background:#192c47;border-color:#344256;color:#c5d8f2}
+.status{background:#1b2d47;color:#c2d4ed;border:1px solid #344256}
 .status.active{background:#123d38;color:#8ce4c5;border-color:#1d6b5b}
 .status.missed{background:#48232c;color:#ffaaa9;border-color:#8f3d4c}
 .status.draft{background:#44351d;color:#f2d18a;border-color:#705629}
 .workspaceHero{
- border-color:#2c5480;
+ border-color:#34465d;
  background:
   radial-gradient(ellipse at 12% 0%,rgba(35,145,239,.23),transparent 52%),
-  linear-gradient(115deg,#152d4b,#12243b 72%);
+  linear-gradient(115deg,#29384b,#1e2938 72%);
  box-shadow:0 10px 28px rgba(0,0,0,.18);
 }
 .workspaceHero .eyebrow,.workspaceHeroStatus{color:#82c7ff}
 .workspaceHeroMain h2{color:#f1f7ff}
 .workspaceHeroMain p{color:#a4b8d4}
-.workspaceHeroStatus span{background:#35b8ff;box-shadow:0 0 0 4px rgba(53,184,255,.13)}
-.workspaceHeroAction{background:rgba(7,18,33,.52);border-color:#31577e}
+.workspaceHeroStatus span{background:#8fa3bd;box-shadow:0 0 0 4px rgba(53,184,255,.13)}
+.workspaceHeroAction{background:rgba(7,18,33,.52);border-color:#34465d}
 .workspaceHeroAction>span{color:#83c9ff}
 .workspaceHeroAction>b{color:#e3efff}
 .workspaceHeroAction>button{
- border-color:#3a9df0;background:linear-gradient(110deg,#187bd5,#1767bd);color:#fff;
+ border-color:#8fa3bd;background:linear-gradient(110deg,#187bd5,#1767bd);color:#fff;
 }
 .workspaceHeroAction>button.workspaceHeroSecondary{border-color:#365477;background:#172b46;color:#d2e3fa}
 .error{color:#ffaaa9}
@@ -1013,13 +1013,13 @@ tbody tr:hover td{background:rgba(38,151,243,.075)}
 :root{
  --mic-bg:#080f1c;
  --mic-surface:#111d30;
- --mic-surface-raised:#17263d;
+ --mic-surface-raised:#1e2938;
  --mic-border:#293b56;
  --mic-muted:#91a4bf;
- --mic-accent:#2697f3;
- --accent:#2697f3;
+ --mic-accent:#8fa3bd;
+ --accent:#8fa3bd;
  --line:#293b56;
- --surface-2:#17263d;
+ --surface-2:#1e2938;
  --text:#e8effb;
  --muted:#91a4bf;
 }
@@ -1027,19 +1027,19 @@ html,body{background-color:#080f1c;color:#e8effb}
 main .tableWrap th,
 .tableWrap th,
 .flyScheduleTable th{
- background:#1a2c47!important;
+ background:#29384b!important;
  color:#a9c5e8!important;
- border-bottom:1px solid #30496c!important;
+ border-bottom:1px solid #344256!important;
 }
 main .tableWrap tbody tr:hover,
 main .tableWrap tbody tr:hover td,
 .flyScheduleTable tbody tr:hover,
 tbody tr:hover{background:#1b3150!important}
 .tableWrap,.flyScheduleTable,.flySchedulePanel{
- background:#101d30!important;border-color:#293e5d!important;
+ background:#121e2d!important;border-color:#29384b!important;
 }
 .profile .secondary,.profile button.secondary{
- background:#172943!important;border-color:#344d70!important;color:#d4e3f8!important;
+ background:#1e2938!important;border-color:#344256!important;color:#d4e3f8!important;
 }
 .primary,.workspaceHeroAction>button,.qcHomeHeroAction button{
  background:linear-gradient(135deg,#2189e8,#1268c7)!important;
@@ -1049,15 +1049,15 @@ tbody tr:hover{background:#1b3150!important}
  background:linear-gradient(135deg,#299af5,#1975d4)!important;
 }
 .secondary,.menuToggle,.qcHomeSecondaryAction{
- background:#172943!important;border-color:#344d70!important;color:#d4e3f8!important;
+ background:#1e2938!important;border-color:#344256!important;color:#d4e3f8!important;
 }
 .secondary:hover:not(:disabled),.menuToggle:hover{
  background:#203858!important;border-color:#4774a8!important;
 }
 .nav.selected{
- background:linear-gradient(100deg,#183d62,#152d4b)!important;
+ background:linear-gradient(100deg,#183d62,#29384b)!important;
  border-color:#285b8c!important;color:#eff7ff!important;
- box-shadow:inset 3px 0 #2697f3!important;
+ box-shadow:inset 3px 0 #8fa3bd!important;
 }
 .nav:hover:not(.selected){background:#172a44!important;color:#eaf3ff!important}
 .metric,.tile,.panel,.operatorActiveWork,.operatorNoWork,.qcPackCard,
@@ -1065,13 +1065,13 @@ tbody tr:hover{background:#1b3150!important}
 .measurementInstall,.sheetPreview,.measurementCardItem,.flySchedulePanel,
 .patternList,.patternItem,.calendarToolbar,.calendarGrid,.calendarWeekday,
 .dayDetailRow,.formHint,.qcCartonDetailGrid>div{
- background:linear-gradient(145deg,#15243a,#101d30)!important;
- border-color:#293e5d!important;color:#e8effb;
+ background:linear-gradient(145deg,#1e2938,#121e2d)!important;
+ border-color:#29384b!important;color:#e8effb;
 }
 .metric:hover,.tile:hover,.tile:focus-visible,
 .qcCartonFilters button:hover,.metricClickable:hover{
- border-color:#397fc1!important;
- background:#1a3150!important;
+ border-color:#788da8!important;
+ background:#1e2938!important;
 }
 .status.active,.status.selected,.qcCartonFilters button.selected{
  background:#173b60!important;border-color:#2d6598!important;color:#a9d8ff!important;
@@ -1079,25 +1079,25 @@ tbody tr:hover{background:#1b3150!important}
 .status.draft{background:#44351d!important;border-color:#705629!important;color:#f2d18a!important}
 .status.warning{background:#3b321d!important;border-color:#705a2b!important;color:#f0d38d!important}
 .status.missed,.status.danger{background:#48232c!important;border-color:#8f3d4c!important;color:#ffaaa9!important}
-.checkField input{accent-color:#2697f3!important}
+.checkField input{accent-color:#8fa3bd!important}
 .formField input,.formField select,.formField textarea,.inlineField,
 .qcCartonActionModal input,.qcCartonSearch,.decisionForm select,
 .decisionForm input{
- background:#0b1728!important;border-color:#344b6c!important;color:#edf4ff!important;
+ background:#111923!important;border-color:#344b6c!important;color:#edf4ff!important;
 }
 .formField input:focus,.formField select:focus,.formField textarea:focus,
 .inlineField:focus,.qcCartonActionModal input:focus,.qcCartonSearch:focus{
  border-color:#2999f3!important;box-shadow:0 0 0 3px rgba(41,153,243,.14)!important;
 }
 .calendarDay,.calendarDay.today,.calendarDay.weekend{
- background:#111f34!important;border-color:#293e5d!important;
+ background:#1e2938!important;border-color:#29384b!important;
 }
 .calendarDay.today{box-shadow:inset 0 0 0 1px #2865a0}
 .calendarDate{color:#e1edff!important}
 .calendarDate:hover{background:#1b3658!important}
-.calendarWeekday{background:#1a2c47!important;color:#a9c5e8!important}
+.calendarWeekday{background:#29384b!important;color:#a9c5e8!important}
 .dayShift,.shiftEvent.dayShift,.calendarShiftDay{
- background:#18395a!important;border-left-color:#3a9df0!important;color:#dceeff!important;
+ background:#18395a!important;border-left-color:#8fa3bd!important;color:#dceeff!important;
 }
 .nightShift,.shiftEvent.nightShift{
  background:#292d52!important;border-left-color:#8b91ef!important;color:#e5e6ff!important;
@@ -1105,32 +1105,32 @@ tbody tr:hover{background:#1b3150!important}
 .qcShift,.shiftEvent.qcShift{
  background:#40331e!important;border-left-color:#d6a64f!important;color:#f6e5bd!important;
 }
-.calendarLegend .legendDay{background:#3a9df0!important}
+.calendarLegend .legendDay{background:#8fa3bd!important}
 .calendarLegend .legendNight{background:#8b91ef!important}
 .calendarLegend .legendQc{background:#d6a64f!important}
 .qcCartonNumber,.measurementCardChevron,.qcHomeRefresh,
-.qcHomeMetricArrow,.qcHomeActionStrip>button i{color:#65baff!important}
+.qcHomeMetricArrow,.qcHomeActionStrip>button i{color:#aab8c8!important}
 .qcPackProgress,.qcCartonFill{background:#263c59!important}
 .qcPackProgress span,.qcCartonFill span{
  background:linear-gradient(90deg,#197bd2,#55b7ff)!important;
 }
 .qcCartonFilters button{
- background:#172943!important;border-color:#344d70!important;color:#c5d8f2!important;
+ background:#1e2938!important;border-color:#344256!important;color:#c5d8f2!important;
 }
 .qcCartonFilters button b{color:#eef6ff!important}
 .qcHomeHero{
  background:
   radial-gradient(ellipse at 78% 48%,rgba(38,151,243,.19),transparent 35%),
-  linear-gradient(112deg,#152d4b,#12243b 68%,#101d30)!important;
- border-color:#2c5480!important;
+  linear-gradient(112deg,#29384b,#1e2938 68%,#121e2d)!important;
+ border-color:#34465d!important;
 }
 .qcHomeHero .eyebrow,.qcHomeHeroStatus{color:#82c7ff!important}
 .qcHomeHero h2{color:#f1f7ff!important}
 .qcHomeHero p{color:#a4b8d4!important}
-.qcHomePulse{background:#35b8ff!important;box-shadow:0 0 0 4px rgba(53,184,255,.13)!important}
+.qcHomePulse{background:#8fa3bd!important;box-shadow:0 0 0 4px rgba(53,184,255,.13)!important}
 .qcHomeRing{
  border-color:#3c78ad!important;
- background:radial-gradient(circle,#1d4770 0%,#152f4c 65%,#101d30 66%)!important;
+ background:radial-gradient(circle,#1d4770 0%,#152f4c 65%,#121e2d 66%)!important;
  box-shadow:0 0 35px rgba(38,151,243,.14),inset 0 0 22px rgba(77,166,235,.1)!important;
 }
 .qcHomeRing span{color:#b8d9f8!important}
@@ -1138,11 +1138,11 @@ tbody tr:hover{background:#1b3150!important}
 .qcHomeOrbit{border-color:rgba(95,174,239,.18)!important}
 .qcHomeMetric,.qcHomeLink,.qcHomeActionHeading,
 .qcHomeActionStrip>button{
- background:linear-gradient(145deg,#15243a,#101d30)!important;
- border-color:#293e5d!important;color:#e8effb!important;
+ background:linear-gradient(145deg,#1e2938,#121e2d)!important;
+ border-color:#29384b!important;color:#e8effb!important;
 }
 .qcHomeMetric:hover,.qcHomeLink:hover,.qcHomeActionStrip>button:hover{
- background:#1a3150!important;border-color:#397fc1!important;
+ background:#1e2938!important;border-color:#788da8!important;
 }
 .qcHomeMetricIcon,.qcHomeLinkIcon{
  background:#1b3d60!important;color:#80c8ff!important;
@@ -1151,26 +1151,26 @@ tbody tr:hover{background:#1b3150!important}
 .qcHomeActionHeading>small{color:#91a4bf!important}
 .qcHomeMetric>b{color:#f3f7ff!important}
 .qcHomeLinkPrimary{background:#17365a!important;border-color:#326da5!important}
-.qcHomeTaskDot{background:#35b8ff!important}
-.qcHomeHeroAction{background:rgba(7,18,33,.58)!important;border-color:#31577e!important}
+.qcHomeTaskDot{background:#8fa3bd!important}
+.qcHomeHeroAction{background:rgba(7,18,33,.58)!important;border-color:#34465d!important}
 .qcHomeHeroAction>span{color:#83c9ff!important}
 .qcHomeHeroAction>b{color:#e3efff!important}
-.qcHomeActionStrip>button i{color:#65baff!important}
+.qcHomeActionStrip>button i{color:#aab8c8!important}
 .qcCartonTimelineDot{background:#35a8f4!important}
-.qcCartonTimelineItem:not(:last-child):before{background:#30496c!important}
+.qcCartonTimelineItem:not(:last-child):before{background:#344256!important}
 .qcCartonTimelineItem p{color:#b7c8df!important}
-.parameterList span{background:#192c47!important;border-color:#344d70!important;color:#c5d8f2!important}
-.measurementCardSummary:hover{background:#1a3150!important}
-.measurementCardChevron{color:#65baff!important}
-.flyScheduleTable th{background:#1a2c47!important;color:#a9c5e8!important}
-.flyScheduleTable td{border-bottom-color:#293e5d!important}
+.parameterList span{background:#192c47!important;border-color:#344256!important;color:#c5d8f2!important}
+.measurementCardSummary:hover{background:#1e2938!important}
+.measurementCardChevron{color:#aab8c8!important}
+.flyScheduleTable th{background:#29384b!important;color:#a9c5e8!important}
+.flyScheduleTable td{border-bottom-color:#29384b!important}
 .flyJournalEmpty b{color:#dceaff!important}
 .flyJournalEmpty span{color:#91a4bf!important}
 .workspaceHero{
- background:radial-gradient(ellipse at 12% 0%,rgba(35,145,239,.2),transparent 52%),linear-gradient(115deg,#152d4b,#12243b 72%)!important;
- border-color:#2c5480!important;
+ background:radial-gradient(ellipse at 12% 0%,rgba(35,145,239,.2),transparent 52%),linear-gradient(115deg,#29384b,#1e2938 72%)!important;
+ border-color:#34465d!important;
 }
-.workspaceHeroAction{background:rgba(7,18,33,.52)!important;border-color:#31577e!important}
+.workspaceHeroAction{background:rgba(7,18,33,.52)!important;border-color:#34465d!important}
 .workspaceHeroAction>button{background:linear-gradient(110deg,#187bd5,#1767bd)!important}
 
 /* MIC information hierarchy refresh — vivid enterprise navy, fewer repeated headings */
@@ -1178,9 +1178,9 @@ tbody tr:hover{background:#1b3150!important}
  --mic-blue:#2798f4;
  --mic-blue-strong:#1478d4;
  --mic-cyan:#65c7ff;
- --mic-panel:#111f34;
+ --mic-panel:#1e2938;
  --mic-panel-raised:#172944;
- --mic-line:#2b4568;
+ --mic-line:#29384b;
  --mic-text:#edf4ff;
  --mic-muted:#91a7c7;
 }
@@ -1258,7 +1258,7 @@ main>header h1{font-size:clamp(21px,1.45vw,26px);color:#f4f8ff}
 .workspaceHeroAction{background:rgba(7,18,33,.42);border:1px solid #31577f;border-radius:12px;padding:14px 15px}
 .workspaceHeroAction>span{color:#78cbff}
 .workspaceHeroAction>b{color:#eaf3ff}
-.workspaceHeroAction>button{background:linear-gradient(110deg,#1685e3,#1768bd);border-color:#3a9df0}
+.workspaceHeroAction>button{background:linear-gradient(110deg,#1685e3,#1768bd);border-color:#8fa3bd}
 .workspaceHeroAction>button.workspaceHeroSecondary{background:#172d49;border-color:#35577e;color:#cfe2fa}
 .section{margin:23px 0 12px}
 .section h2{font-size:15px;letter-spacing:-.02em;color:#eaf2ff}
@@ -1266,7 +1266,7 @@ main>header h1{font-size:clamp(21px,1.45vw,26px);color:#f4f8ff}
 .metrics,.metrics.compact,.operatorStats{gap:13px}
 .metric,.tile,.panel,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcCartonStats article{
  border:1px solid #2a4263;border-radius:14px;
- background:linear-gradient(145deg,#162944 0%,#111f34 100%);
+ background:linear-gradient(145deg,#162944 0%,#1e2938 100%);
  box-shadow:0 8px 22px rgba(0,0,0,.13);
 }
 .metric{position:relative;overflow:hidden;padding:18px 19px;min-height:105px}
@@ -1283,19 +1283,19 @@ main>header h1{font-size:clamp(21px,1.45vw,26px);color:#f4f8ff}
 .tile b{color:#e8f1ff}
 .tableWrap{
  border:1px solid #2c4568;border-radius:13px;
- background:#101e32;box-shadow:0 8px 22px rgba(0,0,0,.13);
+ background:#121e2d;box-shadow:0 8px 22px rgba(0,0,0,.13);
 }
 table{border-collapse:separate;border-spacing:0}
 th{background:#1b3454;color:#a8c4e7;border-bottom:1px solid #2d4a70;padding:14px 15px}
 td{color:#dce8f8;border-bottom:1px solid rgba(49,75,111,.55);padding:13px 15px}
 tbody tr:nth-child(even) td{background:rgba(31,54,84,.25)}
 tbody tr:hover td{background:rgba(35,137,224,.10)}
-.status{border:1px solid #355477;background:#1a3150;color:#c5d9f3}
+.status{border:1px solid #355477;background:#1e2938;color:#c5d9f3}
 .status.active{background:#123d38;color:#8ce4c5;border-color:#1d6b5b}
 .status.warning,.status.missed{background:#48232c;color:#ffb1b5;border-color:#8f3d4c}
 .primary{background:linear-gradient(135deg,#218fe9,#126bc5);border:1px solid #3ca3f5}
 .secondary{background:#1a2e4a;border:1px solid #38577e;color:#d9e8fb}
-.empty,.loading{background:#111f34;border-color:#304b70;color:#9eb4d2}
+.empty,.loading{background:#1e2938;border-color:#304b70;color:#9eb4d2}
 @media(max-width:900px){
  .side{padding:12px 14px}
  .sideTop{padding-bottom:10px;margin-bottom:5px;border-bottom:0}
@@ -1459,7 +1459,7 @@ main>header.pageHeader h1{font-size:clamp(21px,1.5vw,26px)!important;color:#f2f7
 .settingsIntro p{margin:0;color:#9eb4d2;font-size:13px}
 .settingsStorageNote{display:block;margin-top:5px;color:#718bab;font-size:10px}
 .settingsGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:15px;align-items:start}
-.settingsCard{padding:21px 22px;border:1px solid #2b4568;border-radius:14px;background:linear-gradient(145deg,#172b45,#101e32);box-shadow:0 8px 22px rgba(0,0,0,.13)}
+.settingsCard{padding:21px 22px;border:1px solid #29384b;border-radius:14px;background:linear-gradient(145deg,#29384b,#121e2d);box-shadow:0 8px 22px rgba(0,0,0,.13)}
 .settingsCardHead{display:flex;align-items:center;gap:13px;padding-bottom:17px;border-bottom:1px solid rgba(53,78,111,.55)}
 .settingsIcon{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:rgba(38,145,226,.17);color:#65c7ff;font-size:20px}
 .settingsCardHead h3{margin:0 0 4px;color:#edf4ff;font-size:16px}
@@ -1482,7 +1482,7 @@ main>header.pageHeader h1{font-size:clamp(21px,1.5vw,26px)!important;color:#f2f7
 main:has(.settingsPage) .workspaceHero{display:none!important}
 
 /* Calendar: replace remaining legacy green controls and surfaces with MIC blue */
-.calendarViews{background:#0d192a!important;border:1px solid #2b4568!important}
+.calendarViews{background:#0d192a!important;border:1px solid #29384b!important}
 .calendarViews button{
  background:transparent!important;color:#9eb5d4!important;
  border:1px solid transparent!important;box-shadow:none!important;
@@ -1492,15 +1492,15 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
  background:linear-gradient(135deg,#218fe9,#126bc5)!important;
  border-color:#3ca3f5!important;color:#fff!important;
 }
-.calendarViews button:hover:not(.active){background:#1a3150!important;color:#e8f3ff!important}
+.calendarViews button:hover:not(.active){background:#1e2938!important;color:#e8f3ff!important}
 .calendarDay.today{background:#142b46!important;box-shadow:inset 0 0 0 1px #28639a}
-.calendarDate span{color:#65baff!important}
+.calendarDate span{color:#aab8c8!important}
 .dayShift{background:#183c60!important;border-left-color:#3c9ce8!important;color:#e4f2ff!important}
-.calendarLegend .legendDay{background:#3a9df0!important}
-.calendarToolbar,.calendarGrid,.calendarWeekday{border-color:#2b4568!important}
-.calendarGrid{background:#101e32!important}
+.calendarLegend .legendDay{background:#8fa3bd!important}
+.calendarToolbar,.calendarGrid,.calendarWeekday{border-color:#29384b!important}
+.calendarGrid{background:#121e2d!important}
 .calendarWeekday{background:#1b3454!important;color:#a8c4e7!important}
-.calendarDay{border-color:#2b4568!important}
+.calendarDay{border-color:#29384b!important}
 .calendarDay.outside{background:#0f1b2d!important}
 .calendarDay.today .calendarDate{color:#8ed0ff!important}
 
@@ -1644,8 +1644,8 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
     border-radius:18px 18px 0 0!important;
     padding:18px 16px calc(16px + env(safe-area-inset-bottom))!important;
   }
-  .modalHead { position:sticky;top:-18px;z-index:2;background:#101e32;padding:8px 0 12px;margin:0 0 12px!important; }
-  .modalActions { position:sticky;bottom:-16px;background:#101e32;padding:12px 0 calc(8px + env(safe-area-inset-bottom))!important; }
+  .modalHead { position:sticky;top:-18px;z-index:2;background:#121e2d;padding:8px 0 12px;margin:0 0 12px!important; }
+  .modalActions { position:sticky;bottom:-16px;background:#121e2d;padding:12px 0 calc(8px + env(safe-area-inset-bottom))!important; }
   .modalActions button { flex:1 1 0;min-height:48px!important; }
   .firstPieceRow { padding:14px!important;gap:12px!important; }
   .firstPieceRow b { font-size:14px!important; }
@@ -1812,8 +1812,8 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 .qcProductionHead{align-items:center}
 .qcProductionHead p{margin:5px 0 0;color:#91a9b2;font-size:11px}
 .productionMobileCards{display:none}
-.productionMobileCard{min-width:0;padding:15px;border:1px solid #2b4568;border-radius:13px;background:linear-gradient(145deg,#172b46,#101e32);display:flex;flex-direction:column;gap:12px}
-.productionMobileTop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding-bottom:10px;border-bottom:1px solid #2b4568}
+.productionMobileCard{min-width:0;padding:15px;border:1px solid #29384b;border-radius:13px;background:linear-gradient(145deg,#172b46,#121e2d);display:flex;flex-direction:column;gap:12px}
+.productionMobileTop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;padding-bottom:10px;border-bottom:1px solid #29384b}
 .productionMobileTop b{color:#eaf3ff;font-size:13px;white-space:nowrap;text-align:right}
 .productionMobileProduct{min-width:0;color:#f0f6ff;font-size:14px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
 .productionMobileOperator{display:flex;flex-direction:row;align-items:baseline;gap:6px;padding-top:0;border-top:0;flex-wrap:wrap}
@@ -2062,12 +2062,12 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 
 /* Keep settings and loading surfaces on the same navy/blue MIC palette */
 .settingsPage .settingsCard{
-  background:linear-gradient(145deg,#172b45 0%,#101e32 100%)!important;
-  border-color:#2b4568!important;
+  background:linear-gradient(145deg,#29384b 0%,#121e2d 100%)!important;
+  border-color:#29384b!important;
 }
 .settingsPage .settingsEmployee{
   background:linear-gradient(145deg,#142a46 0%,#101f35 100%)!important;
-  border-color:#315985!important;
+  border-color:#34465d!important;
 }
 .loadingScreen{
   background:
@@ -2132,22 +2132,22 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 .notificationArea{position:relative;margin-left:auto;flex:0 0 auto}
 .notificationBell{
   position:relative;width:40px;height:40px;display:grid;place-items:center;
-  border:1px solid #315985;border-radius:11px;background:#142a46;color:#dcecff;
+  border:1px solid #34465d;border-radius:11px;background:#142a46;color:#dcecff;
   font-size:19px;cursor:pointer;transition:background .16s,border-color .16s;
 }
 .notificationBell:hover{background:#1b3b60;border-color:#438bd0}
 .notificationBellIcon{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .notificationBell>span{
   position:absolute;right:-6px;top:-6px;min-width:18px;height:18px;padding:0 5px;
-  display:grid;place-items:center;border:2px solid #0b1728;border-radius:99px;
+  display:grid;place-items:center;border:2px solid #111923;border-radius:99px;
   background:#1687df;color:#fff;font-size:10px;font-weight:800;
 }
 .notificationPanel{
   position:absolute;z-index:80;right:0;top:48px;width:min(360px,calc(100vw - 30px));
-  max-height:min(70vh,520px);overflow:auto;border:1px solid #315985;border-radius:14px;
-  background:linear-gradient(145deg,#172b45,#101e32);box-shadow:0 18px 48px rgba(0,0,0,.42);
+  max-height:min(70vh,520px);overflow:auto;border:1px solid #34465d;border-radius:14px;
+  background:linear-gradient(145deg,#29384b,#121e2d);box-shadow:0 18px 48px rgba(0,0,0,.42);
 }
-.notificationPanelHead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;background:#172b45;border-bottom:1px solid #2b4568;color:#edf4ff}
+.notificationPanelHead{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;background:#29384b;border-bottom:1px solid #29384b;color:#edf4ff}
 .notificationPanelHead button{border:0;background:transparent;color:#68bdff;font-size:11px;font-weight:700;cursor:pointer}
 .notificationEmpty{padding:24px 16px;text-align:center;color:#91a7c7;font-size:12px}
 .notificationItem{width:100%;display:grid;gap:6px;padding:13px 15px;text-align:left;border:0;border-bottom:1px solid rgba(53,78,111,.45);background:transparent;color:#e5efff;cursor:pointer}
@@ -2161,7 +2161,7 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
  .notificationPanel{right:-2px;top:44px;width:min(340px,calc(100vw - 26px))}
 }
 
-.pushSetup{display:grid;gap:8px;margin:14px 0;padding:13px;border:1px solid #315985;border-radius:12px;background:rgba(21,54,86,.32)}
+.pushSetup{display:grid;gap:8px;margin:14px 0;padding:13px;border:1px solid #34465d;border-radius:12px;background:rgba(21,54,86,.32)}
 .pushSetup p{margin:0;color:#b8cbe4;font-size:12px;line-height:1.5}
 .pushSetup small{color:#829bbd;font-size:10px;line-height:1.4}
 .pushEnableButton,.pushDisableButton{justify-self:start;padding:9px 13px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer}
@@ -2254,8 +2254,8 @@ tr:hover td{background:#182b3b}
     justify-content:flex-start!important;align-items:stretch!important;
     gap:5px!important;min-height:0!important;height:auto!important;
     padding:10px 12px!important;margin:0!important;
-    border:1px solid #293e5d!important;border-radius:10px!important;
-    background:#111f34!important;
+    border:1px solid #29384b!important;border-radius:10px!important;
+    background:#1e2938!important;
   }
   .calendarGrid .calendarDate{
     display:flex!important;align-items:center!important;justify-content:flex-start!important;
@@ -2269,7 +2269,7 @@ tr:hover td{background:#182b3b}
     color:#e1edff!important;font-weight:800!important;
   }
   .calendarGrid .calendarDate>span:not(.calendarDateLabel){
-    opacity:1!important;color:#65baff!important;
+    opacity:1!important;color:#aab8c8!important;
   }
   .calendarGrid .shiftEvent{
     display:flex!important;flex-direction:column!important;
@@ -2315,14 +2315,14 @@ tr:hover td{background:#182b3b}
   }
   .calendarToolbar{
     margin:18px 0 0!important;padding:12px 14px!important;
-    border:1px solid #2b4568!important;border-bottom:0!important;
+    border:1px solid #29384b!important;border-bottom:0!important;
     border-radius:12px 12px 0 0!important;background:#152640!important;
   }
   .calendarGrid{
     display:flex!important;flex-direction:column!important;gap:0!important;
     min-width:0!important;overflow:hidden!important;
-    border:1px solid #2b4568!important;border-top:0!important;
-    border-radius:0 0 12px 12px!important;background:#101e32!important;
+    border:1px solid #29384b!important;border-top:0!important;
+    border-radius:0 0 12px 12px!important;background:#121e2d!important;
   }
   .calendarGrid .calendarWeekday{display:none!important;}
   .calendarGrid .calendarDay{
@@ -2330,8 +2330,8 @@ tr:hover td{background:#182b3b}
     grid-template-rows:auto!important;align-items:stretch!important;
     column-gap:10px!important;min-height:58px!important;height:auto!important;
     padding:9px 10px!important;margin:0!important;
-    border:0!important;border-top:1px solid #293e5d!important;
-    border-radius:0!important;background:#111f34!important;
+    border:0!important;border-top:1px solid #29384b!important;
+    border-radius:0!important;background:#1e2938!important;
   }
   .calendarGrid .calendarDate{
     grid-column:1!important;grid-row:1!important;align-self:start!important;
@@ -2346,7 +2346,7 @@ tr:hover td{background:#182b3b}
     color:#e1edff!important;font-weight:800!important;
   }
   .calendarGrid .calendarDate>span:not(.calendarDateLabel){
-    opacity:1!important;color:#65baff!important;
+    opacity:1!important;color:#aab8c8!important;
   }
   .calendarGrid .calendarDayContent{
     grid-column:2!important;grid-row:1!important;min-width:0!important;
@@ -3082,4 +3082,64 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
  }
  .side.menuOpen .sideDivider{display:block;flex:0 0 1px;margin:8px 0;background:#30464d}
  .side.menuOpen .navLabel{display:inline}
+}
+
+
+/* MIC unified slate palette — match production cycle cards across every section */
+:root{
+ --mic-page:#101216;
+ --mic-surface:#1e2938;
+ --mic-surface-raised:#243246;
+ --mic-surface-inset:#121e2d;
+ --mic-border:#344256;
+ --mic-accent:#8fa3bd;
+ --mic-accent-hover:#aab8c8;
+ --mic-text:#eaf1f2;
+ --mic-muted:#9aaabd;
+}
+body{background:#101216!important;color:var(--mic-text)}
+.side,.side.menuOpen{background:#141c28!important;border-color:var(--mic-border)!important}
+.metric,.tile,.tableWrap,.loginCard,.modalCard,.settingsCard,.settingsGrid>section,
+.settingsIntro,.pushSetup,.notificationPanel,.notificationItem,.cardRecord,
+.parameterEditor,.patternList,.calendarToolbar,.calendarGrid,.calendarDay,
+.cyclesPage .cycleCard,.archiveDay,.archiveGrid,.cyclesEmpty,.formHint,
+.qcCard,.productionCard,.shiftCard,.defectCard,.binCard,.productCard{
+ background:var(--mic-surface)!important;
+ border-color:var(--mic-border)!important;
+}
+.metric,.tile,.tableWrap,.loginCard,.modalCard,.settingsCard,.pushSetup,
+.notificationPanel,.cardRecord,.parameterEditor,.patternList,.calendarToolbar,
+.calendarGrid,.calendarDay,.cyclesPage .cycleCard,.archiveDay,.cyclesEmpty{
+ color:var(--mic-text)
+}
+input,select,textarea,.formField input,.formField select,
+.archiveDateFilter input,.cyclesArchiveHeader .archiveDateStepper input,
+.calendarViews,.calendarDay.outside,.calendarOff,.parameterList span{
+ background:var(--mic-surface-inset)!important;
+ border-color:var(--mic-border)!important;
+ color:var(--mic-text)!important;
+}
+.primary,.pushEnableButton,.nav.selected,.nav:hover,
+.calendarViews button.active,.tile:hover,.smallButton.primary,
+button.primary{
+ background:var(--mic-surface-raised)!important;
+ border-color:var(--mic-accent)!important;
+ color:var(--mic-text)!important;
+ box-shadow:none!important;
+}
+.secondary,.pushDisableButton,.menuToggle,.notificationBell,.archiveDayButton,
+.archiveResetButton{
+ background:var(--mic-surface-raised)!important;
+ border-color:var(--mic-border)!important;
+ color:var(--mic-text)!important;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
+.cyclesArchiveToggle:focus-visible{
+ outline-color:var(--mic-accent)!important;
+}
+a,.archiveClear,.cycleInstall,.cycleFinishedAt,.cyclesArchiveChevron,
+.cyclesArchiveHeader .archiveDayButton{color:var(--mic-accent)!important}
+.status.active,.status.draft,.status.missed,.status.archived,
+.dayShift,.nightShift,.qcShift,.legendDay,.legendNight,.legendQc{
+ /* Keep semantic status colors and calendar categories distinct */
 }
