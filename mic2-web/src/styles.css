@@ -1921,3 +1921,38 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   }
 }
 
+/* Share one measurement grid across every row so all input edges line up */
+.flyModalCard .flyMeasurementTable{
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr);
+  column-gap:14px;
+}
+.flyModalCard .flyMeasurementHeader,
+.flyModalCard .flyMeasurementRow{
+  display:contents;
+}
+.flyModalCard .flyMeasurementHeader>span{
+  padding:10px 3px 9px;
+  align-self:end;
+}
+.flyModalCard .flyMeasurementRow>b,
+.flyModalCard .flyMeasurementRow>input{
+  align-self:center;
+  margin:0;
+  padding-top:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid #2a4260;
+}
+.flyModalCard .flyMeasurementRow>b{
+  padding-left:3px;
+  padding-right:0;
+}
+.flyModalCard .flyMeasurementRow>input{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+}
+@media(max-width:600px){
+  .flyModalCard .flyMeasurementTable{column-gap:12px}
+}
+
