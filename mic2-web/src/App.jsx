@@ -161,11 +161,10 @@ function RoleOverview({title,description,metrics,nav,onNavigate,onRefresh}){
   <div className="qcHomeStatusLine">
    <span className={'qcHomePulse '+(urgent?'attention':'')}></span>
    <div className="qcHomeStatusCopy"><b>{urgent?'Требуется внимание':'Очередь контроля свободна'}</b>{urgent?<span>{pendingCycles} партий · {pendingQuantity.toLocaleString('ru-RU')} деталей</span>:<small>Текущая очередь ОТК</small>}</div>
-   <button type="button" className="qcHomeRefresh" onClick={onRefresh}>↻ Обновить</button>
   </div>
   <section className="qcHomeStatsSection">
    <div className="qcHomeSectionTitle"><h3>Показатели</h3></div>
-   <div className="qcHomeMetrics">{metrics.map(([label,value,note,target],i)=><article className={'qcHomeMetric metricTone'+i} key={label}><span className="qcHomeMetricIcon">{['◉','▤','✓','⌁'][i]}</span><span className="qcHomeMetricLabel">{label}</span><b>{value}</b></article>)}</div>
+   <div className="qcHomeMetrics">{metrics.map(([label,value,note,target],i)=><article className={'qcHomeMetric metricTone'+i} key={label}><span className="qcHomeMetricLabel">{label}</span><b>{value}</b></article>)}</div>
   </section>
   <section className="qcHomeToolsSection">
    <div className="qcHomeSectionTitle"><h3>Рабочие разделы</h3></div>
