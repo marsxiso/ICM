@@ -1066,7 +1066,7 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
    FROM (
     SELECT dd.id AS event_id,d.id AS defect_id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
      d.defect_description,d.confirmed_quantity,'decision'::text AS event_type,
-     CASE dd.decision_type WHEN 'with_good_product' THEN 'Принято как годное'
+     CASE WHEN EXISTS(SELECT 1 FROM mic2.audit_log al WHERE al.action='admin_scrap_returned_to_isolator' AND al.before_data->>'event_type'='decision' AND al.before_data->>'event_id'=dd.id::text) THEN 'Возвращено в изолятор' WHEN dd.decision_type='with_good_product' THEN 'Принято как годное'
       WHEN 'isolator' THEN 'Направлено в изолятор' WHEN 'rework' THEN 'Направлено на доработку'
       WHEN 'scrap' THEN 'Окончательно списано в брак' ELSE dd.decision_type END AS event_label,
      dd.decided_quantity AS quantity,dd.decided_at AS event_at,e.full_name AS employee_name,dd.note
@@ -1077,7 +1077,7 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
     UNION ALL
     SELECT im.id AS event_id,d.id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
      d.defect_description,d.confirmed_quantity,'isolator_disposal'::text,
-     'Окончательно списано в брак',im.quantity,im.occurred_at,e.full_name,COALESCE(im.note,'')
+     CASE WHEN EXISTS(SELECT 1 FROM mic2.audit_log al WHERE al.action='admin_scrap_returned_to_isolator' AND al.before_data->>'event_type'='isolator_disposal' AND al.before_data->>'event_id'=im.id::text) THEN 'Возвращено в изолятор' ELSE 'Окончательно списано в брак' END,im.quantity,im.occurred_at,e.full_name,COALESCE(im.note,'')
     FROM mic2.isolator_movements im
     JOIN mic2.defects d ON d.id=im.defect_id
     JOIN mic2.production_cycles c ON c.id=d.cycle_id
@@ -1091,6 +1091,38 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
   `);
   res.json({ok:true,history:r.rows});
  }catch(e){next(e);}
+});
+
+app.post('/api/admin/defect-history/:eventType/:eventId/return-to-isolator', authenticate, requireRoles('administrator'), async(req,res,next)=>{
+ const eventType=String(req.params.eventType||''),eventId=Number(req.params.eventId);
+ const reason=typeof req.body?.reason==='string'?req.body.reason.trim():'';
+ if(!['decision','isolator_disposal'].includes(eventType)||!Number.isSafeInteger(eventId)||eventId<1||!reason)return res.status(400).json({ok:false,message:'Укажите корректную запись и причину возврата'});
+ const c=await pool.connect();
+ try{
+  await c.query('BEGIN');
+  let defectId,quantity,decisionId=null;
+  if(eventType==='decision'){
+   const q=await c.query("SELECT id,defect_id,decision_type,decided_quantity FROM mic2.defect_decisions WHERE id=$1 FOR UPDATE",[eventId]);
+   if(!q.rowCount||q.rows[0].decision_type!=='scrap')throw Object.assign(new Error('Эта запись не является окончательным списанием'),{status:409});
+   defectId=q.rows[0].defect_id;quantity=q.rows[0].decided_quantity;decisionId=q.rows[0].id;
+  }else{
+   const q=await c.query("SELECT id,defect_id,quantity,movement_type FROM mic2.isolator_movements WHERE id=$1 FOR UPDATE",[eventId]);
+   if(!q.rowCount||q.rows[0].movement_type!=='out')throw Object.assign(new Error('Запись списания не найдена'),{status:409});
+   defectId=q.rows[0].defect_id;quantity=q.rows[0].quantity;
+  }
+  const already=await c.query("SELECT 1 FROM mic2.audit_log WHERE action='admin_scrap_returned_to_isolator' AND before_data->>'event_type'=$1 AND before_data->>'event_id'=$2 LIMIT 1",[eventType,String(eventId)]);
+  if(already.rowCount)throw Object.assign(new Error('Это списание уже возвращено в изолятор'),{status:409});
+  const d=await c.query('SELECT id,cycle_id FROM mic2.defects WHERE id=$1 FOR UPDATE',[defectId]);
+  if(!d.rowCount)throw Object.assign(new Error('Дефект не найден'),{status:404});
+  const stock=await c.query("SELECT COALESCE(SUM(CASE WHEN to_bucket='scrapped' THEN quantity WHEN from_bucket='scrapped' THEN -quantity ELSE 0 END),0)::int AS quantity FROM mic2.cycle_quantity_movements WHERE defect_id=$1",[defectId]);
+  if(stock.rows[0].quantity<quantity)throw Object.assign(new Error('Остаток окончательно списанного брака меньше возвращаемого количества. Требуется сверка учёта.'),{status:409});
+  await c.query("INSERT INTO mic2.cycle_quantity_movements(cycle_id,movement_type,from_bucket,to_bucket,quantity,defect_id,entered_by,note) VALUES($1,'admin_scrap_reversal','scrapped','isolator',$2,$3,$4,$5)",[d.rows[0].cycle_id,quantity,defectId,req.employee.id,reason]);
+  await c.query("INSERT INTO mic2.isolator_movements(defect_id,movement_type,quantity,confirmed_by,note) VALUES($1,'in',$2,$3,$4)",[defectId,quantity,req.employee.id,'Возврат из окончательного списания: '+reason]);
+  await c.query("INSERT INTO mic2.defect_dispositions(defect_id,decision_id,disposition_type,quantity,performed_by,confirmed_by,note) VALUES($1,$2,'isolator_in',$3,$4,$4,$5)",[defectId,decisionId,quantity,req.employee.id,reason]);
+  await c.query("INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data,reason) VALUES($1,$2,'admin_scrap_returned_to_isolator','defect',$3,$4::jsonb,$5::jsonb,$6)",[req.employee.id,req.employee.role_code,defectId,JSON.stringify({event_type:eventType,event_id:eventId,scrapped_quantity:quantity}),JSON.stringify({isolator_quantity_added:quantity}),reason]);
+  await c.query('COMMIT');res.json({ok:true,defect_id:defectId,returned_quantity:quantity});
+ }catch(e){await c.query('ROLLBACK').catch(()=>{});if(e.status)return res.status(e.status).json({ok:false,message:e.message});next(e);}
+ finally{c.release();}
 });
 
 app.put('/api/admin/defect-history/:eventType/:eventId', authenticate, requireRoles('administrator'), async(req,res,next)=>{
