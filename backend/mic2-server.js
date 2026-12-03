@@ -1362,6 +1362,8 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
     await c.query('BEGIN');
     const cycle=await c.query("SELECT id,bin_id,card_id,production_finished_at,cycle_status FROM mic2.production_cycles WHERE id=$1 AND ($2='rework_pending_qc' OR cycle_status='active') FOR UPDATE",[cycleId,sourceBucket]);
     if(!cycle.rowCount)throw Object.assign(new Error('Активный производственный цикл не найден'),{status:404});
+    const inspectionType=sourceBucket==='rework_pending_qc'?'rework_acceptance':(await c.query(`SELECT CASE WHEN COALESCE((SELECT first_piece_required FROM mic2.qc_control_schedules WHERE product_id=(SELECT product_id FROM mic2.production_cycles WHERE id=$1)),TRUE) AND NOT EXISTS(SELECT 1 FROM mic2.qc_inspections WHERE cycle_id=$1 AND inspection_type='first_piece') THEN 'first_piece' ELSE 'scheduled_round' END AS inspection_type`,[cycleId])).rows[0].inspection_type;
+    if(inspectionType==='first_piece'&&good+defective!==1)throw Object.assign(new Error('Первичная проверка проводится для одной первой детали'),{status:400});
     const measurementRows=Array.isArray(b.measurements)?b.measurements:[];
     let validParameters=[];
     if(measurementRows.length){
@@ -1382,7 +1384,7 @@ app.post('/api/qc/inspect', authenticate, requirePermission('qc:inspect:write'),
     const inspection=await c.query(`
       INSERT INTO mic2.qc_inspections(cycle_id,controller_id,inspection_type,card_id,completed_at,comment)
       VALUES($1,$2,$5,$3,now(),$4) RETURNING id
-    `,[cycleId,req.employee.id,cycle.rows[0].card_id,comment||null,sourceBucket==='rework_pending_qc'?'rework_acceptance':(await c.query(`SELECT CASE WHEN COALESCE((SELECT first_piece_required FROM mic2.qc_control_schedules WHERE product_id=(SELECT product_id FROM mic2.production_cycles WHERE id=$1)),TRUE) AND NOT EXISTS(SELECT 1 FROM mic2.qc_inspections WHERE cycle_id=$1 AND inspection_type='first_piece') THEN 'first_piece' ELSE 'scheduled_round' END AS inspection_type`,[cycleId])).rows[0].inspection_type]);
+    `,[cycleId,req.employee.id,cycle.rows[0].card_id,comment||null,inspectionType]);
     for(const m of measurementRows){
       await c.query(`
         INSERT INTO mic2.qc_measurement_results(inspection_id,parameter_id,measured_value,comment)
