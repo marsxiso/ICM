@@ -2046,3 +2046,8 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
 .settingsEmployee>div:last-child{border-bottom:0}
 .settingsEmployee small{color:#8ba3ad;font-size:10px}
 .settingsEmployee b{color:#e4eef1;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+
+
+/* Actual ИЦМ symbol on the loading screen */
+.loadingMark{display:none}
+.loadingLogo{display:block;width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 5px 14px rgba(18,170,242,.2))}
