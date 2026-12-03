@@ -3922,3 +3922,11 @@ a:hover{color:#e0e7ed!important}
  .qcHomeMetricLabel{font-size:12px!important;line-height:1.35!important}
  .qcHomeMetric>b{font-size:20px!important}
 }
+
+
+/* Dashboard metrics: transparent cards, use the page graphite background */
+.qcHomeMetric{
+ background:transparent!important;
+ background-image:none!important;
+ box-shadow:none!important;
+}
