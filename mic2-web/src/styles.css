@@ -1733,3 +1733,34 @@ main:has(.settingsPage) .workspaceHero{display:none!important}
   main:has(.flyMobileActions) .firstPiecePanel,
   main:has(.flyMobileActions) .flySchedulePanel { display:none!important; }
 }
+
+/* Fix mobile grid row: desktop sticky sidebar must not reserve a viewport-height row */
+@media (max-width:900px) {
+  .layout {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto 1fr!important;
+    align-content:start!important;
+    align-items:start!important;
+    min-height:100dvh!important;
+  }
+  .layout>.side {
+    grid-row:1!important;
+    align-self:start!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0!important;
+  }
+  .layout>main {
+    grid-row:2!important;
+    align-self:start!important;
+    padding-top:12px!important;
+    margin:0!important;
+  }
+  .flyJournalSection.isEmpty { display:none!important; }
+}
+@media (max-width:600px) {
+  .layout>.side .sideTop { min-height:54px!important;padding-bottom:8px!important;margin-bottom:0!important; }
+  .layout>main>header { margin-top:0!important;margin-bottom:14px!important; }
+}
