@@ -33,6 +33,28 @@ export default function App(){
  useEffect(()=>{if(!token)return;req('/api/auth/me').then(r=>{setEmployee(r.employee);setPage(current=>ROLE_PAGES[r.employee.role_code]?.includes(current)?current:(HOME_PAGE[r.employee.role_code]||'overview'));}).catch(()=>{localStorage.removeItem('mic2_token');setToken('');setEmployee(null);});},[token]);
  useEffect(()=>{if(token&&employee&&ROLE_PAGES[employee.role_code]?.includes(page))localStorage.setItem('mic2_page',page);},[token,page,employee]);
  useEffect(()=>{if(token&&employee&&page!=='settings'&&ROLE_PAGES[employee.role_code]?.includes(page))load();},[token,page,employee]);
+ useEffect(()=>{
+  const labelTableCells=()=>{
+   document.querySelectorAll('main table').forEach(table=>{
+    const headerRow=table.querySelector('thead tr:last-child');
+    if(!headerRow)return;
+    const labels=Array.from(headerRow.querySelectorAll('th')).map(th=>(th.innerText||th.textContent||'').replace(/\\s+/g,' ').trim());
+    table.querySelectorAll('tbody tr').forEach(row=>{
+     Array.from(row.cells).forEach((cell,index)=>{
+      if(cell.tagName!=='TD'||cell.hasAttribute('colspan'))return;
+      const label=labels[index];
+      if(label&&!cell.dataset.label)cell.dataset.label=label;
+     });
+    });
+   });
+  };
+  labelTableCells();
+  const observer=new MutationObserver(labelTableCells);
+  const target=document.querySelector('main');
+  if(target)observer.observe(target,{childList:true,subtree:true});
+  return()=>observer.disconnect();
+ },[page,data,busy,modal]);
+
  useEffect(()=>{if(!token||!employee)return;refreshNotifications();const timer=setInterval(refreshNotifications,30000);return()=>clearInterval(timer);},[token,employee]);
  async function signIn(e){e.preventDefault();setError('');setBusy(true);try{const r=await fetch(API+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({login,password})});const j=await r.json();if(!r.ok)throw Error(j.message||'Не удалось войти');localStorage.setItem('mic2_token',j.token);setEmployee(j.employee);setPage(HOME_PAGE[j.employee.role_code]||'overview');setToken(j.token);}catch(e){setError(e.message);}finally{setBusy(false);}}
  function logout(){localStorage.removeItem('mic2_token');localStorage.removeItem('mic2_page');setToken('');setEmployee(null);setPassword('');setPage('overview');}
