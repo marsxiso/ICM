@@ -1312,3 +1312,36 @@ tbody tr:hover td{background:rgba(35,137,224,.10)}
  .metric{min-height:90px;padding:13px}
  .metric strong{font-size:25px}
 }
+
+/* Dashboard cleanup: remove low-value microcopy and tighten sidebar */
+.sideTop{padding-bottom:10px!important;margin-bottom:8px!important;border-bottom:1px solid rgba(54,82,121,.38)}
+.sideTop .menuToggle{display:none}
+.side .nav:first-of-type{margin-top:5px}
+.qcHomeHero{padding:25px 26px;min-height:145px}
+.qcHomeHeroText h2{font-size:clamp(23px,1.8vw,30px);margin:0 0 10px;color:#f2f7ff}
+.qcHomeHeroText>p,.qcHomeHeroText .eyebrow{display:none!important}
+.qcHomeHeroStatus{font-size:12px;color:#b5cbe6}
+.qcHomeHeroAction>span{display:none}
+.qcHomeActionStrip{gap:10px}
+.qcHomeActionHeading{padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.qcHomeActionHeading .eyebrow,.qcHomeActionHeading small{display:none!important}
+.qcHomeActionHeading>b{font-size:14px;color:#eaf3ff}
+.qcHomeActionStrip>button{min-height:60px;padding:13px 15px}
+.qcHomeActionStrip>button small{display:none!important}
+.qcHomeActionStrip>button>b{font-size:13px;color:#e7f1ff}
+.qcHomeActionStrip>button>strong{margin-left:auto;color:#fff;font-size:18px}
+.qcHomeSectionTitle{margin:23px 0 11px}
+.qcHomeSectionTitle p,.qcHomeSectionTitle>span{display:none!important}
+.qcHomeSectionTitle h3{font-size:17px;color:#f0f6ff;margin:0}
+.qcHomeMetric{min-height:135px;padding:17px 18px;gap:8px}
+.qcHomeMetric small{display:none!important}
+.qcHomeMetricLabel{font-size:12px;color:#a9c1df}
+.qcHomeMetric>b{font-size:34px;color:#f5f8ff}
+.qcHomeMetricArrow{margin-top:auto}
+.qcHomeLinks{gap:11px}
+.qcHomeLink{min-height:66px;padding:13px 15px;display:flex;align-items:center;gap:13px}
+.qcHomeLink small{display:none!important}
+.qcHomeLink>b{font-size:13px;color:#eaf2ff}
+.qcHomeLink>i{margin-left:auto}
+.qcHomeFooter{display:none!important}
+@media(max-width:900px){.sideTop .menuToggle{display:inline-flex}}
