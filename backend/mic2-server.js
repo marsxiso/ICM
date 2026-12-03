@@ -1042,6 +1042,42 @@ app.get('/api/qc/defects', authenticate, requirePermission('qc:defects:read'), a
   res.json({ok:true,defects:r.rows});
  }catch(e){next(e);}
 });
+app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:read'), async (_req,res,next)=>{
+ try{
+  const r=await pool.query(`
+   SELECT h.defect_id,h.cycle_id,h.bin_id,h.product_code_snapshot,h.product_name_snapshot,
+    h.defect_description,h.confirmed_quantity,h.event_type,h.event_label,h.quantity,
+    h.event_at,h.employee_name,h.note
+   FROM (
+    SELECT d.id AS defect_id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
+     d.defect_description,d.confirmed_quantity,'decision'::text AS event_type,
+     CASE dd.decision_type WHEN 'with_good_product' THEN 'Принято как годное'
+      WHEN 'isolator' THEN 'Направлено в изолятор' WHEN 'rework' THEN 'Направлено на доработку'
+      WHEN 'scrap' THEN 'Окончательно списано в брак' ELSE dd.decision_type END AS event_label,
+     dd.decided_quantity AS quantity,dd.decided_at AS event_at,e.full_name AS employee_name,dd.note
+    FROM mic2.defect_decisions dd
+    JOIN mic2.defects d ON d.id=dd.defect_id
+    JOIN mic2.production_cycles c ON c.id=d.cycle_id
+    LEFT JOIN mic2.employees e ON e.id=dd.decision_by
+    UNION ALL
+    SELECT d.id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
+     d.defect_description,d.confirmed_quantity,'isolator_disposal'::text,
+     'Окончательно списано в брак',im.quantity,im.occurred_at,e.full_name,COALESCE(im.note,'')
+    FROM mic2.isolator_movements im
+    JOIN mic2.defects d ON d.id=im.defect_id
+    JOIN mic2.production_cycles c ON c.id=d.cycle_id
+    LEFT JOIN mic2.employees e ON e.id=im.confirmed_by
+    WHERE im.movement_type='out'
+      AND EXISTS(SELECT 1 FROM mic2.defect_dispositions dp
+       WHERE dp.defect_id=d.id AND dp.disposition_type='scrapped'
+        AND dp.quantity=im.quantity AND dp.performed_by=im.confirmed_by)
+   ) h
+   ORDER BY h.event_at DESC,h.defect_id DESC
+  `);
+  res.json({ok:true,history:r.rows});
+ }catch(e){next(e);}
+});
+
 app.post('/api/qc/defects/:id/decisions', authenticate, requirePermission('qc:defects:decide'), async (req,res,next)=>{
  const defectId=Number(req.params.id),quantity=Number(req.body?.quantity),decisionType=String(req.body?.decision_type||'');
  const note=typeof req.body?.note==='string'?req.body.note.trim():'';
