@@ -2925,3 +2925,29 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
  .cyclesArchiveSection{margin-top:7px;padding-top:10px}
  .cyclesArchiveToggle h2{font-size:15px}
 }
+
+
+/* Final compact cycles header: product first, archive filter on its heading row */
+.cycleCardTop{justify-content:flex-end;padding:0;border:0;min-height:0}
+.cycleCardDate{margin-right:auto}
+.cyclesArchiveSection{margin-top:10px;padding-top:10px;border-top:1px solid #354151}
+.cyclesArchiveHeader{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:0}
+.cyclesArchiveToggle{display:flex;align-items:center;justify-content:flex-start;gap:7px;flex:0 0 auto;cursor:pointer;list-style:none;padding:4px 0;border:0;background:transparent;color:inherit}
+.cyclesArchiveToggle h2{margin:0;font-size:15px;white-space:nowrap}
+.cyclesArchiveChevron{font-size:17px;line-height:1;color:#aab8c8}
+.cyclesArchiveHeader .archiveDateStepper{display:flex;align-items:center;justify-content:flex-end;gap:4px;min-width:0;flex:0 1 auto}
+.cyclesArchiveHeader .archiveDayButton{width:29px;height:34px;flex:0 0 29px;display:grid;place-items:center;line-height:1;padding:0}
+.cyclesArchiveHeader .archiveDateStepper input{width:116px;min-width:0;height:34px;flex:0 1 116px;box-sizing:border-box;padding:5px 4px;text-align:center;font-size:11px}
+.cyclesArchiveHeader .archiveResetButton{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;padding:0;line-height:1;font-size:18px}
+.cyclesArchiveHeader .archiveResetButton:disabled{opacity:.42;cursor:default}
+.cyclesArchiveBody{padding-top:8px}
+@media(max-width:600px){
+ .cyclesArchiveSection{margin-top:8px;padding-top:9px}
+ .cyclesArchiveHeader{gap:5px}
+ .cyclesArchiveToggle h2{font-size:14px}
+ .cyclesArchiveHeader .archiveDateStepper{gap:3px}
+ .cyclesArchiveHeader .archiveDayButton{width:27px;height:33px;flex-basis:27px}
+ .cyclesArchiveHeader .archiveDateStepper input{width:108px;flex-basis:108px;font-size:10px}
+ .cyclesArchiveHeader .archiveResetButton{width:27px;height:27px;flex-basis:27px}
+ .cycleCardTop{padding:0;border:0}
+}
