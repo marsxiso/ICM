@@ -4342,3 +4342,100 @@ b,strong,th,.nav,.primary,.secondary,.smallButton{
  .inspectionHistoryMeta{gap:3px;font-size:9px;line-height:1.2}
  .inspectionHistoryMeasures{font-size:9px;padding-right:20px}
 }
+
+
+/* MIC motion system — restrained iOS-like transitions */
+:root{
+ --mic-motion-fast:140ms;
+ --mic-motion-base:220ms;
+ --mic-motion-slow:300ms;
+ --mic-ease:cubic-bezier(.22,.61,.36,1);
+ --mic-ease-out:cubic-bezier(.16,1,.3,1);
+}
+@keyframes micPageEnter{
+ from{opacity:0;transform:translate3d(0,9px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes micModalBackdrop{
+ from{opacity:0}
+ to{opacity:1}
+}
+@keyframes micModalEnter{
+ from{opacity:0;transform:translate3d(0,12px,0) scale(.985)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes micPanelEnter{
+ from{opacity:0;transform:translate3d(0,-7px,0) scale(.985)}
+ to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes micMenuItemEnter{
+ from{opacity:0;transform:translate3d(0,-5px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes micCardEnter{
+ from{opacity:0;transform:translate3d(0,7px,0)}
+ to{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes micSpin{to{transform:rotate(360deg)}}
+
+.pageMotion{animation:micPageEnter var(--mic-motion-slow) var(--mic-ease-out) both;transform-origin:top center}
+.pageMotion .pageHeader{animation:micCardEnter 260ms var(--mic-ease-out) both}
+.pageMotion .metrics>.metric,
+.pageMotion .tiles>.tile,
+.pageMotion .tableWrap,
+.pageMotion .settingsCard,
+.pageMotion .inspectionHistoryCard,
+.pageMotion .qcHomeActionStrip>button{
+ animation:micCardEnter 300ms var(--mic-ease-out) both;
+}
+.pageMotion .metrics>.metric:nth-child(2),
+.pageMotion .tiles>.tile:nth-child(2),
+.pageMotion .inspectionHistoryCard:nth-child(2){animation-delay:25ms}
+.pageMotion .metrics>.metric:nth-child(3),
+.pageMotion .tiles>.tile:nth-child(3),
+.pageMotion .inspectionHistoryCard:nth-child(3){animation-delay:45ms}
+.pageMotion .metrics>.metric:nth-child(4),
+.pageMotion .tiles>.tile:nth-child(4),
+.pageMotion .inspectionHistoryCard:nth-child(4){animation-delay:65ms}
+
+.modalShade{animation:micModalBackdrop 180ms ease-out both}
+.modalCard{animation:micModalEnter 240ms var(--mic-ease-out) both;transform-origin:center}
+.notificationPanel{animation:micPanelEnter 190ms var(--mic-ease-out) both;transform-origin:top right}
+.notificationItem{transition:background var(--mic-motion-fast) ease, padding-left var(--mic-motion-fast) ease}
+.notificationItem:hover{padding-left:19px}
+.nav{transition:background var(--mic-motion-base) ease,color var(--mic-motion-base) ease,transform var(--mic-motion-fast) var(--mic-ease)}
+.nav:active{transform:scale(.985)}
+.nav.selected{transition:background var(--mic-motion-base) ease,color var(--mic-motion-base) ease}
+button,.tile,.metric,.inspectionHistoryCard,.tableWrap,.settingsCard{
+ transition:background-color var(--mic-motion-base) ease,border-color var(--mic-motion-base) ease,box-shadow var(--mic-motion-base) ease,transform var(--mic-motion-fast) var(--mic-ease);
+}
+button:not(:disabled):active{transform:scale(.985)}
+.primary:not(:disabled):hover,.secondary:not(:disabled):hover{filter:brightness(1.08)}
+.tile:hover,.inspectionHistoryCard:hover{transform:translateY(-1px)}
+.metric:hover{border-color:#52657b}
+input,select,textarea{transition:border-color var(--mic-motion-base) ease,box-shadow var(--mic-motion-base) ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(130,150,173,.12)}
+.tableWrap tbody tr{transition:background-color var(--mic-motion-fast) ease}
+.tableWrap tbody tr:hover{background:rgba(127,151,177,.07)}
+.loginCard{animation:micModalEnter 360ms var(--mic-ease-out) both}
+.loadingCard{animation:micCardEnter 240ms var(--mic-ease-out) both}
+.loadingScreen .loadingLogo{transform-origin:center;animation:micSpin 2.8s linear infinite}
+@media(max-width:900px){
+ .side.menuOpen .nav{animation:micMenuItemEnter 210ms var(--mic-ease-out) both}
+ .side.menuOpen .nav:nth-of-type(2){animation-delay:15ms}
+ .side.menuOpen .nav:nth-of-type(3){animation-delay:30ms}
+ .side.menuOpen .nav:nth-of-type(4){animation-delay:45ms}
+ .side.menuOpen .nav:nth-of-type(5){animation-delay:60ms}
+ .side.menuOpen .nav:nth-of-type(6){animation-delay:75ms}
+ .side.menuOpen .nav:nth-of-type(7){animation-delay:90ms}
+ .side.menuOpen .nav:nth-of-type(8){animation-delay:105ms}
+ .side.menuOpen .nav:nth-of-type(9){animation-delay:120ms}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+}
