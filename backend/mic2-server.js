@@ -1060,11 +1060,11 @@ app.get('/api/qc/defects', authenticate, requirePermission('qc:defects:read'), a
 app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:read'), async (_req,res,next)=>{
  try{
   const r=await pool.query(`
-   SELECT h.defect_id,h.cycle_id,h.bin_id,h.product_code_snapshot,h.product_name_snapshot,
+   SELECT h.event_id,h.defect_id,h.cycle_id,h.bin_id,h.product_code_snapshot,h.product_name_snapshot,
     h.defect_description,h.confirmed_quantity,h.event_type,h.event_label,h.quantity,
     h.event_at,h.employee_name,h.note
    FROM (
-    SELECT d.id AS defect_id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
+    SELECT dd.id AS event_id,d.id AS defect_id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
      d.defect_description,d.confirmed_quantity,'decision'::text AS event_type,
      CASE dd.decision_type WHEN 'with_good_product' THEN 'Принято как годное'
       WHEN 'isolator' THEN 'Направлено в изолятор' WHEN 'rework' THEN 'Направлено на доработку'
@@ -1075,7 +1075,7 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
     JOIN mic2.production_cycles c ON c.id=d.cycle_id
     LEFT JOIN mic2.employees e ON e.id=dd.decision_by
     UNION ALL
-    SELECT d.id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
+    SELECT im.id AS event_id,d.id,d.cycle_id,c.bin_id,c.product_code_snapshot,c.product_name_snapshot,
      d.defect_description,d.confirmed_quantity,'isolator_disposal'::text,
      'Окончательно списано в брак',im.quantity,im.occurred_at,e.full_name,COALESCE(im.note,'')
     FROM mic2.isolator_movements im
@@ -1091,6 +1091,29 @@ app.get('/api/qc/defect-history', authenticate, requirePermission('qc:defects:re
   `);
   res.json({ok:true,history:r.rows});
  }catch(e){next(e);}
+});
+
+app.put('/api/admin/defect-history/:eventType/:eventId', authenticate, requireRoles('administrator'), async(req,res,next)=>{
+ const eventType=String(req.params.eventType||''),eventId=Number(req.params.eventId);
+ const note=typeof req.body?.note==='string'?req.body.note.trim():null;
+ const reason=typeof req.body?.reason==='string'?req.body.reason.trim():'';
+ if(!['decision','isolator_disposal'].includes(eventType)||!Number.isSafeInteger(eventId)||eventId<1||note===null||!reason)return res.status(400).json({ok:false,message:'Укажите корректную запись, комментарий и причину изменения'});
+ const c=await pool.connect();
+ try{
+  await c.query('BEGIN');
+  const table=eventType==='decision'?'mic2.defect_decisions':'mic2.isolator_movements';
+  const idColumn='id';
+  const before=await c.query(`SELECT * FROM ${table} WHERE ${idColumn}=$1 FOR UPDATE`,[eventId]);
+  if(!before.rowCount)throw Object.assign(new Error('Запись истории не найдена'),{status:404});
+  if(eventType==='isolator_disposal'&&before.rows[0].movement_type!=='out')throw Object.assign(new Error('Можно редактировать только запись окончательного списания'),{status:409});
+  const updated=await c.query(`UPDATE ${table} SET note=$2 WHERE id=$1 RETURNING *`,[eventId,note||null]);
+  await c.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data,reason)
+   VALUES($1,$2,'admin_defect_history_note_updated',$3,$4,$5::jsonb,$6::jsonb,$7)`,
+   [req.employee.id,req.employee.role_code,eventType,eventId,JSON.stringify(before.rows[0]),JSON.stringify(updated.rows[0]),reason]);
+  await c.query('COMMIT');
+  res.json({ok:true,event:updated.rows[0]});
+ }catch(e){await c.query('ROLLBACK').catch(()=>{});if(e.status)return res.status(e.status).json({ok:false,message:e.message});next(e);}
+ finally{c.release();}
 });
 
 app.post('/api/qc/defects/:id/decisions', authenticate, requirePermission('qc:defects:decide'), async (req,res,next)=>{
