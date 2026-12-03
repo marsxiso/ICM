@@ -2887,3 +2887,41 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
 .archiveDateDivider span{flex:0 0 auto}
 .archiveDateDivider i{display:block;flex:1;height:1px;background:#354151}
 .archiveDateGroup .archiveGrid{padding:0}
+
+
+/* Production cycles: compact hierarchy and aligned metadata */
+.cyclesPage{gap:9px}
+.cyclesToolbar{margin:2px 0 0}
+.cycleCardTop{gap:8px}
+.cycleCardDate{color:#91a5b8;font-size:10px;font-weight:600;white-space:nowrap;margin-right:auto}
+.cycleProductLine{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0}
+.cycleProductLine .cycleProduct{flex:1 1 auto;min-width:0;font-size:15px}
+.cycleInstall,.cycleBin{flex:0 0 auto;color:#aab8c8;font-size:12px;white-space:nowrap}
+.cycleInstall b,.cycleBin b{color:#f1f5fb;font-size:13px;font-weight:700;margin-left:3px}
+.cycleCardFoot{padding-top:0;border-top:0;min-height:0}
+.cyclesArchiveSection{margin-top:10px;padding-top:12px;border-top:1px solid #354151}
+.cyclesArchiveToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:2px 0 8px}
+.cyclesArchiveToggle::-webkit-details-marker{display:none}
+.cyclesArchiveToggle h2{margin:0;font-size:16px}
+.cyclesArchiveChevron{color:#9db0c5;font-size:20px;line-height:1;transition:transform .15s ease}
+.cyclesArchiveSection[open] .cyclesArchiveChevron{transform:rotate(180deg)}
+.cyclesArchiveBody{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.cyclesArchiveBody .archiveDateControls{align-items:flex-end}
+.cyclesArchiveBody .archiveDateStepper{justify-content:flex-end;align-items:center;gap:5px;width:100%}
+.cyclesArchiveBody .archiveDayButton{width:32px;height:36px;flex:0 0 32px;align-items:center;justify-content:center;line-height:1;border-radius:8px}
+.cyclesArchiveBody .archiveDateStepper input{height:36px;box-sizing:border-box;width:132px;flex:0 0 132px;text-align:center;padding:6px 5px}
+.cyclesArchiveBody .archiveResetButton{width:30px;height:30px;flex:0 0 30px;align-items:center;justify-content:center}
+.archiveDateGroup .archiveGrid{padding:0}
+@media(max-width:600px){
+ .cyclesPage{gap:7px}
+ .cyclesToolbar{margin:0}
+ .cyclesToolbar h2{font-size:15px}
+ .cycleCard{gap:9px;padding:12px}
+ .cycleProductLine{gap:3px 9px}
+ .cycleProductLine .cycleProduct{font-size:14px}
+ .cycleInstall,.cycleBin{font-size:11px}
+ .cycleInstall b,.cycleBin b{font-size:12px}
+ .cycleCardDate{font-size:9px}
+ .cyclesArchiveSection{margin-top:7px;padding-top:10px}
+ .cyclesArchiveToggle h2{font-size:15px}
+}
