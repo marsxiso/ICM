@@ -2951,3 +2951,40 @@ tr:hover td{background:rgba(142,157,176,.06)!important}
  .cyclesArchiveHeader .archiveResetButton{width:27px;height:27px;flex-basis:27px}
  .cycleCardTop{padding:0;border:0}
 }
+
+
+/* Mobile production cards: no empty status row; align metadata on the product row */
+.cycleCardTop{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:0;padding:0;border:0}
+.cycleProductLine{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;min-width:0}
+.cycleProductLine .cycleProduct{flex:1 1 110px;min-width:0;margin:0;font-size:15px;line-height:1.25}
+.cycleInstall,.cycleBin{font-size:12px;line-height:1.25}
+.cycleProductLine>.recordStatus{margin-left:auto;flex:0 0 auto}
+.cyclesArchiveHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-width:0}
+.cyclesArchiveToggle{appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:flex-start;gap:9px;flex:0 0 auto;min-height:38px;margin:0;padding:4px 0;border:0!important;border-radius:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:inherit;text-align:left;cursor:pointer}
+.cyclesArchiveToggle:focus{outline:none!important;box-shadow:none!important}
+.cyclesArchiveToggle:focus-visible{outline:2px solid #6f9fc7!important;outline-offset:3px;border-radius:4px!important}
+.cyclesArchiveToggle h2{margin:0;font-size:15px;line-height:1.2;white-space:nowrap}
+.cyclesArchiveChevron{width:9px;height:9px;display:block;flex:0 0 9px;border-right:2px solid #aebed0;border-bottom:2px solid #aebed0;transform:rotate(45deg);transition:transform .15s ease;margin-top:-4px}
+.cyclesArchiveChevron.isOpen{transform:rotate(225deg);margin-top:4px}
+.cyclesArchiveHeader .archiveDateStepper{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex:0 1 auto;min-width:0}
+.cyclesArchiveHeader .archiveDayButton{position:relative;display:grid;place-items:center;width:32px;height:36px;flex:0 0 32px;padding:0;border:1px solid #3a4b60;border-radius:8px;background:#1a2939;line-height:1}
+.cyclesArchiveHeader .archiveDayButton:before{content:"";width:8px;height:8px;border-top:2px solid #dce8f5;border-right:2px solid #dce8f5}
+.cyclesArchiveHeader .archiveDayButton.previousDay:before{transform:rotate(-135deg);margin-left:3px}
+.cyclesArchiveHeader .archiveDayButton.nextDay:before{transform:rotate(45deg);margin-right:3px}
+.cyclesArchiveHeader .archiveDateStepper input{display:block;width:130px;min-width:0;height:36px;flex:0 1 130px;box-sizing:border-box;margin:0;padding:5px 7px;border:1px solid #39485c;border-radius:8px;background:#182434;color:#edf4ff;color-scheme:dark;font:inherit;font-size:11px;text-align:left;line-height:normal}
+.cyclesArchiveHeader .archiveResetButton{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;margin:0;padding:0;border:1px solid #39485c;border-radius:8px;background:#263444;color:#e1eaf4;font-size:20px;line-height:1}
+.cyclesArchiveHeader .archiveResetButton:disabled{opacity:.42;cursor:default}
+.cyclesArchiveBody{padding-top:8px}
+@media(max-width:600px){
+ .cycleCard{gap:9px}
+ .cycleProductLine{gap:4px 8px}
+ .cycleProductLine .cycleProduct{font-size:14px}
+ .cycleInstall,.cycleBin{font-size:11px}
+ .cyclesArchiveHeader{gap:5px}
+ .cyclesArchiveToggle{min-height:36px;padding:2px 0}
+ .cyclesArchiveToggle h2{font-size:14px}
+ .cyclesArchiveHeader .archiveDateStepper{gap:3px}
+ .cyclesArchiveHeader .archiveDayButton{width:28px;height:34px;flex-basis:28px}
+ .cyclesArchiveHeader .archiveDateStepper input{width:112px;flex-basis:112px;height:34px;font-size:10px;padding:4px}
+ .cyclesArchiveHeader .archiveResetButton{width:28px;height:28px;flex-basis:28px}
+}
