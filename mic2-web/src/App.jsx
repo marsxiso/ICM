@@ -167,9 +167,7 @@ function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
    <div className="qcOpsSummaryHead"><b>Требуют внимания</b><span>{pending.length+activeFly.length+isolator.length+rework.length}</span></div>
    <div className="qcOpsSummaryGrid">
     <button type="button" onClick={openQueue}><b>{pending.length}</b><span>партий и ящиков в очереди ОТК</span></button>
-    <button type="button" onClick={openQueue}><b>{pendingQty.toLocaleString('ru-RU')}</b><span>деталей ожидают ОТК</span></button>
-    <button type="button" onClick={()=>onNavigate('qc-fly')}><b>{activeFly.length}</b><span>летучих проверок по графику</span></button>
-    <button type="button" onClick={()=>onNavigate('qc-isolator')}><b>{isolator.length+rework.length}</b><span>случаев изоляции и доработки</span></button>
+    <button type="button" onClick={openQueue}><b>{pendingQty.toLocaleString('ru-RU')}</b><span>деталей в этих партиях и ящиках</span></button>
     <button type="button" onClick={()=>onNavigate('qc-history')}><b>{Number(metrics.inspections_today||0)}</b><span>проверок завершено сегодня</span></button>
    </div>
   </section>
