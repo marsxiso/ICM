@@ -376,3 +376,232 @@ main :where(.modalCard,.modalHead,.modalActions,.modalFoot){background:var(--mic
  main :where(.qcOpsDashboard,.qcHome,.qcCartonsPage){gap:16px!important}
  main :where(.operatorWorkMeta){grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* MIC stable mobile shell — final component contract */
+:root{
+  --mic-font-xs:12px;
+  --mic-font-sm:13px;
+  --mic-font-body:14px;
+  --mic-font-label:13px;
+  --mic-font-title:20px;
+}
+@media(max-width:900px){
+  /* The navigation header has identical geometry in both states. */
+  .layout>.side,
+  .layout>.side:not(.menuOpen),
+  .layout>.side.menuOpen{
+    box-sizing:border-box!important;
+    padding:0 14px!important;
+    margin:0!important;
+  }
+  .layout>.side:not(.menuOpen){
+    position:relative!important;
+    display:flex!important;
+    align-items:center!important;
+    width:100%!important;
+    min-height:60px!important;
+    height:60px!important;
+    overflow:visible!important;
+    background:var(--mic-surface)!important;
+    border:0!important;
+    border-bottom:1px solid var(--mic-line)!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  .layout>.side .sideTop,
+  .layout>.side.menuOpen .sideTop{
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    flex:0 0 100%!important;
+    width:100%!important;
+    height:60px!important;
+    min-height:60px!important;
+    margin:0!important;
+    padding:0!important;
+    box-sizing:border-box!important;
+    background:transparent!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    transform:none!important;
+  }
+  .layout>.side .brand,
+  .layout>.side.menuOpen .brand{
+    display:flex!important;
+    align-items:center!important;
+    flex:0 0 auto!important;
+    gap:9px!important;
+    width:auto!important;
+    min-width:0!important;
+    height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    transform:none!important;
+  }
+  .layout>.side .brandLogo{
+    display:block!important;
+    width:34px!important;
+    height:34px!important;
+    flex:0 0 34px!important;
+    margin:0!important;
+  }
+  .layout>.side .brand strong{font-size:15px!important;line-height:1!important}
+  .layout>.side .sideActions{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    flex:0 0 auto!important;
+    gap:8px!important;
+    height:42px!important;
+    margin:0!important;
+    padding:0!important;
+    transform:none!important;
+  }
+  .layout>.side .notificationBell,
+  .layout>.side .menuToggle{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    height:42px!important;
+    min-width:42px!important;
+    min-height:42px!important;
+    margin:0!important;
+    padding:0!important;
+    border-radius:12px!important;
+    line-height:1!important;
+    transform:none!important;
+  }
+  /* Open state is a sheet attached below the unchanged 60px header. */
+  .layout>.side.menuOpen{
+    position:fixed!important;
+    z-index:2000!important;
+    inset:0 0 auto 0!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:min(86dvh,760px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    padding:0 14px 18px!important;
+    background:var(--mic-surface)!important;
+    background-image:none!important;
+    border:0!important;
+    border-bottom:1px solid var(--mic-line)!important;
+    border-radius:0 0 18px 18px!important;
+    box-shadow:0 18px 42px rgba(0,0,0,.42)!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    transform:none!important;
+  }
+  .layout>.side.menuOpen .sideTop{
+    position:sticky!important;
+    top:0!important;
+    z-index:3!important;
+    background:var(--mic-surface)!important;
+  }
+  .layout>.side.menuOpen .nav{
+    display:flex!important;
+    align-items:center!important;
+    gap:12px!important;
+    width:100%!important;
+    min-height:44px!important;
+    height:auto!important;
+    margin:3px 0!important;
+    padding:0 12px!important;
+    box-sizing:border-box!important;
+    border:1px solid transparent!important;
+    border-radius:10px!important;
+    background:transparent!important;
+    color:#c2cedc!important;
+    font-family:inherit!important;
+    font-size:14px!important;
+    font-weight:550!important;
+    line-height:1.3!important;
+    text-align:left!important;
+    white-space:normal!important;
+    transform:none!important;
+    box-shadow:none!important;
+  }
+  .layout>.side.menuOpen .nav i{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 20px!important;
+    width:20px!important;
+    height:20px!important;
+    margin:0!important;
+    padding:0!important;
+    color:#91a2b7!important;
+    font-size:17px!important;
+    line-height:1!important;
+  }
+  .layout>.side.menuOpen .nav .navLabel{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    line-height:1.35!important;
+    overflow-wrap:anywhere!important;
+  }
+  .layout>.side.menuOpen .nav.selected,
+  .layout>.side.menuOpen .nav[aria-current="page"]{
+    background:#263b55!important;
+    border-color:#344e6c!important;
+    color:#e7f0fb!important;
+    font-weight:650!important;
+  }
+  .layout>.side.menuOpen .nav.selected i,
+  .layout>.side.menuOpen .nav[aria-current="page"] i{color:#a9cbf6!important}
+  .layout>.side.menuOpen .sideDivider{
+    display:block!important;
+    height:1px!important;
+    margin:10px 0!important;
+    background:var(--mic-line)!important;
+  }
+  .layout>.side.menuOpen .navBadge{margin-left:auto!important}
+  body:has(.layout>.side.menuOpen){overflow:hidden!important}
+}
+/* Shared readable type scale and safe text sizing across every page. */
+.layout>main{min-width:0!important}
+main :where(h1,.pageHeader h1){font-size:clamp(23px,2.2vw,30px)!important;line-height:1.2!important}
+main :where(h2){font-size:19px!important;line-height:1.28!important}
+main :where(h3){font-size:16px!important;line-height:1.3!important}
+main :where(p){font-size:14px!important;line-height:1.5!important}
+main :where(small,.muted,.eyebrow){font-size:12px!important;line-height:1.4!important}
+main :where(button,input,select,textarea){font-family:inherit!important}
+main :where(button){line-height:1.3!important;white-space:normal!important}
+main :where(.section,.pageHeader,.section>div:first-child,.tableActions){min-width:0!important}
+main :where(.section h2,.section p,.pageHeader h1){overflow-wrap:anywhere!important}
+main :where(.metric,.tile,.recordCard,.cycleCard,.settingsCard,.qcOpsSection,.qcOpsSummary,.tableWrap){min-width:0!important}
+main :where(.metric small,.tile b,.tile small,.recordDetail strong,.recordProduct,.cycleProduct){overflow-wrap:anywhere!important}
+@media(max-width:600px){
+  .layout>main{padding:18px 14px 34px!important}
+  main :where(h1,.pageHeader h1){font-size:23px!important}
+  main :where(h2){font-size:18px!important}
+  main :where(h3){font-size:16px!important}
+  main :where(p){font-size:13px!important}
+  main :where(small,.muted,.eyebrow){font-size:12px!important}
+  main :where(.section){align-items:flex-start!important;gap:10px!important}
+  main :where(.section>div:first-child){flex:1 1 100%!important}
+  main :where(.tableActions){width:100%!important;justify-content:flex-start!important}
+  main :where(.tableActions>button){flex:0 1 auto!important;max-width:100%!important}
+  main :where(.metrics,.qcHomeMetrics,.qcCartonStats){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  main :where(.metric strong,.qcHomeMetric b){font-size:25px!important}
+  main :where(.empty,.loading,.qcOpsEmpty,.notificationEmpty,.calendarAgendaEmpty,.flyJournalEmpty){
+    min-height:0!important;
+    margin:8px 0!important;
+    padding:14px!important;
+    text-align:left!important;
+    align-items:flex-start!important;
+    border-style:solid!important;
+    background:var(--mic-surface-2)!important;
+  }
+  main :where(.empty::before,.qcOpsEmpty::before){display:none!important;content:none!important}
+}
