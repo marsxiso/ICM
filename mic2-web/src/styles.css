@@ -4506,3 +4506,22 @@ body{overflow-x:clip;}
     z-index:1401!important;
   }
 }
+
+
+/* Final viewport alignment fix: fixed overlays must follow the layout viewport,
+   not 100vw (which can include the scrollbar width). */
+@media(max-width:900px){
+  html{scrollbar-gutter:auto!important;}
+  body,#root,.layout{width:100%!important;max-width:100%!important;min-width:0!important;}
+  body{overflow-x:hidden!important;}
+  .layout>.side.menuOpen{
+    left:0!important;right:0!important;top:0!important;
+    width:auto!important;max-width:none!important;
+    margin:0!important;box-sizing:border-box!important;
+  }
+}
+.modalShade{
+  left:0!important;right:0!important;top:0!important;bottom:0!important;
+  width:auto!important;max-width:none!important;
+  box-sizing:border-box!important;
+}
