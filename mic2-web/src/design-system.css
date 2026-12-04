@@ -789,3 +789,44 @@ main .section>div:has(>h3){gap:0!important}
     overflow:hidden!important;
   }
 }
+
+
+/* Mobile shift calendar: compact work-week navigation */
+@media(max-width:900px){
+  .calendarViews{display:none!important}
+  .calendarMobileAgenda{display:flex!important;flex-direction:column!important;gap:10px!important}
+  .calendarNavButton{
+    display:grid!important;
+    place-items:center!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    min-height:42px!important;
+    padding:0!important;
+    border-radius:12px!important;
+    font-size:27px!important;
+    line-height:1!important;
+    font-weight:400!important;
+    color:#dce8f6!important;
+    background:#1b2a3d!important;
+    border:1px solid #354a63!important;
+    box-shadow:inset 0 1px rgba(255,255,255,.04)!important;
+  }
+  .calendarNavButton:active{background:#2a405a!important;transform:scale(.97)}
+  .calendarTop .tableActions{align-items:center!important;gap:8px!important}
+  .calendarTop .tableActions>button:first-child{
+    min-height:42px!important;
+    padding:0 14px!important;
+    border-radius:12px!important;
+    font-size:14px!important;
+  }
+  .calendarToolbar{
+    min-height:54px!important;
+    align-items:center!important;
+    padding:12px 14px!important;
+  }
+  .calendarAgendaDay{
+    margin:0!important;
+    border-radius:14px!important;
+  }
+}
