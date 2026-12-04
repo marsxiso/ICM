@@ -889,3 +889,44 @@ main .section>div:has(>h3){gap:0!important}
 .pageMotion[data-page="qc-boxes"] .qcCartonSectionHead p{
   display:none!important;
 }
+
+
+/* Carton detail must be a viewport-level dialog, never flow to page bottom */
+.qcCartonDetailShade{
+  position:fixed!important;
+  inset:0!important;
+  z-index:10000!important;
+  display:grid!important;
+  place-items:center!important;
+  align-items:center!important;
+  justify-items:center!important;
+  padding:16px!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+}
+.qcCartonDetailShade .qcCartonDetailModal{
+  position:relative!important;
+  inset:auto!important;
+  align-self:center!important;
+  justify-self:center!important;
+  width:min(720px,100%)!important;
+  max-width:720px!important;
+  max-height:min(86dvh,820px)!important;
+  margin:auto!important;
+  overflow-y:auto!important;
+  border-radius:20px!important;
+}
+@media(max-width:900px){
+  .qcCartonDetailShade{
+    align-items:center!important;
+    padding:14px!important;
+  }
+  .qcCartonDetailShade .qcCartonDetailModal{
+    width:100%!important;
+    max-width:560px!important;
+    max-height:84dvh!important;
+    margin:auto!important;
+    border-radius:20px!important;
+    padding:18px 15px!important;
+  }
+}
