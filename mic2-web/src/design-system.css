@@ -1,0 +1,123 @@
+/* MIC unified visual system — one palette, three surface levels, consistent type scale. */
+:root{
+  color-scheme:dark;
+  --mic-bg:#0d1420;
+  --mic-surface:#151f2d;
+  --mic-surface-2:#1b2838;
+  --mic-surface-3:#223247;
+  --mic-line:#2b3a4d;
+  --mic-line-soft:rgba(166,187,214,.12);
+  --mic-text:#edf2f8;
+  --mic-muted:#a5b2c3;
+  --mic-subtle:#8797ab;
+  --mic-accent:#78a9e8;
+  --mic-accent-hover:#8bb8ef;
+  --mic-success:#8bc5a8;
+  --mic-warning:#d8b77c;
+  --mic-danger:#dc969c;
+  --mic-radius:14px;
+  --mic-shadow:0 8px 26px rgba(0,0,0,.16);
+}
+html,body{background:var(--mic-bg)!important;color:var(--mic-text)!important}
+body{background:linear-gradient(180deg,#101927 0%,var(--mic-bg) 420px)!important;font-family:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:14px;-webkit-font-smoothing:antialiased}
+.layout{background:transparent!important}
+.side{background:#111b29!important;border-color:var(--mic-line)!important}
+main{min-width:0}
+.pageHeader{border-color:var(--mic-line-soft)!important}
+.pageHeader h1{color:var(--mic-text)!important;font-size:26px!important;font-weight:750!important;letter-spacing:-.04em!important}
+h1,h2,h3,h4,strong,b{color:inherit}
+h2{font-size:17px!important;font-weight:700!important}
+h3{font-size:14px!important;font-weight:700!important}
+p{color:var(--mic-muted)!important;font-size:13px!important;line-height:1.5!important}
+.eyebrow,.navTitle{color:var(--mic-subtle)!important;font-size:11px!important;letter-spacing:.08em!important}
+small{font-size:11px!important;color:var(--mic-muted)}
+/* All major containers share one surface. No decorative gradients or nested card stacks. */
+.metric,.tile,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcCartonStats article,
+.qcOpsSection,.qcOpsSummary,.settingsCard,.workspaceHero,.qcOpsSummaryGrid>button,
+.tableWrap,.calendarToolbar,.measurementCardItem,.measurementInstall,.sheetPreview,
+.parameterEditor,.cardRecord,.patternList,.operatorActiveWorkList .operatorActiveWork,
+.qcOpsRow,.qcOpsEvent,.inspectionHistoryCard,.recordCard,.cycleCard,.qcCartonCard,
+.qcPackSection,.qcProductionCard,.qcFlyCard,.notificationPanel{
+ background:var(--mic-surface)!important;
+ background-image:none!important;
+ border:1px solid var(--mic-line)!important;
+ border-radius:var(--mic-radius)!important;
+ box-shadow:none!important;
+}
+.metric,.tile,.settingsCard,.operatorActiveWork,.operatorNoWork{padding:18px!important}
+.metric strong{color:var(--mic-text)!important}
+.tile{color:var(--mic-text)!important}
+.tile:hover,.metricClickable:hover{background:var(--mic-surface-2)!important;border-color:#40536c!important}
+.section{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.section h2{color:var(--mic-text)!important}
+.section p{color:var(--mic-muted)!important}
+.tableWrap{overflow:auto}
+th{background:var(--mic-surface-2)!important;color:var(--mic-muted)!important;border-color:var(--mic-line)!important;font-size:11px!important;letter-spacing:.045em!important}
+td{color:#dce5ef!important;border-color:var(--mic-line-soft)!important;font-size:13px!important}
+tbody tr:hover td{background:rgba(120,169,232,.045)!important}
+button.primary,.primary{background:var(--mic-accent)!important;background-image:none!important;border:1px solid var(--mic-accent)!important;color:#101a28!important;box-shadow:none!important;border-radius:10px!important;font-size:13px!important;font-weight:750!important;min-height:40px}
+button.primary:hover,.primary:hover{background:var(--mic-accent-hover)!important}
+button.secondary,.secondary{background:var(--mic-surface-2)!important;background-image:none!important;border:1px solid var(--mic-line)!important;color:var(--mic-text)!important;border-radius:10px!important;font-size:13px!important;font-weight:650!important;min-height:40px}
+button.secondary:hover,.secondary:hover{background:var(--mic-surface-3)!important}
+.smallButton{font-size:12px!important;min-height:34px!important}
+input,select,textarea,.inlineField,.qcCartonSearch,.formField input,.formField select{
+ background:#101a28!important;color:var(--mic-text)!important;border:1px solid var(--mic-line)!important;border-radius:9px!important;font-size:13px!important
+}
+input::placeholder,textarea::placeholder{color:var(--mic-subtle)!important}
+input:focus,select:focus,textarea:focus,.inlineField:focus{border-color:var(--mic-accent)!important;box-shadow:0 0 0 2px rgba(120,169,232,.13)!important}
+.formField,.checkField{color:var(--mic-muted)!important;font-size:12px!important}
+.status,.recordStatus{background:var(--mic-surface-3)!important;color:#cbd8e8!important;border:1px solid var(--mic-line)!important;border-radius:999px!important;font-size:11px!important}
+.status.active,.recordStatus.isActive{background:rgba(91,157,120,.13)!important;color:var(--mic-success)!important;border-color:rgba(91,157,120,.25)!important}
+.status.draft{background:rgba(185,145,78,.13)!important;color:var(--mic-warning)!important;border-color:rgba(185,145,78,.25)!important}
+.status.missed,.recordStatus.isDone{background:rgba(190,91,99,.13)!important;color:var(--mic-danger)!important;border-color:rgba(190,91,99,.25)!important}
+.empty,.loading,.qcOpsEmpty,.notificationEmpty,.calendarAgendaEmpty,.flyJournalEmpty{
+ background:var(--mic-surface)!important;background-image:none!important;border:1px dashed #3a4a60!important;border-radius:var(--mic-radius)!important;
+ color:var(--mic-muted)!important;font-size:13px!important;line-height:1.5!important;min-height:100px;padding:26px 18px!important;box-shadow:none!important
+}
+.empty::before,.qcOpsEmpty::before{display:none!important}
+.modalShade{background:rgba(3,8,15,.72)!important;backdrop-filter:blur(7px)}
+.modalCard,.loginCard{background:var(--mic-surface)!important;background-image:none!important;border:1px solid #3b4d63!important;border-radius:18px!important;box-shadow:0 22px 65px rgba(0,0,0,.38)!important}
+.modalHead,.modalActions,.modalFoot{border-color:var(--mic-line)!important}
+.notificationBell{background:var(--mic-surface-2)!important;color:var(--mic-text)!important;border:1px solid var(--mic-line)!important}
+.calendarGrid{background:var(--mic-surface)!important;border-color:var(--mic-line)!important}
+.calendarWeekday{background:var(--mic-surface-2)!important;color:var(--mic-muted)!important;border-color:var(--mic-line)!important}
+.calendarDay,.calendarDay.weekend{background:var(--mic-surface)!important;border-color:var(--mic-line)!important}
+.calendarDay.outside{background:#111a27!important}
+.calendarDay.today{background:rgba(120,169,232,.09)!important}
+.calendarToolbar{background:var(--mic-surface)!important}
+.calendarAgendaDay{background:var(--mic-surface)!important;border:1px solid var(--mic-line)!important}
+.calendarAgendaEvent{background:var(--mic-surface-2)!important;border:1px solid var(--mic-line-soft)!important}
+.dayShift,.nightShift,.qcShift,.calendarOff,.daySummary span{background:var(--mic-surface-3)!important;border-left-color:var(--mic-accent)!important;color:#dce6f2!important}
+.legendDay,.legendNight,.legendQc{background:var(--mic-accent)!important}
+.patternItem{background:var(--mic-surface-2)!important;border-color:var(--mic-line)!important}
+.patternList{background:var(--mic-surface)!important}
+.formHint{background:var(--mic-surface-2)!important;border-color:var(--mic-line)!important;color:var(--mic-muted)!important;font-size:12px!important}
+.error,.error.banner,.modalError{background:rgba(190,91,99,.12)!important;border-color:rgba(190,91,99,.32)!important;color:#efb4b8!important}
+.nav{color:var(--mic-muted)!important}
+.nav.selected{background:rgba(120,169,232,.12)!important;border-color:rgba(120,169,232,.22)!important;color:#e5f0ff!important;box-shadow:inset 2px 0 0 var(--mic-accent)!important}
+.nav.selected i,.tile i{color:var(--mic-accent)!important}
+.sideFoot{color:var(--mic-subtle)!important;border-color:var(--mic-line)!important}
+.profile{background:var(--mic-surface)!important;border-color:var(--mic-line)!important}
+.avatar{background:var(--mic-accent)!important;color:#101a28!important}
+@media(max-width:900px){
+ main{padding:24px 20px 44px!important}
+ .pageHeader{margin-bottom:20px!important}
+ .pageHeader h1{font-size:24px!important}
+ .section{gap:12px!important;margin:22px 0 13px!important}
+}
+@media(max-width:600px){
+ main{padding:18px 14px 34px!important}
+ .pageHeader{padding-bottom:14px!important;margin-bottom:17px!important}
+ .pageHeader h1{font-size:22px!important}
+ .section{margin:19px 0 12px!important}
+ .section p{font-size:12px!important}
+ .metric,.tile,.settingsCard{padding:14px!important}
+ .metric small,.metric span{font-size:11px!important}
+ .tile b{font-size:12px!important}
+ .tile small{font-size:11px!important}
+ .tableActions{gap:7px!important}
+ .empty,.loading,.qcOpsEmpty,.notificationEmpty,.calendarAgendaEmpty,.flyJournalEmpty{min-height:88px;padding:20px 14px!important}
+ .calendarAgendaDay{padding:11px!important}
+ .calendarAgendaEvent{padding:10px!important}
+ .settingsToggle small{font-size:11px!important}
+}
