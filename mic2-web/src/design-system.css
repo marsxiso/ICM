@@ -635,3 +635,46 @@ main :where(.metric small,.tile b,.tile small,.recordDetail strong,.recordProduc
   .qcOpsMiniStats span{font-size:14px!important}
   .qcOpsEmpty,.qcOpsEmptyInline{padding:8px 0!important;font-size:14px!important}
 }
+
+
+/* Strong mobile typography override for OTK overview (400px and below) */
+@media(max-width:600px){
+  .layout>main .qcOpsDashboard,
+  .layout>main .qcOpsDashboard *{
+    -webkit-text-size-adjust:100%!important;
+    text-size-adjust:100%!important;
+  }
+  .layout>main .qcOpsDashboard .qcOpsSectionHead h3,
+  .layout>main .qcOpsDashboard .qcOpsSection h3{
+    font-size:19px!important;
+    line-height:1.35!important;
+    font-weight:700!important;
+  }
+  .layout>main .qcOpsDashboard .qcOpsSectionHead small{
+    font-size:15px!important;
+    line-height:1.45!important;
+  }
+  .layout>main .qcOpsDashboard .qcOpsEmpty,
+  .layout>main .qcOpsDashboard .qcOpsEmptyInline,
+  .layout>main .qcOpsDashboard .qcOpsSummaryGrid>button>span,
+  .layout>main .qcOpsDashboard .qcOpsMiniStats span,
+  .layout>main .qcOpsDashboard .qcOpsSection small{
+    font-size:15px!important;
+    line-height:1.45!important;
+  }
+  .layout>main .qcOpsDashboard .qcOpsSummaryGrid>button>b,
+  .layout>main .qcOpsDashboard .qcOpsMiniStats b{
+    font-size:28px!important;
+    line-height:1.2!important;
+  }
+  .layout>main .qcOpsDashboard .qcOpsSection{
+    padding:16px 0!important;
+  }
+  .layout>main .qcOpsDashboard .qcOpsSectionHead{
+    margin-bottom:12px!important;
+  }
+  .layout>main .qcOpsDashboard .qcOpsSummaryGrid>button{
+    padding:12px!important;
+    min-height:82px!important;
+  }
+}
