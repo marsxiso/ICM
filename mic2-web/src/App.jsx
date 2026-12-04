@@ -12,20 +12,44 @@ export default function App(){
 
  useEffect(()=>{
   if(!menuOpen)return;
-  const scrollY=window.scrollY||document.documentElement.scrollTop||0;
+  const scrollY=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
+  const html=document.documentElement;
   const body=document.body;
-  const previous={position:body.style.position,top:body.style.top,width:body.style.width,overflow:body.style.overflow};
-  body.style.position='fixed';
-  body.style.top=`-${scrollY}px`;
-  body.style.width='100%';
-  body.style.overflow='hidden';
+  const save=(el,prop)=>({value:el.style.getPropertyValue(prop),priority:el.style.getPropertyPriority(prop)});
+  const previous={
+   htmlOverflow:save(html,'overflow'),
+   htmlPosition:save(html,'position'),
+   bodyPosition:save(body,'position'),
+   bodyTop:save(body,'top'),
+   bodyLeft:save(body,'left'),
+   bodyRight:save(body,'right'),
+   bodyWidth:save(body,'width'),
+   bodyOverflow:save(body,'overflow')
+  };
+  html.style.setProperty('overflow','hidden','important');
+  html.style.setProperty('overscroll-behavior','none','important');
+  body.style.setProperty('position','fixed','important');
+  body.style.setProperty('top',`-${scrollY}px`,'important');
+  body.style.setProperty('left','0','important');
+  body.style.setProperty('right','0','important');
+  body.style.setProperty('width','100%','important');
+  body.style.setProperty('overflow','hidden','important');
+  body.style.setProperty('overscroll-behavior','none','important');
   return ()=>{
-   body.style.position=previous.position;
-   body.style.top=previous.top;
-   body.style.width=previous.width;
-   body.style.overflow=previous.overflow;
+   const restore=(el,prop,saved)=>saved.value?el.style.setProperty(prop,saved.value,saved.priority):el.style.removeProperty(prop);
+   restore(html,'overflow',previous.htmlOverflow);
+   restore(html,'position',previous.htmlPosition);
+   restore(body,'position',previous.bodyPosition);
+   restore(body,'top',previous.bodyTop);
+   restore(body,'left',previous.bodyLeft);
+   restore(body,'right',previous.bodyRight);
+   restore(body,'width',previous.bodyWidth);
+   restore(body,'overflow',previous.bodyOverflow);
+   body.style.removeProperty('overscroll-behavior');
+   html.style.removeProperty('overscroll-behavior');
    window.scrollTo(0,scrollY);
   };
+
  },[menuOpen]);
  async function req(path,opts={}){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);let r;try{r=await fetch(API+path,{...opts,signal:controller.signal,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});}catch(e){if(e.name==='AbortError')throw Error('Сервер не ответил за 20 секунд. Проверьте соединение и войдите ещё раз.');throw Error('Не удалось связаться с сервером. Проверьте интернет-соединение.');}finally{clearTimeout(timeout);}const j=await r.json().catch(()=>({message:'Ошибка ответа сервера'}));if(!r.ok)throw Error(j.message||'Ошибка запроса');return j;}
  async function enableBrowserPush(){
