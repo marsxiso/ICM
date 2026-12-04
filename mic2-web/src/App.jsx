@@ -9,6 +9,24 @@ const TITLES={'my-bins':'Мои активные ящики','qc-my-shifts':'Г�
 const ROLES=[['cnc_operator','Оператор ЧПУ'],['qc_controller','Контролёр ОТК'],['production_manager','Начальник производства'],['qc_manager','Начальник ОТК'],['technical_director','Технический директор'],['administrator','Администратор']];
 export default function App(){
  const [menuOpen,setMenuOpen]=useState(false),[token,setToken]=useState(localStorage.getItem('mic2_token')||''),[employee,setEmployee]=useState(null),[login,setLogin]=useState('admin'),[password,setPassword]=useState(''),[page,setPage]=useState(localStorage.getItem('mic2_page')||'overview'),[data,setData]=useState({}),[overviewOps,setOverviewOps]=useState({pending:[],fly:[],isolator:[],rework:[],packable:[],boxes:[]}),[alertCounts,setAlertCounts]=useState({}),[notifications,setNotifications]=useState([]),[unreadNotifications,setUnreadNotifications]=useState(0),[notificationsOpen,setNotificationsOpen]=useState(false),[notificationPrefs,setNotificationPrefs]=useState(()=>{try{return JSON.parse(localStorage.getItem('mic2_notification_prefs')||'{"inApp":true,"qc":true,"defects":true,"shift":true}')}catch{return {inApp:true,qc:true,defects:true,shift:true}}}),[error,setError]=useState(''),[busy,setBusy]=useState(false),[modal,setModal]=useState(''),[form,setForm]=useState({}),[lookups,setLookups]=useState({});
+
+ useEffect(()=>{
+  if(!menuOpen)return;
+  const scrollY=window.scrollY||document.documentElement.scrollTop||0;
+  const body=document.body;
+  const previous={position:body.style.position,top:body.style.top,width:body.style.width,overflow:body.style.overflow};
+  body.style.position='fixed';
+  body.style.top=`-${scrollY}px`;
+  body.style.width='100%';
+  body.style.overflow='hidden';
+  return ()=>{
+   body.style.position=previous.position;
+   body.style.top=previous.top;
+   body.style.width=previous.width;
+   body.style.overflow=previous.overflow;
+   window.scrollTo(0,scrollY);
+  };
+ },[menuOpen]);
  async function req(path,opts={}){const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);let r;try{r=await fetch(API+path,{...opts,signal:controller.signal,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{}),...(opts.headers||{})}});}catch(e){if(e.name==='AbortError')throw Error('Сервер не ответил за 20 секунд. Проверьте соединение и войдите ещё раз.');throw Error('Не удалось связаться с сервером. Проверьте интернет-соединение.');}finally{clearTimeout(timeout);}const j=await r.json().catch(()=>({message:'Ошибка ответа сервера'}));if(!r.ok)throw Error(j.message||'Ошибка запроса');return j;}
  async function enableBrowserPush(){
   try{
