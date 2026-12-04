@@ -178,3 +178,36 @@ tbody tr:hover td{background:#1b2b40!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Component-level cleanup: OTK dashboard */
+.qcOpsDashboard{gap:22px!important}
+.qcOpsSummary{padding:0!important;margin:0!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.qcOpsSummaryGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important}
+.qcOpsSummaryGrid>button{min-width:0!important;min-height:74px!important;padding:12px 18px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;background:var(--mic-surface)!important;border:1px solid var(--mic-line)!important;border-radius:0!important;box-shadow:none!important;text-align:left!important}
+.qcOpsSummaryGrid>button:first-child{border-radius:14px 0 0 14px!important}
+.qcOpsSummaryGrid>button:last-child{border-radius:0 14px 14px 0!important;border-left:0!important}
+.qcOpsSummaryGrid>button>b{font-size:27px!important;line-height:1.05!important;color:var(--mic-text)!important;font-weight:650!important}
+.qcOpsSummaryGrid>button>span{font-size:13px!important;color:var(--mic-muted)!important}
+.qcOpsSection{padding:16px 0!important;margin:0!important;background:transparent!important;background-image:none!important;border:0!important;border-bottom:1px solid var(--mic-line)!important;border-radius:0!important;box-shadow:none!important}
+.qcOpsSectionHead{margin:0 0 12px!important}
+.qcOpsSectionHead h3,.qcOpsSection h3{color:var(--mic-text)!important;font-size:17px!important;font-weight:650!important;letter-spacing:-.02em!important}
+.qcOpsSectionHead small{font-size:12px!important;color:var(--mic-muted)!important}
+.qcOpsEmpty,.qcOpsEmptyInline{display:block!important;min-height:0!important;margin:0!important;padding:8px 0 2px!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--mic-muted)!important;font-size:13px!important;text-align:left!important}
+.qcOpsEmpty::before,.qcOpsEmptyInline::before{display:none!important;content:none!important}
+.qcOpsTwoCol{gap:22px!important}
+.qcOpsTwoCol .qcOpsSection{border-bottom:1px solid var(--mic-line)!important}
+.qcOpsMiniStats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important}
+.qcOpsMiniStats>div{padding:8px 12px 8px 0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.qcOpsMiniStats>div+div{padding-left:14px!important;border-left:1px solid var(--mic-line)!important}
+.qcOpsMiniStats b{font-size:25px!important;color:var(--mic-text)!important;font-weight:650!important}
+.qcOpsMiniStats span{font-size:12px!important;color:var(--mic-muted)!important}
+.qcOpsEvent,.qcOpsRow{background:transparent!important;box-shadow:none!important}
+@media(max-width:700px){
+ .qcOpsDashboard{gap:12px!important}
+ .qcOpsSection{padding:12px 0!important}
+ .qcOpsSectionHead h3,.qcOpsSection h3{font-size:16px!important}
+ .qcOpsSummaryGrid>button{min-height:70px!important;padding:10px 12px!important}
+ .qcOpsSummaryGrid>button>b{font-size:24px!important}
+ .qcOpsTwoCol{grid-template-columns:1fr!important;gap:10px!important}
+}
