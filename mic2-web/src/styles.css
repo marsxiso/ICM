@@ -4587,3 +4587,123 @@ body{overflow-x:clip;}
     overflow-y: auto!important;
   }
 }
+
+
+/* =========================================================
+   MIC layout hotfix — stable viewport, visible notification menu,
+   and no animated top-edge loading stripe.
+   ========================================================= */
+
+/* The old fixed progress sweep looked like a stray white line and could
+   remain visible while a request was pending. Keep the workspace steady. */
+.pageLoadingIndicator{display:none!important}
+
+/* Reserve the desktop scrollbar gutter before and after overlays open. */
+@media(min-width:901px){
+  html{overflow-y:scroll!important;scrollbar-gutter:stable!important}
+  body{overflow-x:hidden!important}
+  .layout{
+    width:100%!important;
+    min-width:0!important;
+    grid-template-columns:258px minmax(0,1fr)!important;
+    align-items:stretch!important;
+  }
+  .layout>.side{min-width:0!important;min-height:100vh!important}
+  .layout>main{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-x:clip!important;
+  }
+
+  /* Correct the old selector: pageMotion is the main element itself. */
+  .layout>main.pageMotion>.pageHeader{
+    position:relative!important;
+    z-index:5000!important;
+    overflow:visible!important;
+    isolation:isolate!important;
+  }
+  .layout>main.pageMotion>.pageHeader>.desktopNotificationArea{
+    display:block!important;
+    position:relative!important;
+    z-index:5001!important;
+    flex:0 0 40px!important;
+    margin:0 0 0 auto!important;
+  }
+  .layout>main.pageMotion>.pageHeader>.desktopNotificationArea>.notificationPanel{
+    position:absolute!important;
+    z-index:5002!important;
+    top:calc(100% + 8px)!important;
+    right:0!important;
+    left:auto!important;
+    width:min(360px,calc(100vw - 32px))!important;
+    max-width:calc(100vw - 32px)!important;
+    max-height:min(70vh,560px)!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+}
+
+/* Mobile drawer and dialogs stay inside the visual viewport and do not
+   change the document's width when opened. */
+@media(max-width:900px){
+  html{overflow-y:auto!important;scrollbar-gutter:auto!important}
+  body,#root,.layout{width:100%!important;max-width:100%!important;min-width:0!important}
+  body{overflow-x:hidden!important}
+  .layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto!important;
+    align-content:start!important;
+    overflow:visible!important;
+  }
+  .layout>.side{
+    position:relative!important;
+    inset:auto!important;
+    grid-row:1!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  .layout>.side.menuOpen{
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    max-width:100%!important;
+    box-shadow:0 12px 30px rgba(0,0,0,.24)!important;
+  }
+  .layout>main{
+    grid-row:2!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-x:clip!important;
+  }
+  .layout>main>.pageHeader{overflow:visible!important}
+  .layout>.side .sideActions{position:relative!important}
+  .layout>.side .sideActions .notificationArea{position:static!important}
+  .layout>.side .sideActions .notificationPanel{
+    position:absolute!important;
+    z-index:12000!important;
+    top:48px!important;
+    right:0!important;
+    left:auto!important;
+    width:min(340px,calc(100vw - 26px))!important;
+    max-width:calc(100vw - 26px)!important;
+    max-height:min(70dvh,560px)!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+}
+
+/* Use a dark, low-contrast scrollbar in Chrome/Android; prevent white tracks. */
+*{scrollbar-color:#465363 #151a22!important;scrollbar-width:thin}
+*::-webkit-scrollbar{width:8px;height:8px}
+*::-webkit-scrollbar-track{background:#151a22!important}
+*::-webkit-scrollbar-thumb{background:#465363!important;border:2px solid #151a22!important;border-radius:8px}
+*::-webkit-scrollbar-thumb:hover{background:#647386!important}
