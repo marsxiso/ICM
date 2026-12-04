@@ -883,3 +883,9 @@ main .section>div:has(>h3){gap:0!important}
 .pageMotion[data-page="qc-boxes"] .qcCartonsIntro{display:none!important}
 .pageMotion[data-page="qc"]>.section:first-child>div:first-child h2{display:none!important}
 .pageMotion[data-page="qc"]>.section:first-child>div:first-child p{display:none!important}
+
+
+/* Finished QC boxes: remove crossed-out secondary captions under section headings */
+.pageMotion[data-page="qc-boxes"] .qcCartonSectionHead p{
+  display:none!important;
+}
