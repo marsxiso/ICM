@@ -4787,3 +4787,75 @@ body{overflow-x:clip;}
   html { scrollbar-gutter: stable; }
   body { overflow-x: clip; }
 }
+
+
+/* Mobile shell correction v2: fixed header is anchored to the viewport,
+   while the page reserves exactly one header-height slot. */
+@media (max-width: 900px) {
+  html, body, #root { width:100%; max-width:100%; overflow-x:hidden !important; }
+  .layout {
+    display:block !important;
+    position:relative !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-height:100vh;
+    padding:64px 0 0 !important;
+    overflow-x:hidden !important;
+  }
+  .layout > .side {
+    position:fixed !important;
+    inset:0 0 auto 0 !important;
+    display:flex !important;
+    width:100% !important;
+    height:64px !important;
+    min-height:64px !important;
+    max-height:64px !important;
+    padding:10px 15px !important;
+    margin:0 !important;
+    overflow:hidden !important;
+    z-index:1000 !important;
+    background:#121f27 !important;
+    border:0 !important;
+    border-bottom:1px solid #30464d !important;
+    box-shadow:none !important;
+  }
+  .layout > .side.menuOpen {
+    height:auto !important;
+    max-height:calc(100dvh - 12px) !important;
+    overflow-y:auto !important;
+    overscroll-behavior:contain;
+    padding-bottom:14px !important;
+    box-shadow:0 18px 34px rgba(0,0,0,.38) !important;
+  }
+  .layout > .side .sideTop { flex:0 0 42px !important; min-height:42px !important; }
+  .layout > .side:not(.menuOpen) .nav,
+  .layout > .side:not(.menuOpen) .sideDivider { display:none !important; }
+  .layout > .side.menuOpen .nav {
+    display:flex !important;
+    position:relative !important;
+    flex:0 0 auto !important;
+    width:100% !important;
+    min-height:40px !important;
+    margin:4px 0 !important;
+  }
+  .layout > .side.menuOpen .sideDivider { display:block !important; }
+  .layout > main {
+    display:block !important;
+    position:relative !important;
+    width:100% !important;
+    min-width:0 !important;
+    max-width:100% !important;
+    margin:0 !important;
+    padding:22px 17px 40px !important;
+  }
+}
+@media (max-width:500px) {
+  .layout { padding-top:62px !important; }
+  .layout > .side {
+    height:62px !important;
+    min-height:62px !important;
+    max-height:62px !important;
+    padding:9px 13px !important;
+  }
+  .layout > main { padding:20px 13px 40px !important; }
+}
