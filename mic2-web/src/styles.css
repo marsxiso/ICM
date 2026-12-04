@@ -4897,3 +4897,47 @@ body{overflow-x:clip;}
     touch-action: manipulation;
   }
 }
+
+
+/* Typography/layout correction: .section is a toolbar row, not a card.
+   Keep the page title and section heading visually distinct. */
+@media (max-width: 900px) {
+  .layout > main.pageMotion > .pageHeader {
+    min-height: 48px !important;
+    margin: 0 0 14px !important;
+    padding: 2px 0 10px !important;
+    border-bottom: 1px solid rgba(255,255,255,.09) !important;
+  }
+  .layout > main.pageMotion > .pageHeader h1 {
+    font-size: 21px !important;
+    line-height: 1.22 !important;
+    letter-spacing: -.035em !important;
+    font-weight: 700 !important;
+  }
+  .layout > main .section {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    margin: 18px 0 12px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .layout > main .section h2 {
+    margin: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    letter-spacing: -.02em !important;
+    font-weight: 650 !important;
+  }
+  .layout > main .section p {
+    margin-top: 4px !important;
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: var(--ios-muted, #9ba4b4) !important;
+  }
+  .layout > main .section > div { min-width:0; }
+}
