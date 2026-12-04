@@ -4483,3 +4483,26 @@ body{overflow-x:clip;}
   .layout>.side.menuOpen .nav,
   .layout>.side.menuOpen .sideDivider{position:relative;z-index:1}
 }
+
+
+/* Desktop: keep the notification control in the page header's top-right corner */
+@media(min-width:901px){
+  .layout>.side .sideTop>.sideActions .notificationArea{
+    position:fixed!important;
+    top:34px!important;
+    right:28px!important;
+    z-index:1400!important;
+    margin:0!important;
+  }
+  .layout>.side .sideTop>.sideActions .notificationBell{
+    width:40px!important;
+    height:40px!important;
+  }
+  .layout>.side .sideTop>.sideActions .notificationPanel{
+    position:absolute!important;
+    top:48px!important;
+    right:0!important;
+    left:auto!important;
+    z-index:1401!important;
+  }
+}
