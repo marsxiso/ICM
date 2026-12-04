@@ -4525,3 +4525,40 @@ body{overflow-x:clip;}
   width:auto!important;max-width:none!important;
   box-sizing:border-box!important;
 }
+
+
+/* Desktop notification control belongs to the workspace header, not the sidebar. */
+@media (min-width: 901px) {
+  .layout > .side .sideActions > .notificationArea { display:none!important; }
+  .layout > main > .pageHeader {
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:16px!important;
+  }
+  .layout > main > .pageHeader .pageHeaderTitle {
+    flex:1 1 auto!important;
+    min-width:0!important;
+    width:auto!important;
+  }
+  .layout > main > .pageHeader .desktopNotificationArea {
+    display:block!important;
+    position:relative!important;
+    flex:0 0 40px!important;
+    margin:0 0 0 auto!important;
+    top:auto!important;
+    right:auto!important;
+    z-index:1400!important;
+  }
+  .layout > main > .pageHeader .desktopNotificationArea .notificationPanel {
+    position:absolute!important;
+    top:48px!important;
+    right:0!important;
+    left:auto!important;
+    z-index:1401!important;
+  }
+}
+@media (max-width: 900px) {
+  .layout > main > .pageHeader .desktopNotificationArea { display:none!important; }
+  .layout > .side .sideActions > .notificationArea { display:block!important; }
+}
