@@ -4764,3 +4764,136 @@ body{overflow-x:clip;}
     width: 100% !important;
   }
 }
+
+
+/* iPhone-inspired visual language for the mobile workspace.
+   Visual-only layer: preserves the existing grid and drawer positioning. */
+@media (max-width: 900px) {
+  :root {
+    color-scheme: dark;
+    --ios-bg: #0b0d12;
+    --ios-surface: #171a22;
+    --ios-surface-raised: #202531;
+    --ios-line: rgba(255,255,255,.085);
+    --ios-muted: #9ba4b4;
+    --ios-blue: #0a84ff;
+  }
+  body, #root {
+    background: var(--ios-bg) !important;
+    color: #f5f6fa;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+      "SF Pro Text", "Segoe UI", sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout > .side:not(.menuOpen) {
+    background: rgba(18,21,29,.88) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    backdrop-filter: saturate(180%) blur(22px);
+    border: 0 !important;
+    border-bottom: 1px solid var(--ios-line) !important;
+    padding: 10px 16px !important;
+  }
+  .brand { letter-spacing: -.025em; }
+  .menuToggle, .sideActions .menuToggle {
+    border: 1px solid rgba(255,255,255,.10) !important;
+    border-radius: 14px !important;
+    background: #252b37 !important;
+    color: #f5f6fa !important;
+    box-shadow: inset 0 1px rgba(255,255,255,.06);
+  }
+  .layout > .side.menuOpen {
+    background: rgba(22,25,34,.97) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(28px);
+    backdrop-filter: saturate(180%) blur(28px);
+    border: 0 !important;
+    border-radius: 0 0 22px 22px !important;
+    box-shadow: 0 22px 55px rgba(0,0,0,.48) !important;
+    padding: 12px 14px 18px !important;
+  }
+  .layout > .side.menuOpen .nav {
+    min-height: 46px !important;
+    border: 0 !important;
+    border-radius: 13px !important;
+    padding: 0 13px !important;
+    color: #dce2ed !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    font-weight: 550 !important;
+    transition: background .16s ease, color .16s ease;
+  }
+  .layout > .side.menuOpen .nav.selected,
+  .layout > .side.menuOpen .nav[aria-current="page"] {
+    background: rgba(10,132,255,.18) !important;
+    color: #69b4ff !important;
+  }
+  .layout > main {
+    background: var(--ios-bg) !important;
+    padding-top: 20px !important;
+  }
+  .layout > main h1 {
+    font-size: clamp(25px, 7vw, 32px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.045em !important;
+    font-weight: 750 !important;
+  }
+  .layout > main h2 { letter-spacing: -.025em; }
+  .section, .metric, .tile, .cardRecord, .operatorActiveWork,
+  .operatorNoWork, .qcPackCard, .qcCartonStats article,
+  .calendarToolbar, .patternList, .measurementCardItem {
+    background: var(--ios-surface) !important;
+    border: 1px solid var(--ios-line) !important;
+    border-radius: 18px !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12) !important;
+  }
+  .metric, .tile { padding: 17px !important; }
+  .primary, .secondary, button.primary, button.secondary {
+    min-height: 44px;
+    border-radius: 14px !important;
+    font-weight: 650 !important;
+    letter-spacing: -.01em;
+  }
+  .primary {
+    background: var(--ios-blue) !important;
+    border-color: var(--ios-blue) !important;
+    color: white !important;
+  }
+  .secondary {
+    background: #292f3b !important;
+    border-color: rgba(255,255,255,.08) !important;
+    color: #eef1f7 !important;
+  }
+  input, select, textarea, .inlineField, .qcCartonSearch {
+    min-height: 42px;
+    border-radius: 12px !important;
+    background: #1b202a !important;
+    border: 1px solid var(--ios-line) !important;
+    color: #f5f6fa !important;
+  }
+  .status {
+    border-radius: 999px !important;
+    padding: 6px 10px !important;
+    font-weight: 650;
+  }
+  .modalShade {
+    align-items: end !important;
+    padding: 10px !important;
+    background: rgba(0,0,0,.58) !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .modalCard {
+    width: 100% !important;
+    max-width: 560px !important;
+    max-height: min(88dvh, 760px) !important;
+    border: 1px solid var(--ios-line) !important;
+    border-radius: 24px 24px 18px 18px !important;
+    background: #191d27 !important;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45) !important;
+    padding: 22px 18px max(18px, env(safe-area-inset-bottom)) !important;
+  }
+  .tableWrap { border-radius: 14px !important; }
+  * { -webkit-tap-highlight-color: transparent; }
+  button, .nav, .tile, .metricClickable {
+    touch-action: manipulation;
+  }
+}
