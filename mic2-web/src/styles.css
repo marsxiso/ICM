@@ -4449,3 +4449,13 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(130,150,173,.1
 @keyframes micLoadingSweep{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
 @keyframes micPageFade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.pageLoadingIndicator:before{animation:none;width:100%}.pageMotion{animation:none!important}}
+
+
+/* Keep the workspace width fixed when dialogs or menus change scroll state */
+html{scrollbar-gutter:stable;}
+body{overflow-x:clip;}
+.modalShade{box-sizing:border-box;}
+@media(max-width:900px){
+ html{scrollbar-gutter:auto;}
+ .side.menuOpen{position:fixed!important;inset:0 0 auto 0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+}
