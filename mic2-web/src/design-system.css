@@ -830,3 +830,48 @@ main .section>div:has(>h3){gap:0!important}
     border-radius:14px!important;
   }
 }
+
+
+/* Calendar mobile: separate month strip from the first workday card */
+@media(max-width:900px){
+  main .calendarToolbar{
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    width:100%!important;
+    min-height:54px!important;
+    height:auto!important;
+    margin:12px 0 18px!important;
+    padding:13px 14px!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+    z-index:0!important;
+    transform:none!important;
+    clear:both!important;
+  }
+  main .calendarMobileAgenda{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    height:auto!important;
+    margin:18px 0 24px!important;
+    padding:0!important;
+    gap:14px!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+    clear:both!important;
+    transform:none!important;
+  }
+  main .calendarAgendaDay{
+    position:relative!important;
+    display:grid!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    margin:0 0 2px!important;
+    padding:13px!important;
+    box-sizing:border-box!important;
+    transform:none!important;
+  }
+}
