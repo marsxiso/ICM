@@ -4562,3 +4562,28 @@ body{overflow-x:clip;}
   .layout > main > .pageHeader .desktopNotificationArea { display:none!important; }
   .layout > .side .sideActions > .notificationArea { display:block!important; }
 }
+
+
+/* Notification dropdown must paint above page tables and cards.
+   The header has an entry animation that creates its own stacking context. */
+@media (min-width: 901px) {
+  .layout > main > .pageMotion > .pageHeader {
+    position: relative!important;
+    z-index: 5000!important;
+    overflow: visible!important;
+    isolation: isolate!important;
+  }
+  .layout > main > .pageMotion > .pageHeader .desktopNotificationArea {
+    position: relative!important;
+    z-index: 5001!important;
+  }
+  .layout > main > .pageMotion > .pageHeader .desktopNotificationArea .notificationPanel {
+    position: absolute!important;
+    z-index: 5002!important;
+    top: calc(100% + 8px)!important;
+    right: 0!important;
+    left: auto!important;
+    max-height: min(70vh, 560px)!important;
+    overflow-y: auto!important;
+  }
+}
