@@ -266,3 +266,113 @@ tbody tr:hover td{background:#1b2b40!important}
  .layout>.side.menuOpen .nav[aria-current="page"] i{color:#a9cbf6!important}
  .layout>.side.menuOpen .sideDivider{display:block!important;height:1px!important;margin:12px 0!important;background:#2b3a4d!important}
 }
+
+
+/* MIC unified pass — shared foundations across every workspace */
+:root{
+ --mic-bg:#0d1420;
+ --mic-surface:#151f2d;
+ --mic-surface-2:#1a2636;
+ --mic-surface-3:#202e40;
+ --mic-line:#2b3a4d;
+ --mic-line-strong:#40536a;
+ --mic-text:#edf2f8;
+ --mic-muted:#aab7c8;
+ --mic-subtle:#8999ae;
+ --mic-accent:#83b4f2;
+ --mic-accent-hover:#9ac4f7;
+ --mic-accent-soft:#243b57;
+ --mic-success:#83d2a7;
+ --mic-success-bg:#1d3b31;
+ --mic-warning:#e4bd76;
+ --mic-warning-bg:#40351f;
+ --mic-danger:#f09aa0;
+ --mic-danger-bg:#40272e;
+ color-scheme:dark;
+}
+html,body,#root,.layout,.layout>main{background:var(--mic-bg)!important;color:var(--mic-text)!important}
+body{font-size:15px!important;line-height:1.5!important}
+main{min-width:0!important;color:var(--mic-text)!important}
+main :where(h1,h2,h3,h4,h5,h6,strong,b){color:var(--mic-text)}
+main h1,.pageHeader h1{font-size:clamp(25px,2.1vw,31px)!important;line-height:1.2!important;font-weight:720!important}
+main h2{font-size:20px!important;line-height:1.25!important;font-weight:680!important}
+main h3{font-size:17px!important;line-height:1.3!important;font-weight:660!important}
+main h4{font-size:15px!important;line-height:1.35!important;font-weight:650!important}
+main p{font-size:14px!important;line-height:1.5!important;color:var(--mic-muted)!important}
+main small{font-size:12px!important;line-height:1.4!important;color:var(--mic-muted)!important}
+main label,.formField,.checkField{font-size:13px!important;line-height:1.4!important;color:#c0ccda!important}
+main button{font-family:inherit!important;font-size:13px!important;line-height:1.35!important}
+main input,main select,main textarea{font-size:14px!important;line-height:1.4!important;color:var(--mic-text)!important}
+main :where(.eyebrow,.muted,.subtle,.hint,.meta,.description){color:var(--mic-muted)!important}
+main :where(.pageHeader,.section,.qcCartonSectionHead,.qcOpsSectionHead,.qcHomeSectionTitle){color:var(--mic-text)!important}
+main :where(.metric,.tile,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcCartonStats article,.settingsCard,.workspaceHero,.measurementCardItem,.measurementInstall,.sheetPreview,.parameterEditor,.cardRecord,.patternList,.qcOpsRow,.qcOpsEvent,.inspectionHistoryCard,.recordCard,.cycleCard,.qcCartonCard,.qcPackSection,.qcProductionCard,.qcFlyCard,.calendarAgendaDay,.settingsIntro,.settingsGrid>section,.productionMobileCard,.qcHomeMetric,.qcHomeHero,.qcHomeSection,.qcHomeCard,.qcFlySection,.qcProductionSection,.qcIsolatorSection){
+ background:var(--mic-surface)!important;background-image:none!important;
+ border-color:var(--mic-line)!important;color:var(--mic-text)!important;
+ box-shadow:none!important;
+}
+main :where(.metric,.tile,.settingsCard,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcFlyCard,.qcProductionCard,.recordCard,.cycleCard,.qcCartonCard,.inspectionHistoryCard,.productionMobileCard){border-radius:14px!important}
+main :where(.metric,.tile,.operatorActiveWork,.operatorNoWork,.qcPackCard,.qcFlyCard,.qcProductionCard,.recordCard,.cycleCard,.qcCartonCard,.inspectionHistoryCard,.productionMobileCard) :where(p,span,small,label){overflow-wrap:anywhere}
+main :where(.metric strong,.metric b,.tile strong,.qcCartonStats b,.qcPackNumbers b){color:var(--mic-text)!important}
+main :where(.metric small,.tile small,.qcPackMeta,.qcCartonStats small,.qcPackNumbers small){color:var(--mic-muted)!important}
+main :where(.empty,.loading,.qcOpsEmpty,.notificationEmpty,.calendarAgendaEmpty,.flyJournalEmpty,.qcCartonEmpty){
+ min-height:0!important;padding:18px!important;background:var(--mic-surface-2)!important;
+ border:1px solid var(--mic-line)!important;border-radius:12px!important;
+ color:var(--mic-muted)!important;font-size:13px!important;line-height:1.5!important;
+ text-align:left!important;box-shadow:none!important;
+}
+main :where(.qcOpsEmpty,.qcOpsEmptyInline){background:transparent!important;border:0!important;padding:8px 0!important}
+main :where(.qcHomeHero,.qcCartonsIntro){background:var(--mic-surface)!important;border-color:var(--mic-line)!important}
+main :where(.qcHomeHero h2,.qcHomeSectionTitle h3,.qcCartonsIntro h2){color:var(--mic-text)!important}
+main :where(.qcHomeHero p,.qcHomeSectionTitle p,.qcCartonsIntro p){color:var(--mic-muted)!important}
+main :where(.qcHomeMetric,.qcHomeMetrics>button){background:var(--mic-surface)!important;border:1px solid var(--mic-line)!important;color:var(--mic-text)!important}
+main :where(.qcHomeMetric strong,.qcHomeMetric b){color:var(--mic-text)!important}
+main :where(.qcHomeMetric small,.qcHomeMetric span){color:var(--mic-muted)!important}
+main :where(.qcHomeHeroArt,.qcHomeRing,.qcHomeOrbit){opacity:.75}
+main :where(.qcOpsSection,.qcHomeSection,.qcCartonSection){border-color:var(--mic-line)!important}
+main :where(.qcOpsSectionHead h3,.qcOpsSection h3){font-size:17px!important}
+main :where(.qcOpsMiniStats b,.qcOpsSummaryGrid>button>b){font-size:26px!important;color:var(--mic-text)!important}
+main :where(.qcOpsMiniStats span,.qcOpsSummaryGrid>button>span){font-size:13px!important;color:var(--mic-muted)!important}
+main :where(.qcPackNumbers>div,.qcCartonStats article,.operatorWorkMeta>div){background:var(--mic-surface-2)!important;border-color:var(--mic-line)!important}
+main :where(.qcPackNumbers b,.operatorWorkMeta b){font-size:16px!important;color:var(--mic-text)!important}
+main :where(.tableWrap,.measurementDetailsTable,.measurementBuilder,.sheetPreview){background:var(--mic-surface)!important;border-color:var(--mic-line)!important}
+main table{color:var(--mic-text)!important}
+main th{background:var(--mic-surface-2)!important;color:#c0ccda!important;font-size:12px!important}
+main td{color:#e0e8f1!important;font-size:13px!important;line-height:1.45!important}
+main :where(.status,.recordStatus,.productionHeaderCount){font-size:12px!important;line-height:1.25!important}
+main :where(.dayShift,.nightShift,.qcShift,.calendarOff,.daySummary span,.shiftEvent){background:#243449!important;border-color:#58769a!important;color:#e0e9f4!important}
+main :where(.nightShift){background:#302e49!important;border-color:#7771a9!important;color:#e4e0fa!important}
+main :where(.qcShift){background:#293b35!important;border-color:#668d78!important;color:#d7eee0!important}
+main :where(.legendDay,.legendNight,.legendQc){background:#58769a!important}
+main :where(.calendarDay,.calendarDay.weekend,.calendarAgendaDay){background:var(--mic-surface)!important;border-color:var(--mic-line)!important}
+main :where(.calendarWeekday,.calendarToolbar){background:var(--mic-surface-2)!important;color:var(--mic-muted)!important}
+main :where(.calendarDate){color:var(--mic-text)!important}
+main :where(.calendarDay.today){background:#20344d!important}
+main :where(.patternList,.patternItem,.formHint,.dayDetailRow){background:var(--mic-surface-2)!important;border-color:var(--mic-line)!important;color:var(--mic-text)!important}
+main :where(.qcCartonProgress span,.qcPackProgress span,.qcCartonFill span){background:var(--mic-accent)!important}
+main :where(.qcHomePulse){background:var(--mic-accent)!important;box-shadow:0 0 0 4px #83b4f222!important}
+main :where(.qcHomePulse.attention){background:var(--mic-warning)!important}
+main :where(.primary){color:#102033!important}
+main :where(.secondary){color:#dce6f2!important;background:var(--mic-surface-2)!important;border-color:var(--mic-line-strong)!important}
+main :where(input,select,textarea,.inlineField,.qcCartonSearch){background:#111b29!important;border-color:var(--mic-line-strong)!important;color:var(--mic-text)!important}
+main :where(input,select,textarea,.inlineField,.qcCartonSearch):focus{border-color:var(--mic-accent)!important}
+main :where(.modalCard,.modalHead,.modalActions,.modalFoot){background:var(--mic-surface)!important;border-color:var(--mic-line)!important;color:var(--mic-text)!important}
+@media(max-width:900px){
+ .layout>main{padding:22px 18px 40px!important}
+ .layout>.side.menuOpen{background:var(--mic-surface)!important}
+}
+@media(max-width:600px){
+ body{font-size:14px!important}
+ .layout>main{padding:18px 14px 34px!important}
+ main h1,.pageHeader h1{font-size:24px!important}
+ main h2{font-size:19px!important}
+ main h3{font-size:16px!important}
+ main p{font-size:13px!important}
+ main small{font-size:12px!important}
+ main :where(.qcHomeMetrics,.qcCartonStats,.metrics){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ main :where(.qcHomeHero,.qcCartonsIntro){padding:17px!important}
+ main :where(.qcHomeHeroArt){display:none!important}
+ main :where(.qcHomeMetric,.metric,.qcCartonStats article){padding:13px!important;min-width:0!important}
+ main :where(.qcHomeMetric b,.metric strong,.qcCartonStats b){font-size:24px!important}
+ main :where(.qcOpsDashboard,.qcHome,.qcCartonsPage){gap:16px!important}
+ main :where(.operatorWorkMeta){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
