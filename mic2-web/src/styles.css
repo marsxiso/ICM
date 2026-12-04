@@ -4707,3 +4707,60 @@ body{overflow-x:clip;}
 *::-webkit-scrollbar-track{background:#151a22!important}
 *::-webkit-scrollbar-thumb{background:#465363!important;border:2px solid #151a22!important;border-radius:8px}
 *::-webkit-scrollbar-thumb:hover{background:#647386!important}
+
+
+/* Mobile navigation drawer: overlay the page without changing its layout.
+   The closed header remains in the grid; only the expanded drawer is removed
+   from flow and layered over the page. */
+@media (max-width: 900px) {
+  .layout {
+    position: relative !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+  }
+  .layout > .side {
+    grid-row: 1 !important;
+    position: relative !important;
+    z-index: 20 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .layout > .side.menuOpen {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100dvh - 12px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 0 14px 14px !important;
+    outline: 0 !important;
+    box-shadow: 0 16px 30px rgba(0,0,0,.32) !important;
+    background: #121f27 !important;
+  }
+  .layout > .side.menuOpen .sideTop {
+    flex: 0 0 auto !important;
+  }
+  .layout > .side.menuOpen .nav {
+    display: flex !important;
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    margin: 5px 0 !important;
+  }
+  .layout > .side.menuOpen .navTitle,
+  .layout > .side.menuOpen .sideFoot {
+    display: none !important;
+  }
+  .layout > main {
+    grid-row: 2 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}
