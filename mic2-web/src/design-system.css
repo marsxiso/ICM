@@ -678,3 +678,24 @@ main :where(.metric small,.tile b,.tile small,.recordDetail strong,.recordProduc
     min-height:82px!important;
   }
 }
+
+
+/* Remove low-value explanatory microcopy; keep titles, field labels, statuses and data */
+main .workspaceHeroDescription,
+main .workspaceHeroStatus,
+main .formHint,
+main .section>div>p,
+main .flyPageToolbar>div:first-child,
+main .flyJournalHeading p,
+main .flyMobileIdle>span,
+main .flyJournalEmpty>span,
+main .settingsIntro p,
+main .settingsCardHead p,
+main .settingsToggle small,
+main .pushSetup>p,
+main .pushSetup>small,
+main .settingsStorageNote{
+  display:none!important;
+}
+main .section>div:has(>h2),
+main .section>div:has(>h3){gap:0!important}
