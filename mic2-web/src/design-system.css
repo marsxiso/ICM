@@ -605,3 +605,33 @@ main :where(.metric small,.tile b,.tile small,.recordDetail strong,.recordProduc
   }
   main :where(.empty::before,.qcOpsEmpty::before){display:none!important;content:none!important}
 }
+
+
+/* OTK dashboard: readable Russian labels and no clipped text on 400px screens */
+.qcOpsDashboard,
+.qcOpsDashboard *{box-sizing:border-box!important;min-width:0}
+.qcOpsDashboard{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+.qcOpsSectionHead{width:100%!important;max-width:100%!important}
+.qcOpsSectionHead h3{font-size:18px!important;line-height:1.3!important}
+.qcOpsSectionHead small{display:block!important;margin-top:4px!important;font-size:14px!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.qcOpsEmpty,.qcOpsEmptyInline{font-size:14px!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.qcOpsSummaryGrid>button>span{font-size:14px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.qcOpsMiniStats{width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.qcOpsMiniStats>div{min-width:0!important;padding:10px 10px 10px 0!important}
+.qcOpsMiniStats>div+div{padding-left:12px!important}
+.qcOpsMiniStats b{display:block!important;font-size:27px!important;line-height:1.2!important}
+.qcOpsMiniStats span{display:block!important;font-size:14px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+.qcOpsSection,.qcOpsTwoCol,.qcOpsSummary,.qcOpsSummaryGrid{min-width:0!important;max-width:100%!important}
+.qcOpsRowMain,.qcOpsRowMain b,.qcOpsRowMain small,.qcOpsEvent span,.qcOpsEvent small{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+@media(max-width:600px){
+  .qcOpsDashboard{gap:14px!important}
+  .qcOpsSection{padding:14px 0!important}
+  .qcOpsSectionHead{margin-bottom:10px!important}
+  .qcOpsSectionHead h3{font-size:18px!important}
+  .qcOpsSectionHead small{font-size:14px!important}
+  .qcOpsSummaryGrid>button{padding:11px 10px!important;min-height:76px!important}
+  .qcOpsSummaryGrid>button>b{font-size:25px!important}
+  .qcOpsSummaryGrid>button>span{font-size:14px!important}
+  .qcOpsMiniStats span{font-size:14px!important}
+  .qcOpsEmpty,.qcOpsEmptyInline{padding:8px 0!important;font-size:14px!important}
+}
