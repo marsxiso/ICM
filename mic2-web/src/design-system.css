@@ -1039,3 +1039,12 @@ main .loading::before{
   .settingsIntro{align-items:flex-start!important}
   main :where(.empty,.loading){min-height:112px!important;padding:20px 14px!important}
 }
+
+/* A table card owns the empty state surface; avoid a second nested panel. */
+main .tableWrap > .empty{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
