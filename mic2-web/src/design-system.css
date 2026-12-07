@@ -921,6 +921,14 @@ main .section>div:has(>h3){gap:0!important}
 
 
 /* Interface polish: wider, calmer layouts and visible loading states */
+:root{
+  --mic-text:#edf2f8;
+  --mic-danger-bg:#3a242b;
+}
+.layout{grid-template-columns:272px minmax(0,1fr)!important}
+.layout>.side{padding-left:15px!important;padding-right:15px!important}
+.layout>main{padding:30px clamp(24px,2.5vw,42px) 52px!important}
+.nav{gap:10px!important;font-size:14px!important}
 .measurementCardList{
   display:grid!important;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,510px),1fr))!important;
