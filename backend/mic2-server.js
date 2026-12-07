@@ -816,7 +816,8 @@ app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), a
      JOIN mic2.employees op ON op.id=c.responsible_employee_id
      LEFT JOIN LATERAL(SELECT f0.id,f0.inspection_id,f0.inspection_result,f0.defect_quantity
       FROM mic2.qc_fly_control_events f0
-      WHERE f0.cycle_id=sr.cycle_id AND f0.scheduled_for=sr.scheduled_for
+      JOIN mic2.qc_inspections fi ON fi.id=f0.inspection_id
+      WHERE fi.cycle_id=sr.cycle_id AND f0.scheduled_for=sr.scheduled_for
       ORDER BY f0.id DESC LIMIT 1) f ON TRUE
      LEFT JOIN mic2.qc_inspections i ON i.id=COALESCE(sr.completed_inspection_id,f.inspection_id)
      LEFT JOIN mic2.employees qc ON qc.id=i.controller_id
@@ -829,7 +830,8 @@ app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), a
        AND NOT EXISTS(
         SELECT 1 FROM schedule_rows previous
         LEFT JOIN LATERAL(SELECT f0.id FROM mic2.qc_fly_control_events f0
-         WHERE f0.cycle_id=previous.cycle_id AND f0.scheduled_for=previous.scheduled_for
+         JOIN mic2.qc_inspections fi ON fi.id=f0.inspection_id
+         WHERE fi.cycle_id=previous.cycle_id AND f0.scheduled_for=previous.scheduled_for
          ORDER BY f0.id DESC LIMIT 1) previous_fly ON TRUE
         WHERE previous.cycle_id=d.cycle_id AND previous.scheduled_for<d.scheduled_for
          AND previous.window_end>now()
