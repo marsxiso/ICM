@@ -55,8 +55,8 @@ app.use(cors({
 app.use(express.json({ limit: '1mb' }));
 
 // Login failures are limited per account/IP pair and per client IP.
-// This process-local store is appropriate for the current single-instance API;
-// use a shared store if the service is scaled horizontally.
+// This process-local store applies to one API instance. Share it across
+// instances if horizontal scaling is enabled.
 const LOGIN_ATTEMPT_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_ATTEMPT_LIMIT_PER_PAIR = 10;
 const LOGIN_ATTEMPT_LIMIT_PER_IP = 50;
