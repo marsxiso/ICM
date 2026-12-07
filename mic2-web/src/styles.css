@@ -3328,8 +3328,10 @@ option{background:#182434!important;color:var(--app-text)!important}
  color:var(--app-text)!important
 }
 .panel,.cardRecord,.parameterEditor,.measurementInstall,.metric,.tile,.tableWrap,
-.loginCard,.modalCard,.measurementCardItem,.measurementCardSummary,
-[class*="Panel"],[class*="panel"],[class*="Card"],[class*="card"],[class*="Metric"]:not(.qcHomeMetrics),[class*="metric"]:not(.metrics){
+.loginCard,.modalCard,.measurementCardItem,
+[class*="Panel"],[class*="panel"],
+[class*="Card"]:not([class*="Cards"]):not([class*="CardList"]):not([class*="CardDetails"]):not([class*="CardName"]):not([class*="CardChevron"]):not([class*="CardSummary"]):not([class*="CardHead"]):not([class*="CardFoot"]),
+[class*="card"],[class*="Metric"]:not(.qcHomeMetrics),[class*="metric"]:not(.metrics){
  background:var(--app-surface-raised)!important;border-color:var(--app-border)!important;
  box-shadow:0 8px 24px #050b1426!important
 }
