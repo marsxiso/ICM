@@ -1021,10 +1021,24 @@ app.get('/api/admin/accounts', authenticate, requirePermission('accounts:create'
 app.post('/api/admin/accounts/:id/status', authenticate, requirePermission('accounts:create'), async(req,res,next)=>{
  const id=Number(req.params.id),status=String(req.body?.account_status||'');
  if(!Number.isSafeInteger(id)||id<1||!['active','blocked'].includes(status))return res.status(400).json({ok:false,message:'Укажите корректный статус учётной записи'});
- if(id===req.employee.id&&status!=='active')return res.status(409).json({ok:false,message:'Нельзя заблокировать собственную учётную запись'});
- try{const r=await pool.query('UPDATE mic2.employees SET account_status=$2 WHERE id=$1 RETURNING id,full_name,account_status',[id,status]);if(!r.rowCount)return res.status(404).json({ok:false,message:'Сотрудник не найден'});await pool.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,after_data) VALUES($1,$2,'account_status_changed','employee',$3,$4::jsonb)`,[req.employee.id,req.employee.role_code,id,JSON.stringify(r.rows[0])]);res.json({ok:true,employee:r.rows[0]});}
- catch(e){next(e);}
+ if(id===Number(req.employee.id)&&status!=='active')return res.status(409).json({ok:false,message:'Нельзя заблокировать собственную учётную запись'});
+ let c;
+ try{
+  c=await pool.connect();
+  await c.query('BEGIN');
+  const before=await c.query('SELECT id,full_name,account_status FROM mic2.employees WHERE id=$1 FOR UPDATE',[id]);
+  if(!before.rowCount)throw Object.assign(new Error('Сотрудник не найден'),{status:404});
+  const updated=await c.query('UPDATE mic2.employees SET account_status=$2 WHERE id=$1 RETURNING id,full_name,account_status',[id,status]);
+  await c.query('INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data) VALUES($1,$2,\'account_status_changed\',\'employee\',$3,$4::jsonb,$5::jsonb)',[req.employee.id,req.employee.role_code,id,JSON.stringify(before.rows[0]),JSON.stringify(updated.rows[0])]);
+  await c.query('COMMIT');
+  res.json({ok:true,employee:updated.rows[0]});
+ }catch(e){
+  if(c)await c.query('ROLLBACK').catch(()=>{});
+  if(e.status)return res.status(e.status).json({ok:false,message:e.message});
+  next(e);
+ }finally{if(c)c.release();}
 });
+
 app.put('/api/admin/accounts/:id', authenticate, requirePermission('accounts:create'), async(req,res,next)=>{
   const id=Number(req.params.id),b=req.body||{};
   const positions={
@@ -1038,65 +1052,105 @@ app.put('/api/admin/accounts/:id', authenticate, requirePermission('accounts:cre
   const position=positions[b.role_code];
   if(!Number.isSafeInteger(id)||id<1||!b.full_name?.trim()||!position||!b.login?.trim())
     return res.status(400).json({ok:false,message:'Проверьте ФИО, должность и логин'});
-  if(b.password!==undefined&&b.password!==''&&b.password.length<10)
+  const passwordWasProvided=b.password!==undefined&&b.password!=='';
+  if(passwordWasProvided&&(typeof b.password!=='string'||b.password.length<10))
     return res.status(400).json({ok:false,message:'Новый пароль должен содержать не менее 10 символов'});
+  let c;
   try{
-    const before=await pool.query('SELECT id,full_name,department,job_title,role_code,login FROM mic2.employees WHERE id=$1',[id]);
-    if(!before.rowCount)return res.status(404).json({ok:false,message:'Сотрудник не найден'});
+    const hash=passwordWasProvided?await bcrypt.hash(b.password,12):null;
+    c=await pool.connect();
+    await c.query('BEGIN');
+    const before=await c.query('SELECT id,full_name,department,job_title,role_code,login FROM mic2.employees WHERE id=$1 FOR UPDATE',[id]);
+    if(!before.rowCount)throw Object.assign(new Error('Сотрудник не найден'),{status:404});
     let q,values;
-    if(b.password){
-      const hash=await bcrypt.hash(b.password,12);
+    if(hash){
       q='UPDATE mic2.employees SET full_name=$2,department=$3,job_title=$4,role_code=$5,login=$6,password_hash=$7,must_change_password=TRUE WHERE id=$1 RETURNING id,full_name,department,job_title,role_code,login,account_status';
       values=[id,b.full_name.trim(),position.department,position.job_title,b.role_code,b.login.trim(),hash];
     }else{
       q='UPDATE mic2.employees SET full_name=$2,department=$3,job_title=$4,role_code=$5,login=$6 WHERE id=$1 RETURNING id,full_name,department,job_title,role_code,login,account_status';
       values=[id,b.full_name.trim(),position.department,position.job_title,b.role_code,b.login.trim()];
     }
-    const updated=await pool.query(q,values);
-    await pool.query(`INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data) VALUES($1,$2,'account_updated','employee',$3,$4::jsonb,$5::jsonb)`,[req.employee.id,req.employee.role_code,id,JSON.stringify(before.rows[0]),JSON.stringify(updated.rows[0])]);
+    const updated=await c.query(q,values);
+    await c.query('INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data) VALUES($1,$2,\'account_updated\',\'employee\',$3,$4::jsonb,$5::jsonb)',[req.employee.id,req.employee.role_code,id,JSON.stringify(before.rows[0]),JSON.stringify(updated.rows[0])]);
+    await c.query('COMMIT');
     res.json({ok:true,employee:updated.rows[0]});
-  }catch(e){if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой логин уже используется'});next(e);}
+  }catch(e){
+    if(c)await c.query('ROLLBACK').catch(()=>{});
+    if(e.status)return res.status(e.status).json({ok:false,message:e.message});
+    if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой логин уже используется'});
+    next(e);
+  }finally{if(c)c.release();}
 });
+
 app.post('/api/admin/accounts', authenticate, requirePermission('accounts:create'), async (req,res,next)=>{
-  try {
-    const b=req.body||{};
-    const positions={
-      cnc_operator:{department:'production',job_title:'Оператор ЧПУ'},
-      qc_controller:{department:'qc',job_title:'Контролёр ОТК'},
-      production_manager:{department:'production',job_title:'Начальник производства'},
-      qc_manager:{department:'qc',job_title:'Начальник ОТК'},
-      technical_director:{department:'management',job_title:'Технический директор'},
-      administrator:{department:'administration',job_title:'Администратор'}
-    };
-    const position=positions[b.role_code];
-    if(!b.full_name?.trim()||!position||!b.login?.trim()||!b.password||b.password.length<10)
-      return res.status(400).json({ok:false,message:'Укажите ФИО, должность, логин и пароль не короче 10 символов'});
+  const b=req.body||{};
+  const positions={
+    cnc_operator:{department:'production',job_title:'Оператор ЧПУ'},
+    qc_controller:{department:'qc',job_title:'Контролёр ОТК'},
+    production_manager:{department:'production',job_title:'Начальник производства'},
+    qc_manager:{department:'qc',job_title:'Начальник ОТК'},
+    technical_director:{department:'management',job_title:'Технический директор'},
+    administrator:{department:'administration',job_title:'Администратор'}
+  };
+  const position=positions[b.role_code];
+  if(!b.full_name?.trim()||!position||!b.login?.trim()||typeof b.password!=='string'||b.password.length<10)
+    return res.status(400).json({ok:false,message:'Укажите ФИО, должность, логин и пароль не короче 10 символов'});
+  let c;
+  try{
     const hash=await bcrypt.hash(b.password,12);
-    const r=await pool.query(
+    c=await pool.connect();
+    await c.query('BEGIN');
+    const created=await c.query(
       'INSERT INTO mic2.employees(full_name,department,job_title,role_code,login,password_hash,must_change_password) VALUES($1,$2,$3,$4,$5,$6,TRUE) RETURNING id,full_name,department,job_title,role_code,login',
       [b.full_name.trim(),position.department,position.job_title,b.role_code,b.login.trim(),hash]
     );
-    res.status(201).json({ok:true,employee:r.rows[0]});
-  }catch(e){if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой логин уже существует'});next(e);}
+    await c.query('INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,after_data) VALUES($1,$2,\'account_created\',\'employee\',$3,$4::jsonb)',[req.employee.id,req.employee.role_code,created.rows[0].id,JSON.stringify(created.rows[0])]);
+    await c.query('COMMIT');
+    res.status(201).json({ok:true,employee:created.rows[0]});
+  }catch(e){
+    if(c)await c.query('ROLLBACK').catch(()=>{});
+    if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой логин уже существует'});
+    next(e);
+  }finally{if(c)c.release();}
 });
 
 app.put('/api/products/:id', authenticate, requirePermission('products:write'), async(req,res,next)=>{
  const id=Number(req.params.id),b=req.body||{},norm=Number(b.box_quantity_norm);
  if(!Number.isSafeInteger(id)||id<1||!b.product_code?.trim()||!b.product_name?.trim()||!Number.isInteger(norm)||norm<1)return res.status(400).json({ok:false,message:'Заполните код, наименование и норму деталей в коробке'});
+ let c;
  try{
-  const before=await pool.query('SELECT id,product_code,product_name,description,box_quantity_norm,is_active FROM mic2.products WHERE id=$1',[id]);
-  if(!before.rowCount)return res.status(404).json({ok:false,message:'Изделие не найдено'});
-  const updated=await pool.query('UPDATE mic2.products SET product_code=$2,product_name=$3,description=$4,box_quantity_norm=$5 WHERE id=$1 RETURNING id,product_code,product_name,description,box_quantity_norm,is_active',[id,b.product_code.trim(),b.product_name.trim(),b.description?.trim()||null,norm]);
-  await pool.query("INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data) VALUES($1,$2,'product_updated','product',$3,$4::jsonb,$5::jsonb)",[req.employee.id,req.employee.role_code,id,JSON.stringify(before.rows[0]),JSON.stringify(updated.rows[0])]);
+  c=await pool.connect();
+  await c.query('BEGIN');
+  const before=await c.query('SELECT id,product_code,product_name,description,box_quantity_norm,is_active FROM mic2.products WHERE id=$1 FOR UPDATE',[id]);
+  if(!before.rowCount)throw Object.assign(new Error('Изделие не найдено'),{status:404});
+  const updated=await c.query('UPDATE mic2.products SET product_code=$2,product_name=$3,description=$4,box_quantity_norm=$5 WHERE id=$1 RETURNING id,product_code,product_name,description,box_quantity_norm,is_active',[id,b.product_code.trim(),b.product_name.trim(),b.description?.trim()||null,norm]);
+  await c.query('INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,before_data,after_data) VALUES($1,$2,\'product_updated\',\'product\',$3,$4::jsonb,$5::jsonb)',[req.employee.id,req.employee.role_code,id,JSON.stringify(before.rows[0]),JSON.stringify(updated.rows[0])]);
+  await c.query('COMMIT');
   res.json({ok:true,product:updated.rows[0]});
- }catch(e){if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой код изделия уже используется'});next(e);}
+ }catch(e){
+  if(c)await c.query('ROLLBACK').catch(()=>{});
+  if(e.status)return res.status(e.status).json({ok:false,message:e.message});
+  if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой код изделия уже используется'});
+  next(e);
+ }finally{if(c)c.release();}
 });
 
 app.post('/api/products', authenticate, requirePermission('products:write'), async (req,res,next)=>{
  const b=req.body||{},norm=Number(b.box_quantity_norm);
  if(!b.product_code?.trim()||!b.product_name?.trim()||!Number.isInteger(norm)||norm<1)return res.status(400).json({ok:false,message:'Заполните код, наименование и норму деталей в коробке'});
- try{const p=await pool.query('INSERT INTO mic2.products(product_code,product_name,description,box_quantity_norm,created_by) VALUES($1,$2,$3,$4,$5) RETURNING *',[b.product_code.trim(),b.product_name.trim(),b.description||null,norm,req.employee.id]);res.status(201).json({ok:true,product:p.rows[0]});}
- catch(e){if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой код изделия уже используется'});next(e);}
+ let c;
+ try{
+  c=await pool.connect();
+  await c.query('BEGIN');
+  const created=await c.query('INSERT INTO mic2.products(product_code,product_name,description,box_quantity_norm,created_by) VALUES($1,$2,$3,$4,$5) RETURNING id,product_code,product_name,description,box_quantity_norm,is_active',[b.product_code.trim(),b.product_name.trim(),b.description?.trim()||null,norm,req.employee.id]);
+  await c.query('INSERT INTO mic2.audit_log(actor_id,actor_role_code,action,entity_type,entity_id,after_data) VALUES($1,$2,\'product_created\',\'product\',$3,$4::jsonb)',[req.employee.id,req.employee.role_code,created.rows[0].id,JSON.stringify(created.rows[0])]);
+  await c.query('COMMIT');
+  res.status(201).json({ok:true,product:created.rows[0]});
+ }catch(e){
+  if(c)await c.query('ROLLBACK').catch(()=>{});
+  if(e.code==='23505')return res.status(409).json({ok:false,message:'Такой код изделия уже используется'});
+  next(e);
+ }finally{if(c)c.release();}
 });
 
 app.post('/api/cycles', authenticate, requirePermission('cycles:write'), async (req,res)=>{
