@@ -1040,6 +1040,20 @@ main .tableWrap > .empty{
 
 /* Desktop sidebar collapse; mobile navigation continues to use the drawer. */
 @media (min-width: 901px) {
+  .layout > .side > .sideTop {
+    min-height: 48px !important;
+    align-items: center !important;
+  }
+  .layout > .side > .sideTop > .brand {
+    margin: 0 8px !important;
+  }
+  .layout > .side > .sideTop > .sideActions,
+  .layout > .side > .sideTop .menuToggle {
+    align-self: center !important;
+  }
+}
+
+@media (min-width: 901px) {
   .layout { transition: grid-template-columns .2s ease !important; }
   .layout.sidebarCollapsed { grid-template-columns: 74px minmax(0, 1fr) !important; }
   .layout.sidebarCollapsed > .side {
