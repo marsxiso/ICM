@@ -772,54 +772,6 @@ app.put('/api/qc/control-schedules/:productId', authenticate, requirePermission(
 app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), async(req,res,next)=>{
  try{
   const ownOnly=req.employee.role_code==='qc_controller';
-  const created=await pool.query(`
-   WITH active AS (
-    SELECT c.id AS cycle_id,
-     CASE WHEN COALESCE(s.first_piece_required,TRUE)
-       THEN GREATEST(fp.completed_at+interval '3 hours',date_trunc('day',now())+interval '8 hours')
-       ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
-     COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=c.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_end
-    FROM mic2.production_cycles c
-    LEFT JOIN mic2.qc_control_schedules s ON s.product_id=c.product_id
-    LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=c.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
-    WHERE c.cycle_status='active' AND c.production_finished_at IS NULL
-     AND (NOT COALESCE(s.first_piece_required,TRUE) OR fp.completed_at IS NOT NULL)
-   ), slots AS (
-    SELECT a.cycle_id,g.slot AS scheduled_for,LEAST(g.slot+interval '3 hours',a.shift_end) AS window_end
-    FROM active a CROSS JOIN LATERAL generate_series(a.fly_start,a.shift_end-interval '1 microsecond',interval '3 hours') g(slot)
-    WHERE a.shift_end>a.fly_start
-   )
-   INSERT INTO mic2.qc_fly_control_schedule_events(cycle_id,scheduled_for,window_end)
-   SELECT cycle_id,scheduled_for,window_end FROM slots
-   ON CONFLICT(cycle_id,scheduled_for) DO NOTHING RETURNING id
-  `);
-  if(created.rowCount)await pool.query(`INSERT INTO mic2.qc_fly_control_journal(schedule_event_id,action,details)
-   SELECT unnest($1::bigint[]),'scheduled','{"source":"automatic_schedule"}'::jsonb`,[created.rows.map(x=>x.id)]);
-  const missed=await pool.query(`UPDATE mic2.qc_fly_control_schedule_events SET status='missed',updated_at=now()
-   WHERE status IN ('pending','scheduled') AND window_end<=now()
-    AND NOT EXISTS(SELECT 1 FROM mic2.qc_fly_control_events f JOIN mic2.qc_inspections i ON i.id=f.inspection_id
-      WHERE i.cycle_id=mic2.qc_fly_control_schedule_events.cycle_id AND f.scheduled_for=mic2.qc_fly_control_schedule_events.scheduled_for)
-   RETURNING id`);
-  if(missed.rowCount)await pool.query(`INSERT INTO mic2.qc_fly_control_journal(schedule_event_id,action,details)
-   SELECT unnest($1::bigint[]),'missed','{"reason":"window_expired_without_inspection"}'::jsonb`,[missed.rows.map(x=>x.id)]);
-  // Activate only the next due interval after every earlier interval is closed.
-  await pool.query(`UPDATE mic2.qc_fly_control_schedule_events current_event
-   SET status='pending',updated_at=now()
-   WHERE current_event.status='scheduled'
-    AND current_event.scheduled_for<=now() AND current_event.window_end>now()
-    AND NOT EXISTS(
-     SELECT 1 FROM mic2.qc_fly_control_schedule_events previous_event
-     WHERE previous_event.cycle_id=current_event.cycle_id
-      AND previous_event.scheduled_for<current_event.scheduled_for
-      AND previous_event.status NOT IN ('completed','missed')
-    )`);
-  const completed=await pool.query(`UPDATE mic2.qc_fly_control_schedule_events se
-   SET status='completed',completed_inspection_id=i.id,updated_at=now()
-   FROM mic2.qc_fly_control_events f JOIN mic2.qc_inspections i ON i.id=f.inspection_id
-   WHERE se.cycle_id=i.cycle_id AND se.scheduled_for=f.scheduled_for AND se.status<>'completed'
-   RETURNING se.id`);
-  if(completed.rowCount)await pool.query(`INSERT INTO mic2.qc_fly_control_journal(schedule_event_id,action,details)
-   SELECT unnest($1::bigint[]),'completed','{"source":"inspection_reconciliation"}'::jsonb`,[completed.rows.map(x=>x.id)]);
   const [checks,schedule,journal]=await Promise.all([
    pool.query(`SELECT f.id,f.inspection_id,f.sample_quantity,f.inspection_result,f.defect_quantity,f.defect_description,f.action_required,f.created_at,i.cycle_id,i.comment,
     c.bin_id,c.cycle_no,c.installation_no,c.product_code_snapshot,c.product_name_snapshot,''::text AS setup_code_snapshot,e.full_name AS controller_name,mc.version_no AS card_version,
@@ -827,19 +779,69 @@ app.get('/api/qc/fly-control', authenticate, requirePermission('qc:fly:read'), a
     FROM mic2.qc_fly_control_events f JOIN mic2.qc_inspections i ON i.id=f.inspection_id JOIN mic2.production_cycles c ON c.id=i.cycle_id
     JOIN mic2.employees e ON e.id=i.controller_id LEFT JOIN mic2.measurement_cards mc ON mc.id=i.card_id
     WHERE (NOT $1 OR i.controller_id=$2) ORDER BY f.created_at DESC LIMIT 300`,[ownOnly,req.employee.id]),
-   pool.query(`SELECT se.id,se.cycle_id,se.scheduled_for,se.window_end,se.status,se.completed_inspection_id,c.bin_id,c.cycle_no,
-    c.product_code_snapshot,c.product_name_snapshot,op.full_name AS operator_name,
-    EXTRACT(EPOCH FROM (se.window_end-now()))::int AS seconds_remaining,
-    f.id AS fly_event_id,f.inspection_result,f.defect_quantity,qc.full_name AS controller_name
-    FROM mic2.qc_fly_control_schedule_events se JOIN mic2.production_cycles c ON c.id=se.cycle_id
-    JOIN mic2.employees op ON op.id=c.responsible_employee_id
-    LEFT JOIN mic2.qc_control_schedules cs ON cs.product_id=c.product_id
-    LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=c.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
-    LEFT JOIN mic2.qc_inspections i ON i.id=se.completed_inspection_id LEFT JOIN mic2.employees qc ON qc.id=i.controller_id
-    LEFT JOIN mic2.qc_fly_control_events f ON f.inspection_id=i.id
-    WHERE se.scheduled_for::date=CURRENT_DATE AND (c.cycle_status='active' OR se.status IN ('missed','completed'))
-     AND (NOT COALESCE(cs.first_piece_required,TRUE) OR (fp.completed_at IS NOT NULL AND se.scheduled_for>=fp.completed_at+interval '3 hours'))
-    ORDER BY se.scheduled_for ASC,c.bin_id`),
+   pool.query(`WITH active AS (
+     SELECT c.id AS cycle_id,
+      CASE WHEN COALESCE(cs.first_piece_required,TRUE)
+        THEN GREATEST(fp.completed_at+interval '3 hours',date_trunc('day',now())+interval '8 hours')
+        ELSE date_trunc('day',now())+interval '8 hours' END AS fly_start,
+      COALESCE((SELECT sa.ends_at FROM mic2.shift_assignments sa WHERE sa.employee_id=c.responsible_employee_id AND sa.shift_date=CURRENT_DATE ORDER BY sa.ends_at DESC NULLS LAST LIMIT 1),date_trunc('day',now())+interval '20 hours') AS shift_end
+     FROM mic2.production_cycles c
+     LEFT JOIN mic2.qc_control_schedules cs ON cs.product_id=c.product_id
+     LEFT JOIN LATERAL(SELECT completed_at FROM mic2.qc_inspections WHERE cycle_id=c.id AND inspection_type='first_piece' AND completed_at IS NOT NULL ORDER BY completed_at LIMIT 1) fp ON TRUE
+     WHERE c.cycle_status='active' AND c.production_finished_at IS NULL
+      AND (NOT COALESCE(cs.first_piece_required,TRUE) OR fp.completed_at IS NOT NULL)
+    ), slots AS (
+     SELECT a.cycle_id,g.slot AS scheduled_for,LEAST(g.slot+interval '3 hours',a.shift_end) AS window_end
+     FROM active a CROSS JOIN LATERAL generate_series(a.fly_start,a.shift_end-interval '1 microsecond',interval '3 hours') g(slot)
+     WHERE a.shift_end>a.fly_start AND g.slot::date=CURRENT_DATE
+    ), schedule_rows AS (
+     SELECT se.id,s.cycle_id,s.scheduled_for,s.window_end,se.status AS stored_status,se.completed_inspection_id
+     FROM slots s
+     LEFT JOIN mic2.qc_fly_control_schedule_events se ON se.cycle_id=s.cycle_id AND se.scheduled_for=s.scheduled_for
+     UNION ALL
+     SELECT se.id,se.cycle_id,se.scheduled_for,se.window_end,se.status AS stored_status,se.completed_inspection_id
+     FROM mic2.qc_fly_control_schedule_events se
+     JOIN mic2.production_cycles c ON c.id=se.cycle_id
+     WHERE se.scheduled_for::date=CURRENT_DATE
+      AND (c.cycle_status='active' OR se.status IN ('missed','completed'))
+      AND NOT EXISTS(SELECT 1 FROM slots s WHERE s.cycle_id=se.cycle_id AND s.scheduled_for=se.scheduled_for)
+    ), schedule_details AS (
+     SELECT COALESCE(sr.id::text,'virtual-'||sr.cycle_id::text||'-'||to_char(sr.scheduled_for,'YYYYMMDDHH24MISS')) AS id,
+      sr.cycle_id,sr.scheduled_for,sr.window_end,sr.stored_status,sr.completed_inspection_id,
+      c.bin_id,c.cycle_no,c.product_code_snapshot,c.product_name_snapshot,op.full_name AS operator_name,
+      EXTRACT(EPOCH FROM (sr.window_end-now()))::int AS seconds_remaining,
+      f.id AS fly_event_id,f.inspection_id,f.inspection_result,f.defect_quantity,qc.full_name AS controller_name
+     FROM schedule_rows sr
+     JOIN mic2.production_cycles c ON c.id=sr.cycle_id
+     JOIN mic2.employees op ON op.id=c.responsible_employee_id
+     LEFT JOIN LATERAL(SELECT f0.id,f0.inspection_id,f0.inspection_result,f0.defect_quantity
+      FROM mic2.qc_fly_control_events f0
+      WHERE f0.cycle_id=sr.cycle_id AND f0.scheduled_for=sr.scheduled_for
+      ORDER BY f0.id DESC LIMIT 1) f ON TRUE
+     LEFT JOIN mic2.qc_inspections i ON i.id=COALESCE(sr.completed_inspection_id,f.inspection_id)
+     LEFT JOIN mic2.employees qc ON qc.id=i.controller_id
+    )
+    SELECT d.id,d.cycle_id,d.scheduled_for,d.window_end,
+     CASE
+      WHEN d.stored_status='completed' OR d.completed_inspection_id IS NOT NULL OR d.fly_event_id IS NOT NULL THEN 'completed'
+      WHEN d.stored_status='missed' OR d.window_end<=now() THEN 'missed'
+      WHEN d.scheduled_for<=now() AND d.window_end>now()
+       AND NOT EXISTS(
+        SELECT 1 FROM schedule_rows previous
+        LEFT JOIN LATERAL(SELECT f0.id FROM mic2.qc_fly_control_events f0
+         WHERE f0.cycle_id=previous.cycle_id AND f0.scheduled_for=previous.scheduled_for
+         ORDER BY f0.id DESC LIMIT 1) previous_fly ON TRUE
+        WHERE previous.cycle_id=d.cycle_id AND previous.scheduled_for<d.scheduled_for
+         AND previous.window_end>now()
+         AND COALESCE(previous.stored_status,'scheduled') NOT IN ('completed','missed')
+         AND previous.completed_inspection_id IS NULL AND previous_fly.id IS NULL
+       ) THEN 'pending'
+      ELSE 'scheduled'
+     END AS status,
+     d.bin_id,d.cycle_no,d.product_code_snapshot,d.product_name_snapshot,d.operator_name,d.seconds_remaining,
+     d.fly_event_id,d.inspection_result,d.defect_quantity,d.controller_name
+    FROM schedule_details d
+    ORDER BY d.scheduled_for ASC,d.bin_id`),
    pool.query(`SELECT j.id,j.action,j.details,j.created_at,se.scheduled_for,se.cycle_id,c.bin_id,c.product_name_snapshot,e.full_name AS actor_name
     FROM mic2.qc_fly_control_journal j JOIN mic2.qc_fly_control_schedule_events se ON se.id=j.schedule_event_id
     JOIN mic2.production_cycles c ON c.id=se.cycle_id LEFT JOIN mic2.employees e ON e.id=j.actor_id
