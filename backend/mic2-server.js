@@ -1,6 +1,7 @@
 require('dotenv').config();
 
 const express = require('express');
+const crypto = require('crypto');
 const cors = require('cors');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
@@ -8,6 +9,7 @@ const webpush = require('web-push');
 const { Pool } = require('pg');
 
 const app = express();
+app.set('trust proxy', 1);
 const port = Number(process.env.PORT || 3001);
 const jwtSecret = process.env.JWT_SECRET;
 
@@ -51,6 +53,85 @@ app.use(cors({
   },
 }));
 app.use(express.json({ limit: '1mb' }));
+
+// Login failures are limited per account/IP pair and per client IP.
+// This process-local store is appropriate for the current single-instance API;
+// use a shared store if the service is scaled horizontally.
+const LOGIN_ATTEMPT_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_ATTEMPT_LIMIT_PER_PAIR = 10;
+const LOGIN_ATTEMPT_LIMIT_PER_IP = 50;
+const LOGIN_ATTEMPT_MAX_ENTRIES = 20000;
+const loginAttemptBuckets = new Map();
+
+function pruneLoginAttemptBuckets(now = Date.now()) {
+  for (const [key, bucket] of loginAttemptBuckets) {
+    if (bucket.resetAt <= now) loginAttemptBuckets.delete(key);
+  }
+  while (loginAttemptBuckets.size > LOGIN_ATTEMPT_MAX_ENTRIES) {
+    const oldestKey = loginAttemptBuckets.keys().next().value;
+    if (oldestKey === undefined) break;
+    loginAttemptBuckets.delete(oldestKey);
+  }
+}
+
+const loginAttemptCleanup = setInterval(() => pruneLoginAttemptBuckets(), 60 * 1000);
+loginAttemptCleanup.unref();
+
+function getLoginAttemptKeys(req, login) {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  const normalizedLogin = login.toLowerCase();
+  const ipKey = crypto.createHash('sha256').update(ip).digest('hex');
+  const pairKey = crypto.createHash('sha256').update(ip + '|' + normalizedLogin).digest('hex');
+  return ['pair:' + pairKey, 'ip:' + ipKey];
+}
+
+function rateLimitLogin(req, res, next) {
+  const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
+  if (!login) return next();
+
+  const keys = getLoginAttemptKeys(req, login);
+  req.loginAttemptKeys = keys;
+  const limits = [LOGIN_ATTEMPT_LIMIT_PER_PAIR, LOGIN_ATTEMPT_LIMIT_PER_IP];
+  const now = Date.now();
+
+  for (let i = 0; i < keys.length; i += 1) {
+    const bucket = loginAttemptBuckets.get(keys[i]);
+    if (!bucket) continue;
+    if (bucket.resetAt <= now) {
+      loginAttemptBuckets.delete(keys[i]);
+      continue;
+    }
+    if (bucket.count >= limits[i]) {
+      res.set('Retry-After', String(Math.max(1, Math.ceil((bucket.resetAt - now) / 1000))));
+      return res.status(429).json({
+        ok: false,
+        message: 'Слишком много попыток входа. Повторите через некоторое время.',
+      });
+    }
+  }
+
+  next();
+}
+
+function recordFailedLogin(req) {
+  const now = Date.now();
+  for (const key of req.loginAttemptKeys || []) {
+    let bucket = loginAttemptBuckets.get(key);
+    if (!bucket || bucket.resetAt <= now) {
+      bucket = { count: 0, resetAt: now + LOGIN_ATTEMPT_WINDOW_MS };
+    }
+    bucket.count += 1;
+    loginAttemptBuckets.set(key, bucket);
+  }
+  if (loginAttemptBuckets.size > LOGIN_ATTEMPT_MAX_ENTRIES) {
+    pruneLoginAttemptBuckets(now);
+  }
+}
+
+function clearLoginAttemptPair(req) {
+  const pairKey = req.loginAttemptKeys?.[0];
+  if (pairKey) loginAttemptBuckets.delete(pairKey);
+}
 
 function publicEmployee(row) {
   return {
@@ -123,7 +204,7 @@ app.get('/api/health', async (_req, res, next) => {
 });
 
 
-app.post('/api/auth/login', async (req, res, next) => {
+app.post('/api/auth/login', rateLimitLogin, async (req, res, next) => {
   try {
     const login = typeof req.body?.login === 'string' ? req.body.login.trim() : '';
     const password = typeof req.body?.password === 'string' ? req.body.password : '';
@@ -152,8 +233,11 @@ app.post('/api/auth/login', async (req, res, next) => {
       : false;
 
     if (!passwordIsValid) {
+      recordFailedLogin(req);
       return res.status(401).json({ ok: false, message: 'Неверный логин или пароль' });
     }
+
+    clearLoginAttemptPair(req);
 
     // Keep the employee signed in across browser restarts.
     // Role and account status are reloaded from the database on every authenticated request.
