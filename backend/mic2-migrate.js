@@ -2,8 +2,8 @@ require('dotenv').config();
 
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const { Pool } = require('pg');
+const migrationChecksum = require('./mic2-migration-checksum');
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL is required before applying MIC 2.0 migrations');
@@ -36,7 +36,7 @@ function readMigrations() {
       return {
         name,
         sql,
-        checksum: crypto.createHash('sha256').update(originalSql).digest('hex'),
+        checksum: migrationChecksum(originalSql),
       };
     });
 }
