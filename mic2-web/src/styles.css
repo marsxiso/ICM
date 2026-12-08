@@ -5522,3 +5522,22 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   .calendarCreateButton{min-height:34px!important;padding:7px 9px!important;font-size:10px!important;}
   .calendarToolbar{margin:12px 0 0!important;}
 }
+
+/* Notification popover: remove the opaque panel and empty-state dashed frame. */
+.notificationPanel{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.notificationPanelHead{
+  background:transparent!important;
+  border:0!important;
+}
+.notificationEmpty{
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+}
