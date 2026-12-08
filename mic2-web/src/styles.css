@@ -5905,3 +5905,19 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 .layout > .side > button.settingsNav.settingsIconOnly.selected > svg.settingsGearSvg{
   stroke:#b5cbe2!important;
 }
+
+/* Place the collapse handle on the actual right edge of the sidebar in both states. */
+@media(min-width:901px){
+  .layout > .side > .sidebarCollapseToggle{
+    left:100%!important;
+    right:auto!important;
+    margin-left:-1px!important;
+    transform:translateY(-50%)!important;
+    z-index:2000!important;
+  }
+  .layout > .side.collapsed > .sidebarCollapseToggle{
+    left:100%!important;
+    right:auto!important;
+    margin-left:-1px!important;
+  }
+}
