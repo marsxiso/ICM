@@ -1,50 +1,43 @@
-# MIC backend
+# MIC
 
-This backend is deliberately separate from the legacy `server.js`. It uses only the
-`mic2` PostgreSQL schema and does not run or modify the legacy `public` schema.
+MIC is deployed as a web application with a dedicated API and PostgreSQL schema.
 
-## Environment
+## Production components
 
-Set these variables in the MIC Render service:
+- Frontend: `mic2-web/` (Vite + React). Render builds this directory and publishes `mic2-web/dist`.
+- Backend: `backend/mic2-server.js`. Render runs the migration runner before starting the API.
+- Database: PostgreSQL schema `mic2`; schema changes are maintained in `backend/migrations/`.
 
-- `DATABASE_URL`: the **Internal Database URL** of the dedicated MIC development database.
-- `JWT_SECRET`: a random secret with at least 32 bytes.
-- `JWT_EXPIRES_IN`: optional token lifetime (defaults to `8h`).
-- `CORS_ORIGIN`: exact comma-separated frontend origins.
+## Local development
 
-Do not commit `.env` files or paste database credentials into source code.
+Frontend:
+
+```bash
+cd mic2-web
+npm install
+npm run dev
+```
+
+Backend:
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+## Configuration
+
+Configure secrets and connection settings as environment variables in the deployment environment. Do not commit real `.env` files or credentials.
+
+The backend requires `DATABASE_URL` and `JWT_SECRET`. Configure `CORS_ORIGIN` for the deployed frontend origin. Optional token lifetime settings are read from the backend environment.
 
 ## Database migrations
 
-The service starts with `node mic2-migrate.js && node mic2-server.js`.
-The migration runner applies SQL files `001` through `007` in order, records
-checksums in `mic2.schema_migrations`, uses a PostgreSQL advisory lock, and
-runs each migration transactionally. Already-applied migrations are skipped;
-a changed migration checksum causes startup to stop rather than silently
-changing an applied schema.
+The startup command runs `mic2-migrate.js` before `mic2-server.js`. Migrations are read in filename order, protected by a PostgreSQL advisory lock, and applied transactionally. The runner records checksums in `mic2.schema_migrations`, skips migrations already applied with the same checksum, and stops if an applied migration has been modified.
 
-Migration `007` is aligned with the canonical correction table and view from
-migration `005`. The `mic2` schema is separate from legacy `public` tables.
+Never edit an already-applied migration. Add a new migration for every schema change.
 
-## Create the first administrator
+## Administrator maintenance
 
-After migrations have been applied, set `MIC2_ADMIN_LOGIN`,
-`MIC2_ADMIN_PASSWORD` (at least 12 characters), and optionally
-`MIC2_ADMIN_NAME` as temporary environment variables. Run once from the
-backend directory:
-
-```bash
-node mic2-create-admin.js
-```
-
-The script stores a bcrypt password hash. Remove the bootstrap credentials
-from the environment after use.
-
-## API
-
-- `GET /api/health`
-- `POST /api/auth/login` with JSON `{ "login": "...", "password": "..." }`
-- `GET /api/auth/me` with `Authorization: Bearer <token>`
-
-This is the initial authentication foundation. Business endpoints and role-based
-authorization policies will be added as MIC modules are implemented.
+Use `mic2-create-admin.js` only for initial administrator provisioning and `mic2-reset-admin-password.js` for an authorized password reset. Supply temporary credentials through environment variables; never commit them.
