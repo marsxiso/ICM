@@ -6789,3 +6789,12 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   background:transparent!important;background-color:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Attendance dialog: do not dim or blur the page behind the dialog */
+.modalShade.attendanceModalShade{
+  background:transparent!important;
+  background-color:transparent!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
