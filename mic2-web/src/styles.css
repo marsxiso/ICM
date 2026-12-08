@@ -6837,3 +6837,34 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .calendarAgendaEvent .calendarAgendaEventHead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .calendarAgendaEvent .calendarAgendaEventHead b{grid-column:auto;min-width:0;flex:1}
 .calendarAgendaEvent .calendarAgendaEventHead .attendanceOpen{grid-column:auto;justify-self:end;flex:0 0 auto;margin:0;min-width:82px;min-height:30px;padding:5px 10px!important}
+
+
+/* Tighter QC calendar cards on mobile */
+@media(max-width:600px){
+  .calendarAgendaContent .calendarAgendaEvent.qcShift{
+    padding:6px 9px!important;
+    gap:2px 7px!important;
+    line-height:1.2!important;
+    min-height:0!important;
+  }
+  .calendarAgendaEvent.qcShift .calendarAgendaEventHead{
+    min-height:24px!important;
+    gap:6px!important;
+  }
+  .calendarAgendaEvent.qcShift .calendarAgendaEventHead b{
+    font-size:11px!important;
+    line-height:1.2!important;
+  }
+  .calendarAgendaEvent.qcShift .calendarAgendaEventHead .attendanceOpen{
+    min-width:70px!important;
+    min-height:26px!important;
+    padding:3px 8px!important;
+    font-size:10px!important;
+    line-height:1!important;
+  }
+  .calendarAgendaEvent.qcShift>small{
+    margin:0!important;
+    font-size:9px!important;
+    line-height:1.15!important;
+  }
+}
