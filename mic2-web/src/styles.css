@@ -6613,3 +6613,40 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     line-height:1.35!important;
   }
 }
+
+
+/* Settings refinements: push master switch, checkbox preferences, and lower headings. */
+@media(max-width:900px){
+  html body #root .layout > main .settingsPage .settingsCardHead{
+    padding-top:7px!important;
+  }
+}
+.settingsPage .pushMasterToggle{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:8px 2px;cursor:pointer;
+}
+.settingsPage .pushMasterToggle b{display:block;color:#e5efff;font-size:13px}
+.settingsPage .pushMasterToggle small{display:block;margin-top:5px;color:#8fa6c7;font-size:11px;line-height:1.45}
+.settingsPage .pushMasterToggle input{
+  appearance:none;position:relative;width:42px;height:24px;flex:0 0 42px;
+  border-radius:99px;background:#334760;border:1px solid #4a6382;
+  cursor:pointer;transition:.18s;
+}
+.settingsPage .pushMasterToggle input:before{
+  content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;
+  border-radius:50%;background:#c2d1e4;transition:.18s;
+}
+.settingsPage .pushMasterToggle input:checked{background:#167bd0;border-color:#42a8f4}
+.settingsPage .pushMasterToggle input:checked:before{left:21px;background:white}
+.settingsPage .settingsToggle input{
+  appearance:none;width:20px;height:20px;flex:0 0 20px;border-radius:5px;
+  background:#24364a;border:1px solid #58708c;cursor:pointer;
+}
+.settingsPage .settingsToggle input:checked{
+  background:#167bd0;border-color:#42a8f4;
+}
+.settingsPage .settingsToggle input:checked:before{
+  content:"✓";position:static;display:grid;place-items:center;
+  width:18px;height:18px;border-radius:0;background:transparent;
+  color:#fff;font-size:14px;font-weight:800;line-height:1;
+}
