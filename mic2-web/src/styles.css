@@ -6829,5 +6829,5 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
  .calendarToolbarRight{align-items:center!important;gap:6px!important}
  .calendarMonthNav{align-items:center!important;justify-content:center!important;gap:12px!important}
  .calendarMonthNav .calendarArrow{width:40px!important;min-width:40px!important;height:48px!important;min-height:48px!important}
- .calendarMonthNav .calendarArrow:before{width:11px;height:11px;border-width:0 3px 3px 0}
+ .calendarMonthNav .calendarArrow:before{width:7.7px;height:7.7px;border-width:0 2.1px 2.1px 0}
 }
