@@ -6824,10 +6824,10 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .calendarMonthNav .calendarArrow:last-child:before{transform:translate(-65%,-50%) rotate(-45deg)}
 @media(max-width:600px){
  .calendarTop{margin-bottom:0!important}
- .calendarToolbar{margin-top:8px!important;min-height:64px!important;align-items:center!important}
+ .calendarToolbar{margin-top:8px!important;min-height:45px!important;padding:7px 8px!important;align-items:center!important}
  .calendarToolbar>strong{align-items:center!important}
  .calendarToolbarRight{align-items:center!important;gap:6px!important}
- .calendarMonthNav{align-items:center!important;justify-content:center!important;gap:12px!important}
- .calendarMonthNav .calendarArrow{width:40px!important;min-width:40px!important;height:48px!important;min-height:48px!important}
+ .calendarMonthNav{align-items:center!important;justify-content:center!important;gap:8px!important}
+ .calendarMonthNav .calendarArrow{width:28px!important;min-width:28px!important;height:34px!important;min-height:34px!important}
  .calendarMonthNav .calendarArrow:before{width:7.7px;height:7.7px;border-width:0 2.1px 2.1px 0}
 }
