@@ -6951,3 +6951,22 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     margin-top:0!important;
   }
 }
+
+/* Compact loading card: reduce vertical whitespace while keeping the content centered. */
+.loadingCard,
+.loadingScreen.loadingOverlay .loadingCard{
+  padding:22px 26px 20px!important;
+}
+.loadingOrbit,
+.loadingScreen.loadingOverlay .loadingOrbit{
+  width:50px!important;
+  height:50px!important;
+  margin:14px auto 12px!important;
+}
+.loadingCard small{margin-top:7px!important;line-height:1.5!important}
+@media(max-width:480px){
+  .loadingCard,
+  .loadingScreen.loadingOverlay .loadingCard{
+    padding:20px 22px 18px!important;
+  }
+}
