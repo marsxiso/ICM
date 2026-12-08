@@ -6880,3 +6880,59 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     padding-bottom:7px!important;
   }
 }
+
+
+/* Final QC calendar card sizing: match standard day-shift card and center action */
+@media(max-width:600px){
+  .calendarAgendaContent .calendarAgendaEvent.qcShift{
+    position:relative!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:stretch!important;
+    box-sizing:border-box!important;
+    height:52px!important;
+    min-height:52px!important;
+    padding:6px 78px 6px 9px!important;
+    gap:2px!important;
+  }
+  .calendarAgendaContent .calendarAgendaEvent.qcShift .calendarAgendaEventHead{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:0!important;
+    margin:0!important;
+    gap:4px!important;
+  }
+  .calendarAgendaContent .calendarAgendaEvent.qcShift .calendarAgendaEventHead b{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    font-size:11px!important;
+    line-height:14px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  .calendarAgendaContent .calendarAgendaEvent.qcShift>small{
+    display:block!important;
+    margin:0!important;
+    font-size:9px!important;
+    line-height:12px!important;
+  }
+  .calendarAgendaContent .calendarAgendaEvent.qcShift .calendarAgendaEventHead .attendanceOpen{
+    position:absolute!important;
+    top:50%!important;
+    right:8px!important;
+    transform:translateY(-50%)!important;
+    min-width:68px!important;
+    width:auto!important;
+    min-height:26px!important;
+    margin:0!important;
+    padding:4px 7px!important;
+    font-size:10px!important;
+    line-height:1!important;
+  }
+}
