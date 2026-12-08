@@ -1177,3 +1177,20 @@ main .qcOpsSummaryMetrics>.metric:nth-child(2){
   border-color:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* Keep both dashboard metrics, but make the second one transparent. */
+.qcOpsDashboard .metrics.qcOpsSummaryMetrics > article.metric:nth-child(2),
+.qcOpsDashboard .qcOpsSummaryMetrics > .metric:nth-of-type(2){
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.qcOpsDashboard .metrics.qcOpsSummaryMetrics > article.metric:nth-child(2)::before,
+.qcOpsDashboard .metrics.qcOpsSummaryMetrics > article.metric:nth-child(2)::after{
+  display: none !important;
+  content: none !important;
+}
