@@ -6652,3 +6652,86 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 }
 
 .settingsPage .settingsToggle input:before{content:none!important}
+
+
+/* Final override: design-system input defaults must not turn settings checkboxes into pills. */
+html body #root .layout > main .settingsPage .settingsToggle > input[type="checkbox"]{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:21px!important;
+  min-width:21px!important;
+  max-width:21px!important;
+  height:21px!important;
+  min-height:21px!important;
+  max-height:21px!important;
+  flex:0 0 21px!important;
+  margin:0 2px 0 12px!important;
+  padding:0!important;
+  border:1px solid #58708c!important;
+  border-radius:5px!important;
+  background:#24364a!important;
+  box-shadow:none!important;
+  position:relative!important;
+  cursor:pointer!important;
+}
+html body #root .layout > main .settingsPage .settingsToggle > input[type="checkbox"]:checked{
+  border-color:#42a8f4!important;
+  background:#167bd0!important;
+}
+html body #root .layout > main .settingsPage .settingsToggle > input[type="checkbox"]:before{
+  content:""!important;
+  display:none!important;
+}
+html body #root .layout > main .settingsPage .settingsToggle > input[type="checkbox"]:checked:after{
+  content:"✓"!important;
+  position:absolute!important;
+  inset:0!important;
+  display:grid!important;
+  place-items:center!important;
+  color:#fff!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1!important;
+}
+html body #root .layout > main .settingsPage .pushMasterToggle > input[type="checkbox"]{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  display:block!important;
+  position:relative!important;
+  width:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  height:24px!important;
+  min-height:24px!important;
+  max-height:24px!important;
+  flex:0 0 42px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid #4a6382!important;
+  border-radius:99px!important;
+  background:#334760!important;
+  box-shadow:none!important;
+  cursor:pointer!important;
+}
+html body #root .layout > main .settingsPage .pushMasterToggle > input[type="checkbox"]:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  top:3px!important;
+  left:3px!important;
+  width:16px!important;
+  height:16px!important;
+  border-radius:50%!important;
+  background:#c2d1e4!important;
+  transition:.18s!important;
+}
+html body #root .layout > main .settingsPage .pushMasterToggle > input[type="checkbox"]:checked{
+  border-color:#42a8f4!important;
+  background:#167bd0!important;
+}
+html body #root .layout > main .settingsPage .pushMasterToggle > input[type="checkbox"]:checked:before{
+  left:21px!important;
+  background:#fff!important;
+}
