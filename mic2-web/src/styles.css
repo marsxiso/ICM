@@ -6936,3 +6936,18 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     line-height:1!important;
   }
 }
+
+
+/* QC calendar mobile: remove redundant subheading and collapse the gap above month bar */
+@media(max-width:600px){
+  .pageMotion[data-page="qc-calendar"] > .pageHeader{
+    margin-bottom:6px!important;
+    padding-bottom:10px!important;
+  }
+  .pageMotion[data-page="qc-calendar"] > .calendarTop{
+    display:none!important;
+  }
+  .pageMotion[data-page="qc-calendar"] > .calendarToolbar{
+    margin-top:0!important;
+  }
+}
