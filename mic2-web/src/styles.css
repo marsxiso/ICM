@@ -5421,3 +5421,8 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 
 /* Sidebar: remove placeholder text glyphs; keep navigation clean and label-led. */
 .nav i{display:none!important}
+
+/* Desktop sidebar is a fixed navigation rail, not a scrollable panel. */
+@media (min-width:901px){
+  .layout > .side{overflow:hidden!important;overflow-y:hidden!important;overscroll-behavior:none!important;}
+}
