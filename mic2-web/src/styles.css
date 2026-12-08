@@ -7004,3 +7004,11 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   width:100%!important;
   text-align:center!important;
 }
+
+/* Make overview dashboard summary cards visibly interactive. */
+.qcOpsSummaryLink{display:block!important;width:100%!important;color:inherit!important;text-align:left!important;cursor:pointer!important;appearance:none!important;font:inherit!important}
+.qcOpsSummaryLink:hover{border-color:var(--mic-accent,#5ca9d6)!important;filter:brightness(1.06)!important}
+.qcOpsSummaryLink:focus-visible,.qcOpsSectionHeadButton:focus-visible{outline:2px solid var(--mic-accent,#5ca9d6)!important;outline-offset:3px!important}
+.qcOpsSectionHeadButton{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;padding:0!important;border:0!important;background:transparent!important;color:inherit!important;text-align:left!important;cursor:pointer!important;font:inherit!important}
+.qcOpsOpenHint{flex:0 0 auto!important;color:var(--mic-muted)!important;font-size:11px!important}
+.qcOpsSectionHeadButton:hover .qcOpsOpenHint{color:var(--mic-text)!important}
