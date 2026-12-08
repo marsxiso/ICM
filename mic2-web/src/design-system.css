@@ -1126,3 +1126,21 @@ main .tableWrap > .empty{
     white-space:normal!important;
   }
 }
+
+
+/* Defect isolator: align section titles and quantity badges to the left. */
+main .isolatorSectionHead{
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  flex-direction:column!important;
+  gap:8px!important;
+}
+main .isolatorSectionHead>div{
+  width:100%!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+main .isolatorSectionHead>.status{
+  align-self:flex-start!important;
+  margin:0!important;
+}
