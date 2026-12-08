@@ -1194,3 +1194,23 @@ main .qcOpsSummaryMetrics>.metric:nth-child(2){
   display: none !important;
   content: none !important;
 }
+
+
+/* Final override: second OTK metric stays present, with no filled card surface. */
+html body #root .layout > main .qcOpsDashboard > .metrics.qcOpsSummaryMetrics > article.metric:nth-child(2){
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+html body #root .layout > main .qcOpsDashboard > .metrics.qcOpsSummaryMetrics > article.metric:nth-child(2)::before,
+html body #root .layout > main .qcOpsDashboard > .metrics.qcOpsSummaryMetrics > article.metric:nth-child(2)::after{
+  content: none !important;
+  display: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
