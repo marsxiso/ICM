@@ -266,7 +266,7 @@ function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
  return <div className="qcOpsDashboard">
   <div className="qcOpsSummaryMetrics">
    <Metric title="Ящиков в ОТК" value={boxCount.toLocaleString('ru-RU')} onClick={openQueue}/>
-   <Metric title="Проверено сегодня, деталей" value={checkedToday.toLocaleString('ru-RU')} onClick={()=>onNavigate('qc-history')}/>
+   <Metric title="Проверено сегодня" value={checkedToday.toLocaleString('ru-RU')} onClick={()=>onNavigate('qc-history')}/>
   </div>
   <section className="qcOpsSection">
    <div className="qcOpsSectionHead"><div><h3>Очередь приёмки</h3><small>Партии и детали, ожидающие проверки</small></div></div>
