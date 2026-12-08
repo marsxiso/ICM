@@ -6977,3 +6977,21 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   width:100%!important;
   text-align:center!important;
 }
+
+/* Make the workspace-loading message easier to read on mobile. */
+.loadingCard p,
+.loadingScreen.loadingOverlay .loadingCard p{
+  font-size:18px!important;
+  line-height:1.35!important;
+}
+.loadingCard small,
+.loadingScreen.loadingOverlay .loadingCard small{
+  font-size:13px!important;
+  line-height:1.5!important;
+}
+@media(max-width:480px){
+  .loadingCard p,
+  .loadingScreen.loadingOverlay .loadingCard p{font-size:18px!important}
+  .loadingCard small,
+  .loadingScreen.loadingOverlay .loadingCard small{font-size:13px!important}
+}
