@@ -6799,3 +6799,16 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   background-color:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* QC calendar: compact month header navigation */
+.calendarMonthNav{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.calendarMonthNav .calendarNavButton{display:grid;place-items:center;width:34px;min-width:34px;height:34px;min-height:34px;padding:0;font-size:19px;line-height:1}
+.calendarToolbarRight{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;min-width:0}
+@media(max-width:600px){
+ .calendarTop{margin-bottom:0!important}
+ .calendarToolbar{margin-top:8px!important}
+ .calendarToolbarRight{gap:6px!important}
+ .calendarMonthNav{gap:4px!important}
+ .calendarMonthNav .calendarNavButton{width:32px;min-width:32px;height:32px;min-height:32px}
+}
