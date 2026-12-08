@@ -5740,3 +5740,68 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 @media(max-width:900px){
   .layout > .side.collapsed .sideTop > .brand{display:flex!important;}
 }
+
+/* Compact navigation uses clear, consistent line icons instead of text glyphs. */
+.layout > .side .nav{
+  position:relative!important;
+  min-height:42px!important;
+}
+.layout > .side .nav .navIcon{
+  display:block!important;
+  width:19px!important;
+  height:19px!important;
+  min-width:19px!important;
+  flex:0 0 19px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:1.7!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:.92!important;
+}
+@media(min-width:901px){
+  .layout > .side.collapsed .nav{
+    display:flex!important;
+    width:48px!important;
+    min-width:48px!important;
+    height:46px!important;
+    min-height:46px!important;
+    margin:3px auto!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    border-radius:12px!important;
+    gap:0!important;
+    overflow:visible!important;
+  }
+  .layout > .side.collapsed .nav .navIcon{
+    display:block!important;
+    width:21px!important;
+    height:21px!important;
+    min-width:21px!important;
+    flex:0 0 21px!important;
+    opacity:1!important;
+  }
+  .layout > .side.collapsed .nav .navLabel,
+  .layout > .side.collapsed .nav .navBadge{
+    display:none!important;
+  }
+  .layout > .side.collapsed .nav.selected{
+    background:#203b59!important;
+    border:1px solid #4776a8!important;
+    box-shadow:inset 3px 0 #83b9f4,0 3px 10px rgba(0,0,0,.14)!important;
+    color:#b9dcff!important;
+  }
+  .layout > .side.collapsed .nav:hover{
+    background:#1b3048!important;
+    color:#d5eaff!important;
+  }
+  .layout > .side.collapsed .settingsNav{
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+    margin: auto auto 0!important;
+    align-self:center!important;
+  }
+}
