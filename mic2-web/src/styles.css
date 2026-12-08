@@ -6559,3 +6559,38 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     overflow-wrap:anywhere!important;
   }
 }
+
+
+/* Settings typography: align mobile text scale with the main dashboard. */
+@media(max-width:900px){
+  html body #root .layout > main .settingsPage{
+    font-size:14px!important;
+  }
+  html body #root .layout > main .settingsPage .settingsIntro h2{
+    font-size:22px!important;
+    line-height:1.25!important;
+  }
+  html body #root .layout > main .settingsPage .settingsIntro p,
+  html body #root .layout > main .settingsPage .settingsCardHead p,
+  html body #root .layout > main .settingsPage .settingsToggle b,
+  html body #root .layout > main .settingsPage .settingsEmployee b,
+  html body #root .layout > main .settingsPage .settingsLogout,
+  html body #root .layout > main .settingsPage .pushSetup button{
+    font-size:14px!important;
+    line-height:1.45!important;
+  }
+  html body #root .layout > main .settingsPage .settingsCardHead h3{
+    font-size:16px!important;
+    line-height:1.35!important;
+  }
+  html body #root .layout > main .settingsPage .settingsToggle small,
+  html body #root .layout > main .settingsPage .settingsEmployee small,
+  html body #root .layout > main .settingsPage .settingsStorageNote{
+    font-size:12px!important;
+    line-height:1.45!important;
+  }
+  html body #root .layout > main .settingsPage .settingsToggle{
+    padding:14px 0!important;
+    min-height:58px!important;
+  }
+}
