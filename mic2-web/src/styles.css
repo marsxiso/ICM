@@ -6345,3 +6345,28 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     stroke-width:2.6!important;
   }
 }
+
+/* Keep the sidebar collapse handle visually quiet until hover/focus. */
+@media(min-width:901px){
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    background:rgba(22,35,51,.72)!important;
+    border:1px solid rgba(115,145,174,.22)!important;
+    box-shadow:none!important;
+    color:rgba(166,187,207,.58)!important;
+    opacity:.62!important;
+    transition:background-color .18s ease,border-color .18s ease,color .18s ease,opacity .18s ease!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    color:rgba(166,187,207,.62)!important;
+    stroke:currentColor!important;
+    opacity:.8!important;
+  }
+  html body .layout > aside.side > button.sidebarCollapseToggle:hover,
+  html body .layout > aside.side > button.sidebarCollapseToggle:focus-visible{
+    background:rgba(31,49,69,.94)!important;
+    border-color:rgba(115,160,202,.42)!important;
+    color:rgba(195,215,233,.88)!important;
+    opacity:.92!important;
+    outline:none!important;
+  }
+}
