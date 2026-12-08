@@ -36,6 +36,10 @@ export default function App(){
  const [menuOpen,setMenuOpen]=useState(false),[sidebarCollapsed,setSidebarCollapsed]=useState(()=>localStorage.getItem('mic2_sidebar_collapsed')==='true'),[token,setToken]=useState(localStorage.getItem('mic2_token')||''),[employee,setEmployee]=useState(null),[login,setLogin]=useState('admin'),[password,setPassword]=useState(''),[page,setPage]=useState(localStorage.getItem('mic2_page')||'overview'),[data,setData]=useState({}),[overviewOps,setOverviewOps]=useState({pending:[],fly:[],isolator:[],rework:[],packable:[],boxes:[]}),[alertCounts,setAlertCounts]=useState({}),[notifications,setNotifications]=useState([]),[unreadNotifications,setUnreadNotifications]=useState(0),[notificationsOpen,setNotificationsOpen]=useState(false),[notificationPrefs,setNotificationPrefs]=useState(()=>{try{return JSON.parse(localStorage.getItem('mic2_notification_prefs')||'{"inApp":true,"qc":true,"defects":true,"shift":true}')}catch{return {inApp:true,qc:true,defects:true,shift:true}}}),[error,setError]=useState(''),[busy,setBusy]=useState(false),[modal,setModal]=useState(''),[form,setForm]=useState({}),[lookups,setLookups]=useState({});
 
  useEffect(()=>{
+  if(!('serviceWorker' in navigator))return;
+  navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(()=>{});
+ },[]);
+ useEffect(()=>{
   if(!menuOpen)return;
   const scrollY=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0;
   const html=document.documentElement;
@@ -80,15 +84,21 @@ export default function App(){
  async function enableBrowserPush(){
   try{
    if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))throw Error('Этот браузер не поддерживает push-уведомления');
+   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+   const isStandalone=window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+   if(isIOS&&!isStandalone)throw Error('На iPhone сначала добавьте MIC на экран «Домой», затем откройте приложение с этого значка и включите push');
+   await navigator.serviceWorker.register('/sw.js',{scope:'/'});
+   const registration=await navigator.serviceWorker.ready;
+   if(!registration.active)throw Error('Фоновый модуль уведомлений ещё запускается. Закройте это сообщение и повторите попытку через несколько секунд.');
    const permission=await Notification.requestPermission();if(permission!=='granted')throw Error('Разрешите уведомления в настройках браузера');
    const keyData=await req('/api/push/public-key');
    const raw=atob(keyData.public_key.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(keyData.public_key.length/4)*4,'='));
    const applicationServerKey=Uint8Array.from(raw,c=>c.charCodeAt(0));
-   const registration=await navigator.serviceWorker.register('/sw.js');
-   const subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
+   const existing=await registration.pushManager.getSubscription();
+   const subscription=existing||await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey});
    await req('/api/push/subscribe',{method:'POST',body:JSON.stringify({subscription:subscription.toJSON()})});
    await refreshNotifications();setError('Push-уведомления включены для этого устройства');
-  }catch(e){setError(e.message);}
+  }catch(e){setError(e.message||'Не удалось включить push-уведомления');}
  }
  async function disableBrowserPush(){
   try{const registration=await navigator.serviceWorker.getRegistration('/');const sub=await registration?.pushManager.getSubscription();if(sub){await req('/api/push/subscribe',{method:'DELETE',body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe();}await refreshNotifications();setError('Push-уведомления отключены для этого устройства');}catch(e){setError(e.message);}
