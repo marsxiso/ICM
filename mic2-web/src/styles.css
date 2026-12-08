@@ -6995,3 +6995,12 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   .loadingCard small,
   .loadingScreen.loadingOverlay .loadingCard small{font-size:13px!important}
 }
+
+/* Center captions together with the numbers in the OTK mini-stat cards. */
+.qcOpsMiniStats>div{
+  align-items:center!important;
+}
+.qcOpsMiniStats span{
+  width:100%!important;
+  text-align:center!important;
+}
