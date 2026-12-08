@@ -5474,3 +5474,30 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 @media (max-width:900px){
   .layout > .side > .settingsIconOnly{margin-top:12px!important;}
 }
+
+/* Render a clearly visible, conventional gear in the fixed bottom settings control. */
+.layout > .side > button.settingsIconOnly > svg.settingsIcon{
+  display:block!important;
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  min-height:24px!important;
+  fill:none!important;
+  stroke:#9bc9ff!important;
+  stroke-width:1.7!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+  visibility:visible!important;
+  color:#9bc9ff!important;
+}
+.layout > .side > button.settingsIconOnly{
+  background:#1b3550!important;
+  border:1px solid #31577a!important;
+  color:#9bc9ff!important;
+}
+.layout > .side > button.settingsIconOnly:hover,
+.layout > .side > button.settingsIconOnly.selected{
+  background:#25496b!important;
+  border-color:#6ba9e8!important;
+}
