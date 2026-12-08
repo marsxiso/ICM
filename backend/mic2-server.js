@@ -2031,7 +2031,7 @@ app.post('/api/materials/items/:itemId/allocate', authenticate, requirePermissio
     await client.query('BEGIN');
     const ir=await client.query('SELECT * FROM mic2.incoming_material_items WHERE id=$1 FOR UPDATE',[itemId]);
     if(!ir.rowCount)throw Object.assign(new Error('Позиция сырья не найдена'),{status:404});
-    const item=ir.rows[0], available=Number(item.admitted_quantity)-Number(item.allocated_quantity)-Number(item.consumed_quantity);
+    const item=ir.rows[0], available=Number(item.admitted_quantity)-Number(item.allocated_quantity);
     if(qty>available)throw Object.assign(new Error('Недостаточно допущенного остатка сырья'),{status:409});
     const cycle=await client.query("SELECT id FROM mic2.production_cycles WHERE id=$1 AND cycle_status='active' FOR UPDATE",[cycleId]);
     if(!cycle.rowCount)throw Object.assign(new Error('Активное производственное задание не найдено'),{status:404});
