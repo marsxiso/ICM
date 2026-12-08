@@ -6316,3 +6316,32 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     top:50%!important;
   }
 }
+
+/* Pixel alignment pass: keep settings on the left icon rail and reduce the
+   sidebar handle footprint without changing its hit target excessively. */
+@media(min-width:901px){
+  html body #root .layout > aside.side > button.settingsNav.settingsIconOnly{
+    left:8px!important;
+    bottom:20px!important;
+    width:40px!important;
+    min-width:40px!important;
+    max-width:40px!important;
+    height:40px!important;
+    flex-basis:40px!important;
+  }
+  html body #root .layout > aside.side.collapsed > button.settingsNav.settingsIconOnly{
+    left:8px!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    width:28px!important;
+    min-width:28px!important;
+    height:40px!important;
+    min-height:40px!important;
+    border-radius:0 9px 9px 0!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    width:16px!important;
+    height:16px!important;
+    stroke-width:2.6!important;
+  }
+}
