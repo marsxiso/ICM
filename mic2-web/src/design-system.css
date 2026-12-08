@@ -1189,3 +1189,12 @@ main .isolatorSectionHead>.status{
   border-radius: var(--mic-radius) !important;
   box-shadow: var(--mic-shadow) !important;
 }
+
+
+/* Match the space between the two OTK metric cards to the page background. */
+.qcOpsDashboard > .metrics.qcOpsSummaryMetrics {
+  background: var(--mic-bg) !important;
+  background-color: var(--mic-bg) !important;
+  background-image: none !important;
+  padding: 0 !important;
+}
