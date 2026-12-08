@@ -6801,21 +6801,24 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 }
 
 
-/* QC calendar: large plain month navigation arrows */
-.calendarMonthNav{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+/* QC calendar: large plain month navigation arrows, optically centered */
+.calendarToolbar{align-items:center!important}
+.calendarToolbar>strong{display:flex!important;align-items:center!important;align-self:stretch!important;line-height:1.2!important}
+.calendarToolbarRight{display:flex!important;align-items:center!important;align-self:stretch!important;justify-content:flex-end!important;gap:8px!important;flex:0 0 auto!important;min-width:0!important}
+.calendarMonthNav{display:flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;gap:12px!important;height:100%!important;flex:0 0 auto!important}
 .calendarMonthNav .calendarArrow{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;
-  padding:0 5px!important;margin:0!important;
+  width:34px!important;min-width:34px!important;height:48px!important;min-height:48px!important;
+  padding:0!important;margin:0!important;position:relative!important;top:-2px!important;
   border:0!important;border-radius:0!important;background:transparent!important;
   box-shadow:none!important;color:var(--mic-text)!important;
-  font-size:44px!important;font-weight:300!important;line-height:1!important;cursor:pointer!important;
+  font-size:48px!important;font-weight:300!important;line-height:1!important;cursor:pointer!important;
 }
-.calendarToolbarRight{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;min-width:0}
 @media(max-width:600px){
  .calendarTop{margin-bottom:0!important}
- .calendarToolbar{margin-top:8px!important}
- .calendarToolbarRight{gap:6px!important}
- .calendarMonthNav{gap:10px!important}
- .calendarMonthNav .calendarArrow{font-size:46px!important;padding:0 4px!important}
+ .calendarToolbar{margin-top:8px!important;min-height:64px!important;align-items:center!important}
+ .calendarToolbar>strong{align-items:center!important}
+ .calendarToolbarRight{align-items:center!important;gap:6px!important}
+ .calendarMonthNav{align-items:center!important;justify-content:center!important;gap:10px!important}
+ .calendarMonthNav .calendarArrow{width:36px!important;min-width:36px!important;height:52px!important;min-height:52px!important;font-size:52px!important;top:-2px!important}
 }
