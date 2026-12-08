@@ -5474,3 +5474,36 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 @media (max-width:900px){
   .layout > .side > .settingsIconOnly{margin-top:12px!important;}
 }
+
+/* Schedule actions stay in the same toolbar row as month/week controls. */
+.calendarToolbar{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  flex-wrap:nowrap!important;
+}
+.calendarToolbarRight{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+}
+.calendarCreateButton{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  min-height:34px!important;
+  margin:0!important;
+  padding:7px 13px!important;
+  white-space:nowrap!important;
+}
+@media(max-width:600px){
+  .calendarToolbar{gap:7px!important;padding:9px 10px!important;}
+  .calendarToolbarRight{gap:5px!important;}
+  .calendarCreateButton{min-height:34px!important;padding:6px 8px!important;font-size:10px!important;}
+  .calendarViews button{padding:6px 8px!important;}
+}
