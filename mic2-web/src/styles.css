@@ -6740,3 +6740,27 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 /* Attendance modal: keep the select and cancel action visually unfilled */
 .attendanceModal .formField select{background:transparent}
 .attendanceModal .modalFoot .secondary{background:transparent}
+
+
+/* Attendance modal: center it in the viewport and keep form controls visually light */
+@media(max-width:900px){
+  .attendanceModalShade{
+    align-items:center!important;
+    justify-items:center!important;
+    padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important;
+  }
+  .attendanceModal{
+    align-self:center!important;
+    max-height:88dvh!important;
+    border-radius:18px!important;
+  }
+}
+.attendanceModal .formField select,
+.attendanceModal .formField input,
+.attendanceModal .formField textarea{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.attendanceModal .modalFoot .secondary{
+  background:transparent!important;
+}
