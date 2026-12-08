@@ -5663,3 +5663,80 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 @media(max-width:900px){
   .layout > .side > .sidebarCollapseToggle{display:none!important;}
 }
+
+/* Final alignment for the compact sidebar: logo and settings share one center line. */
+@media(min-width:901px){
+  .layout > .side.collapsed{
+    width:76px!important;
+    min-width:76px!important;
+    padding:25px 9px 20px!important;
+    align-items:center!important;
+  }
+  .layout > .side.collapsed .sideTop{
+    display:flex!important;
+    width:100%!important;
+    min-height:48px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0 0 34px!important;
+    padding:0!important;
+  }
+  .layout > .side.collapsed .sideTop > .brand{
+    display:flex!important;
+    position:static!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    transform:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+  .layout > .side.collapsed .sideTop > .brand > .brandLogo{
+    display:block!important;
+    width:40px!important;
+    min-width:40px!important;
+    height:40px!important;
+    flex:0 0 40px!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+  .layout > .side.collapsed .settingsNav{
+    align-self:center!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .layout > .side.collapsed > .sidebarCollapseToggle{
+    right:-15px!important;
+    width:30px!important;
+    height:44px!important;
+    border-radius:0 9px 9px 0!important;
+  }
+  .layout > .side.collapsed > .sidebarCollapseToggle svg{
+    transform:rotate(180deg)!important;
+  }
+  .layout > .side:not(.collapsed) > .sidebarCollapseToggle svg{
+    transform:none!important;
+  }
+}
+.layout > .side > .sidebarCollapseToggle{
+  right:-15px!important;
+  width:30px!important;
+  height:44px!important;
+  border-radius:0 9px 9px 0!important;
+  border-left:1px solid #38516d!important;
+}
+.layout > .side > .sidebarCollapseToggle svg{
+  width:18px!important;
+  height:18px!important;
+  margin:0!important;
+  flex:0 0 18px!important;
+  transform:none!important;
+  transition:transform .18s ease!important;
+}
+@media(max-width:900px){
+  .layout > .side.collapsed .sideTop > .brand{display:flex!important;}
+}
