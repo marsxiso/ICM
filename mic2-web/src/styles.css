@@ -6001,3 +6001,64 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
       box-shadow .2s ease!important;
   }
 }
+
+/* Keep each navigation icon anchored to the same horizontal rail in both
+   sidebar states. Only labels and available sidebar width may change. */
+@media(min-width:901px){
+  .layout > .side:not(.collapsed) .nav{
+    position:relative!important;
+    width:100%!important;
+    padding-left:34px!important;
+    padding-right:10px!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+  }
+  .layout > .side:not(.collapsed) .nav > .navIcon{
+    position:absolute!important;
+    left:10px!important;
+    top:50%!important;
+    right:auto!important;
+    margin:0!important;
+    transform:translateY(-50%)!important;
+    flex:0 0 19px!important;
+    width:19px!important;
+    height:19px!important;
+  }
+  .layout > .side:not(.collapsed) .nav > .navLabel{
+    display:block!important;
+    margin:0!important;
+    text-align:left!important;
+  }
+  .layout > .side.collapsed .nav{
+    position:relative!important;
+    width:52px!important;
+    min-width:52px!important;
+    max-width:52px!important;
+    flex:0 0 46px!important;
+    margin:3px 0!important;
+    padding:0!important;
+    align-self:center!important;
+    justify-content:center!important;
+  }
+  .layout > .side.collapsed .nav > .navIcon{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    right:auto!important;
+    margin:0!important;
+    transform:translate(-50%,-50%)!important;
+    width:19px!important;
+    height:19px!important;
+    flex:0 0 19px!important;
+  }
+  .layout > .side.collapsed .nav > .navLabel,
+  .layout > .side.collapsed .nav > .navBadge{
+    display:none!important;
+  }
+  .layout > .side .nav{
+    transition:background .16s ease,color .16s ease,border-color .16s ease!important;
+  }
+  .layout > .side .nav > .navIcon{
+    transition:none!important;
+  }
+}
