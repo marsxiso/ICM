@@ -264,7 +264,7 @@ function RoleOverview({metrics,ops,notifications,onNavigate,onRefresh,busy}){
  const eventLabel=x=>({qc:'Контроль качества',defects:'Дефекты',production:'Производство',shift:'Смена'}[x.category]||'Событие');
  const openQueue=()=>onNavigate('qc');
  return <div className="qcOpsDashboard">
-  <div className="metrics qcOpsSummaryMetrics">
+  <div className="qcOpsSummaryMetrics">
    <Metric title="Ящиков в ОТК" value={boxCount.toLocaleString('ru-RU')} onClick={openQueue}/>
    <Metric title="Проверено сегодня, деталей" value={checkedToday.toLocaleString('ru-RU')} onClick={()=>onNavigate('qc-history')}/>
   </div>
