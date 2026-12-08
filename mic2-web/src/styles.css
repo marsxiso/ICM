@@ -6801,14 +6801,21 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 }
 
 
-/* QC calendar: compact month header navigation */
-.calendarMonthNav{display:flex;align-items:center;gap:5px;flex:0 0 auto}
-.calendarMonthNav .calendarNavButton{display:grid;place-items:center;width:34px;min-width:34px;height:34px;min-height:34px;padding:0;font-size:19px;line-height:1}
+/* QC calendar: large plain month navigation arrows */
+.calendarMonthNav{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.calendarMonthNav .calendarArrow{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;
+  padding:0 5px!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;color:var(--mic-text)!important;
+  font-size:44px!important;font-weight:300!important;line-height:1!important;cursor:pointer!important;
+}
 .calendarToolbarRight{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:0 0 auto;min-width:0}
 @media(max-width:600px){
  .calendarTop{margin-bottom:0!important}
  .calendarToolbar{margin-top:8px!important}
  .calendarToolbarRight{gap:6px!important}
- .calendarMonthNav{gap:4px!important}
- .calendarMonthNav .calendarNavButton{width:32px;min-width:32px;height:32px;min-height:32px}
+ .calendarMonthNav{gap:10px!important}
+ .calendarMonthNav .calendarArrow{font-size:46px!important;padding:0 4px!important}
 }
