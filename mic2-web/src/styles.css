@@ -6594,3 +6594,22 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     min-height:58px!important;
   }
 }
+
+
+/* Center and slightly enlarge the section titles in mobile Settings. */
+@media(max-width:900px){
+  html body #root .layout > main .settingsPage .settingsCardHead{
+    justify-content:center!important;
+    text-align:center!important;
+  }
+  html body #root .layout > main .settingsPage .settingsCardHead > div{
+    width:100%!important;
+    text-align:center!important;
+  }
+  html body #root .layout > main .settingsPage .settingsCardHead h3{
+    width:100%!important;
+    text-align:center!important;
+    font-size:18px!important;
+    line-height:1.35!important;
+  }
+}
