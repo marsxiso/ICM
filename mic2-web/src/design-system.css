@@ -1199,3 +1199,25 @@ main .isolatorSectionHead>.status{
   background-image: none !important;
   padding: 0 !important;
 }
+
+
+/* Force the two OTK summary metrics into one horizontal row on mobile. */
+@media (max-width: 600px) {
+  .layout > main .qcOpsDashboard > div.metrics.qcOpsSummaryMetrics {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    grid-template-rows: minmax(96px, auto) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  .layout > main .qcOpsDashboard > div.metrics.qcOpsSummaryMetrics > .metric {
+    grid-column: auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 96px !important;
+    height: auto !important;
+  }
+}
