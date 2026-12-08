@@ -6212,3 +6212,107 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     align-self:center!important;
   }
 }
+
+/* Final desktop sidebar geometry: enough room for full labels and a true
+   bottom-left settings shortcut in both expanded and compact modes. */
+@media(min-width:901px){
+  html body #root .layout{
+    grid-template-columns:280px minmax(0,1fr)!important;
+  }
+  html body #root .layout.sidebarCollapsed{
+    grid-template-columns:68px minmax(0,1fr)!important;
+  }
+  html body #root .layout > aside.side,
+  html body #root .layout > aside.side.collapsed{
+    box-sizing:border-box!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    position:sticky!important;
+    top:0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    overflow:visible!important;
+    padding-top:24px!important;
+    padding-bottom:84px!important;
+  }
+  html body #root .layout > aside.side:not(.collapsed){
+    width:280px!important;
+    min-width:280px!important;
+    max-width:280px!important;
+    padding-left:13px!important;
+    padding-right:13px!important;
+  }
+  html body #root .layout > aside.side.collapsed{
+    width:68px!important;
+    min-width:68px!important;
+    max-width:68px!important;
+    padding-left:8px!important;
+    padding-right:8px!important;
+  }
+  html body #root .layout > aside.side > .sideTop{
+    flex:0 0 auto!important;
+    width:100%!important;
+  }
+  html body #root .layout > aside.side > button.nav{
+    flex:0 0 42px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:3px 0!important;
+    box-sizing:border-box!important;
+  }
+  html body #root .layout > aside.side:not(.collapsed) > button.nav{
+    padding-left:36px!important;
+    padding-right:8px!important;
+    justify-content:flex-start!important;
+  }
+  html body #root .layout > aside.side:not(.collapsed) > button.nav > .navLabel{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    width:auto!important;
+    max-width:none!important;
+    overflow:visible!important;
+    white-space:nowrap!important;
+    text-overflow:clip!important;
+    font-size:12px!important;
+    letter-spacing:-.01em!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+  html body #root .layout > aside.side.collapsed > button.nav{
+    width:46px!important;
+    min-width:46px!important;
+    max-width:46px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+    padding:0!important;
+  }
+  html body #root .layout > aside.side > button.settingsNav.settingsIconOnly{
+    position:absolute!important;
+    left:13px!important;
+    bottom:22px!important;
+    right:auto!important;
+    top:auto!important;
+    align-self:flex-start!important;
+    margin:0!important;
+    width:44px!important;
+    min-width:44px!important;
+    max-width:44px!important;
+    height:44px!important;
+    flex:0 0 44px!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body #root .layout > aside.side.collapsed > button.settingsNav.settingsIconOnly{
+    left:12px!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    left:calc(100% - 1px)!important;
+    right:auto!important;
+    top:50%!important;
+  }
+}
