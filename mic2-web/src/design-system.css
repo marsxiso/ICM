@@ -1144,3 +1144,26 @@ main .isolatorSectionHead>.status{
   align-self:flex-start!important;
   margin:0!important;
 }
+
+
+/* Defect isolator: keep each quantity badge on the right of its section title. */
+main .isolatorSectionHead{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  width:100%!important;
+}
+main .isolatorSectionHead>div{
+  flex:1 1 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  text-align:left!important;
+}
+main .isolatorSectionHead>.status{
+  flex:0 0 auto!important;
+  align-self:center!important;
+  margin-left:auto!important;
+  white-space:nowrap!important;
+}
