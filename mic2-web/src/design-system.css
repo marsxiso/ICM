@@ -1171,9 +1171,10 @@ main .isolatorSectionHead>.status{
 
 /* OTK summary metrics: isolated two-column layout, independent from generic .metrics rules. */
 .qcOpsDashboard > .qcOpsSummaryMetrics {
+  grid-column: 1 / -1 !important;
   display: grid !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  grid-auto-flow: column !important;
+  grid-auto-flow: row !important;
   align-items: stretch !important;
   gap: 10px !important;
   width: 100% !important;
