@@ -1214,3 +1214,18 @@ html body #root .layout > main .qcOpsDashboard > .metrics.qcOpsSummaryMetrics > 
   background: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* Target the actual second Metric article directly inside the dashboard metrics grid. */
+.qcOpsSummaryMetrics > article.metric:nth-child(2) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.qcOpsSummaryMetrics > article.metric:nth-child(2)::before,
+.qcOpsSummaryMetrics > article.metric:nth-child(2)::after {
+  display: none !important;
+  content: none !important;
+}
