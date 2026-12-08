@@ -6735,3 +6735,8 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   left:21px!important;
   background:#fff!important;
 }
+
+
+/* Attendance modal: keep the select and cancel action visually unfilled */
+.attendanceModal .formField select{background:transparent}
+.attendanceModal .modalFoot .secondary{background:transparent}
