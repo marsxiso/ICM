@@ -5921,3 +5921,48 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     margin-left:-1px!important;
   }
 }
+
+/* The desktop sidebar clips overflow in an earlier rule; explicitly allow the
+   collapse handle to protrude into the content area and keep it above the page. */
+@media(min-width:901px){
+  html body #root .layout > aside.side{
+    overflow:visible!important;
+    overflow-x:visible!important;
+    overflow-y:visible!important;
+    position:sticky!important;
+    z-index:120!important;
+  }
+  html body #root .layout > aside.side > .sidebarCollapseToggle{
+    display:flex!important;
+    position:absolute!important;
+    top:50%!important;
+    left:calc(100% - 1px)!important;
+    right:auto!important;
+    width:34px!important;
+    min-width:34px!important;
+    height:48px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    transform:translateY(-50%)!important;
+    background:#203650!important;
+    color:#d9ecff!important;
+    border:1px solid #6d9dcc!important;
+    border-left:0!important;
+    border-radius:0 10px 10px 0!important;
+    box-shadow:4px 2px 12px rgba(0,0,0,.32)!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    z-index:9999!important;
+  }
+  html body #root .layout > aside.side > .sidebarCollapseToggle svg{
+    display:block!important;
+    width:20px!important;
+    height:20px!important;
+    stroke:#e5f2ff!important;
+    stroke-width:2.5!important;
+    opacity:1!important;
+  }
+}
