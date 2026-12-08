@@ -5313,7 +5313,7 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   }
   .calendarAgendaEmpty {
     padding:12px !important;
-    border:1px dashed var(--mic-border-strong);
+    border:1px solid var(--mic-border-strong);
     border-radius:10px;
     color:var(--mic-muted);
     font-size:11px;
@@ -5341,7 +5341,7 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     text-align:center !important;
     color:#aab8ca !important;
     background:linear-gradient(145deg,rgba(28,41,58,.78),rgba(19,29,43,.78)) !important;
-    border:1px dashed rgba(167,190,218,.23) !important;
+    border:1px solid rgba(167,190,218,.23) !important;
     border-radius:14px !important;
     font-size:11px !important;
     line-height:1.5 !important;
