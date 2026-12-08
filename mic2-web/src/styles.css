@@ -7012,3 +7012,5 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .qcOpsSectionHeadButton{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;padding:0!important;border:0!important;background:transparent!important;color:inherit!important;text-align:left!important;cursor:pointer!important;font:inherit!important}
 .qcOpsOpenHint{flex:0 0 auto!important;color:var(--mic-muted)!important;font-size:11px!important}
 .qcOpsSectionHeadButton:hover .qcOpsOpenHint{color:var(--mic-text)!important}
+.qcOpsMiniStats>span{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;min-width:0!important}
+.qcOpsMiniStats>span>span{width:100%!important;text-align:center!important}
