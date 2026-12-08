@@ -1202,3 +1202,45 @@ main .isolatorSectionHead>.status{
     grid-auto-flow: column !important;
   }
 }
+
+
+/* Mobile OTK dashboard: centered metric content and vertically stacked main sections. */
+@media (max-width: 900px) {
+  .layout > main .qcOpsDashboard {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .layout > main .qcOpsDashboard > .qcOpsSection:nth-child(2),
+  .layout > main .qcOpsDashboard > .qcOpsSection:nth-child(3),
+  .layout > main .qcOpsDashboard > .qcOpsTwoCol,
+  .layout > main .qcOpsDashboard > .qcOpsSection:last-child {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics > .metric {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 6px !important;
+  }
+  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics > .metric > strong {
+    order: 1 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics > .metric > small {
+    order: 2 !important;
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+}
