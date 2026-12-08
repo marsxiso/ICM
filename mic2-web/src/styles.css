@@ -6791,15 +6791,6 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 }
 
 
-/* Attendance dialog: do not dim or blur the page behind the dialog */
-.modalShade.attendanceModalShade{
-  background:transparent!important;
-  background-color:transparent!important;
-  -webkit-backdrop-filter:none!important;
-  backdrop-filter:none!important;
-}
-
-
 /* Attendance dialog: remove the separate dark strips behind sticky header/actions */
 .attendanceModal .modalHead,
 .attendanceModal .modalActions,
