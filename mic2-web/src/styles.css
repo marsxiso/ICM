@@ -5447,19 +5447,7 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   }
 }
 
-/* Sidebar navigation: settings stay at the bottom with a proper gear icon. */
-@media (min-width:901px){
-  .layout > .side .settingsDivider{margin-top:auto!important;}
+/* Navigation is permanently expanded now that the collapse control is removed. */
+@media (max-width:900px){
+  .layout > .side:not(.menuOpen) .nav{display:flex!important;}
 }
-.settingsNav .settingsIcon{
-  display:block!important;
-  flex:0 0 18px;
-  width:18px;
-  height:18px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.7;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.settingsNav{gap:13px!important;}
