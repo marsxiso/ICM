@@ -1096,3 +1096,33 @@ main .tableWrap > .empty{
   }
   .layout.sidebarCollapsed > .side .nav > span { display: none !important; }
 }
+
+
+/* Incoming materials: keep the refresh action inside narrow mobile viewports. */
+@media(max-width:600px){
+  main .incomingMaterials>.section:first-child{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    align-items:start!important;
+    gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  main .incomingMaterials>.section:first-child>div:first-child,
+  main .incomingMaterials>.section:first-child>.tableActions{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+  }
+  main .incomingMaterials>.section:first-child>.tableActions{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  main .incomingMaterials>.section:first-child>.tableActions>button{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    white-space:normal!important;
+  }
+}
