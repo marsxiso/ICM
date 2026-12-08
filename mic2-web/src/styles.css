@@ -6764,3 +6764,28 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .attendanceModal .modalFoot .secondary{
   background:transparent!important;
 }
+
+
+/* Attendance dialog: hard override of the generic mobile bottom-sheet layout */
+.modalShade.attendanceModalShade{
+  position:fixed!important;inset:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:100dvh!important;overflow-y:auto!important;
+  padding:12px!important;
+}
+.modalShade.attendanceModalShade>.modalCard.attendanceModal{
+  position:relative!important;inset:auto!important;
+  flex:0 1 560px!important;width:min(560px,100%)!important;
+  max-width:560px!important;max-height:calc(100dvh - 24px)!important;
+  margin:auto!important;align-self:center!important;
+  overflow-y:auto!important;border-radius:18px!important;
+  transform:none!important;
+}
+.attendanceModal .formField select,
+.attendanceModal .formField input,
+.attendanceModal .formField textarea,
+.attendanceModal .modalFoot .secondary{
+  background:transparent!important;background-color:transparent!important;
+  box-shadow:none!important;
+}
