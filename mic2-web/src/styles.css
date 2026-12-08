@@ -6970,3 +6970,10 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     padding:20px 22px 18px!important;
   }
 }
+
+/* Center numeric values in the OTK mini-stat cards. */
+.qcOpsMiniStats b{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+}
