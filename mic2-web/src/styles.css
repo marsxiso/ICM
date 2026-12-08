@@ -6868,3 +6868,15 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     line-height:1.15!important;
   }
 }
+
+
+/* Match the QC attendance card height to the neighboring scheduled-shift cards */
+@media(max-width:600px){
+  .calendarAgendaContent .calendarAgendaEvent.qcShift{
+    min-height:52px!important;
+    box-sizing:border-box!important;
+    align-content:center!important;
+    padding-top:7px!important;
+    padding-bottom:7px!important;
+  }
+}
