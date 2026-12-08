@@ -5569,3 +5569,97 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   opacity:1!important;
   visibility:visible!important;
 }
+
+/* Sidebar width toggle: attached to the sidebar edge, desktop only. */
+@media (min-width:901px){
+  .layout.sidebarCollapsed{
+    grid-template-columns:76px minmax(0,1fr)!important;
+  }
+  .layout > .side{
+    position:sticky!important;
+    top:0!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  .layout > .side.collapsed{
+    width:76px!important;
+    padding-left:9px!important;
+    padding-right:9px!important;
+    align-items:stretch!important;
+  }
+  .layout > .side.collapsed .brand{
+    justify-content:center!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  .layout > .side.collapsed .sideTop{
+    justify-content:center!important;
+  }
+  .layout > .side.collapsed .sideActions{
+    display:none!important;
+  }
+  .layout > .side.collapsed .nav{
+    justify-content:center!important;
+    gap:0!important;
+    padding-left:8px!important;
+    padding-right:8px!important;
+  }
+  .layout > .side.collapsed .navLabel,
+  .layout > .side.collapsed .navBadge{
+    display:none!important;
+  }
+  .layout > .side.collapsed .nav i{
+    width:22px!important;
+    margin:0!important;
+  }
+  .layout > .side.collapsed .settingsNav{
+    align-self:center!important;
+  }
+}
+.layout > .side > .sidebarCollapseToggle{
+  position:absolute!important;
+  z-index:100!important;
+  top:50%!important;
+  right:-14px!important;
+  transform:translateY(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:28px!important;
+  height:42px!important;
+  min-width:28px!important;
+  padding:0!important;
+  border:1px solid #38516d!important;
+  border-radius:0 10px 10px 0!important;
+  background:#1b2b40!important;
+  color:#a9cfff!important;
+  box-shadow:4px 3px 12px rgba(0,0,0,.24)!important;
+  cursor:pointer!important;
+}
+.layout > .side > .sidebarCollapseToggle:hover{
+  background:#263e5a!important;
+  color:#e3f1ff!important;
+  border-color:#6ca9e9!important;
+}
+.layout > .side > .sidebarCollapseToggle svg{
+  display:block!important;
+  width:18px!important;
+  height:18px!important;
+  fill:none!important;
+  stroke:currentColor!important;
+  stroke-width:2!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.layout > .side > button.settingsNav.settingsIconOnly > svg.settingsGearSvg{
+  width:23px!important;
+  height:23px!important;
+  fill:none!important;
+  stroke:#9fcaff!important;
+  stroke-width:1.7!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+@media(max-width:900px){
+  .layout > .side > .sidebarCollapseToggle{display:none!important;}
+}
