@@ -5418,3 +5418,6 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 .incomingMaterials .modalFoot{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;padding-top:14px;border-top:1px solid var(--line,#2c4148)}
 .incomingMaterials .tableWrap{min-width:0}
 @media(max-width:650px){.incomingMaterials .formGrid{grid-template-columns:1fr}.incomingMaterialItem{padding:13px}.incomingDocs>div{align-items:flex-start;flex-direction:column}.incomingMaterials .modalCard{max-height:92vh;overflow:auto}}
+
+/* Sidebar: remove placeholder text glyphs; keep navigation clean and label-led. */
+.nav i{display:none!important}
