@@ -6406,3 +6406,156 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     align-self:center!important;
   }
 }
+
+
+/* Mobile navigation and dashboard overflow repair. */
+.mobileMenuToggle{display:none!important}
+@media(max-width:900px){
+  html body #root .layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow-x:hidden!important;
+  }
+  html body #root .layout > aside.side:not(.menuOpen){
+    position:relative!important;
+    inset:auto!important;
+    display:flex!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:68px!important;
+    min-height:68px!important;
+    max-height:68px!important;
+    padding:8px 14px!important;
+    overflow:visible!important;
+    grid-row:1!important;
+  }
+  html body #root .layout > aside.side:not(.menuOpen) > .sideTop{
+    display:flex!important;
+    flex:1 1 auto!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    height:100%!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  html body #root .layout > aside.side .sideActions{
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    gap:10px!important;
+    margin-left:auto!important;
+  }
+  html body #root .layout > aside.side:not(.menuOpen) > button.nav,
+  html body #root .layout > aside.side:not(.menuOpen) > button.settingsNav{
+    display:none!important;
+  }
+  html body #root .layout > aside.side .mobileMenuToggle{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 42px!important;
+    width:42px!important;
+    min-width:42px!important;
+    height:42px!important;
+    padding:0!important;
+    border:1px solid rgba(145,170,201,.24)!important;
+    border-radius:12px!important;
+    background:#1b2a3c!important;
+    color:#d5e5f7!important;
+  }
+  html body #root .layout > aside.side .mobileMenuToggle svg{
+    display:block!important;
+    width:21px!important;
+    height:21px!important;
+    fill:none!important;
+    stroke:currentColor!important;
+    stroke-width:2!important;
+    stroke-linecap:round!important;
+    stroke-linejoin:round!important;
+  }
+  html body #root .layout > aside.side.menuOpen{
+    position:fixed!important;
+    inset:0 0 auto 0!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    width:100vw!important;
+    max-width:100vw!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:82dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:10px 14px 18px!important;
+    z-index:2000!important;
+  }
+  html body #root .layout > aside.side.menuOpen > .sideTop{
+    display:flex!important;
+    flex:0 0 52px!important;
+    width:100%!important;
+    min-height:52px!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+  }
+  html body #root .layout > aside.side.menuOpen > button.nav{
+    display:flex!important;
+    flex:0 0 44px!important;
+    width:100%!important;
+    min-height:44px!important;
+    margin:3px 0!important;
+    padding:0 12px!important;
+    align-items:center!important;
+    gap:12px!important;
+    white-space:nowrap!important;
+  }
+  html body #root .layout > aside.side.menuOpen > button.settingsNav{
+    display:flex!important;
+    position:static!important;
+    align-self:flex-start!important;
+    margin:10px 0 0!important;
+  }
+  html body #root .layout > main{
+    grid-row:2!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100vw!important;
+    overflow-x:hidden!important;
+    padding:14px 12px calc(24px + env(safe-area-inset-bottom))!important;
+  }
+  html body #root .layout > main *{min-width:0}
+  html body #root .layout > main .metrics,
+  html body #root .layout > main .tiles,
+  html body #root .layout > main .settingsGrid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;
+    min-width:0!important;
+    gap:12px!important;
+  }
+  html body #root .layout > main .metric,
+  html body #root .layout > main .tile{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body #root .layout > main .pageHeader,
+  html body #root .layout > main .section{
+    min-width:0!important;
+    max-width:100%!important;
+    flex-wrap:wrap!important;
+  }
+  html body #root .layout > main .pageHeader h1{
+    overflow-wrap:anywhere!important;
+  }
+}
