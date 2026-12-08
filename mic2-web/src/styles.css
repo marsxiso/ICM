@@ -5966,3 +5966,38 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     opacity:1!important;
   }
 }
+
+/* Refined desktop navigation width and smooth expand/collapse motion. */
+@media(min-width:901px){
+  .layout{
+    grid-template-columns:230px minmax(0,1fr)!important;
+    transition:grid-template-columns .34s cubic-bezier(.22,.75,.25,1)!important;
+  }
+  .layout.sidebarCollapsed{
+    grid-template-columns:68px minmax(0,1fr)!important;
+  }
+  .layout > .side{
+    width:230px!important;
+    padding-left:13px!important;
+    padding-right:13px!important;
+    transition:width .34s cubic-bezier(.22,.75,.25,1),
+      padding .34s cubic-bezier(.22,.75,.25,1),
+      background-color .2s ease!important;
+  }
+  .layout > .side.collapsed{
+    width:68px!important;
+    min-width:68px!important;
+    padding-left:8px!important;
+    padding-right:8px!important;
+  }
+  .layout > .side .brand,
+  .layout > .side .nav,
+  .layout > .side .settingsNav{
+    transition:padding .28s ease, margin .28s ease,
+      background-color .2s ease, border-radius .2s ease!important;
+  }
+  .layout > .side .sidebarCollapseToggle{
+    transition:background-color .2s ease, border-color .2s ease,
+      box-shadow .2s ease!important;
+  }
+}
