@@ -5545,3 +5545,27 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   background:rgba(38,145,226,.24)!important;
   border-color:rgba(104,184,255,.55)!important;
 }
+
+/* Dedicated SVG class: do not inherit the decorative square-card .settingsIcon styles. */
+.layout > .side > button.settingsNav.settingsIconOnly > svg.settingsGearSvg{
+  display:block!important;
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  min-height:24px!important;
+  flex:0 0 24px!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  fill:none!important;
+  stroke:#9fcaff!important;
+  stroke-width:1.65!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  color:#9fcaff!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
