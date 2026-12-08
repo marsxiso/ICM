@@ -5805,3 +5805,49 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     align-self:center!important;
   }
 }
+
+/* Settings panel: remove repeated page title and keep device actions on one row. */
+.settingsIntro h2{
+  font-size:18px!important;
+  font-weight:750!important;
+  color:#eaf2ff!important;
+}
+.settingsIntro p{font-size:12px!important;}
+.pushSetupActions{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  width:100%!important;
+}
+.pushSetupActions > button{
+  margin:0!important;
+  flex:0 1 auto!important;
+  white-space:nowrap!important;
+}
+.pushSetup{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  gap:10px!important;
+}
+.pushSetup > p,.pushSetup > small{margin:0!important;}
+@media(max-width:600px){
+  .pushSetupActions{flex-wrap:wrap!important;}
+  .pushSetupActions > button{flex:1 1 190px!important;}
+}
+/* Keep the collapse handle fully visible outside the narrow sidebar edge. */
+.layout.sidebarCollapsed > .side{
+  overflow:visible!important;
+  position:relative!important;
+  z-index:30!important;
+}
+.layout.sidebarCollapsed > .side > .sidebarCollapseToggle{
+  right:-15px!important;
+  left:auto!important;
+  z-index:1000!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
