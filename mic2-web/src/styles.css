@@ -6817,7 +6817,7 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 }
 .calendarMonthNav .calendarArrow:before{
   content:"";position:absolute;left:50%;top:50%;
-  width:12px;height:12px;border:solid var(--mic-text);
+  width:10px;height:10px;border:solid var(--mic-text);
   border-width:0 3px 3px 0;border-radius:1px;
 }
 .calendarMonthNav .calendarArrow:first-child:before{transform:translate(-35%,-50%) rotate(135deg)}
@@ -6829,5 +6829,5 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
  .calendarToolbarRight{align-items:center!important;gap:6px!important}
  .calendarMonthNav{align-items:center!important;justify-content:center!important;gap:12px!important}
  .calendarMonthNav .calendarArrow{width:40px!important;min-width:40px!important;height:48px!important;min-height:48px!important}
- .calendarMonthNav .calendarArrow:before{width:13px;height:13px;border-width:0 3px 3px 0}
+ .calendarMonthNav .calendarArrow:before{width:11px;height:11px;border-width:0 3px 3px 0}
 }
