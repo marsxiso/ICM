@@ -6650,3 +6650,5 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   width:18px;height:18px;border-radius:0;background:transparent;
   color:#fff;font-size:14px;font-weight:800;line-height:1;
 }
+
+.settingsPage .settingsToggle input:before{content:none!important}
