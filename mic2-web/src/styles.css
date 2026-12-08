@@ -5426,3 +5426,23 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 @media (min-width:901px){
   .layout > .side{overflow:hidden!important;overflow-y:hidden!important;overscroll-behavior:none!important;}
 }
+
+/* Final desktop sidebar scrollbar removal (the rail itself never scrolls). */
+@media (min-width:901px){
+  html body #root .layout > aside.side,
+  html body #root .layout > aside.side.menuOpen{
+    height:100vh!important;
+    max-height:100vh!important;
+    overflow:hidden!important;
+    overflow-y:hidden!important;
+    overflow-x:hidden!important;
+    scrollbar-width:none!important;
+    -ms-overflow-style:none!important;
+  }
+  html body #root .layout > aside.side::-webkit-scrollbar,
+  html body #root .layout > aside.side *::-webkit-scrollbar{
+    display:none!important;
+    width:0!important;
+    height:0!important;
+  }
+}
