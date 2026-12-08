@@ -5313,7 +5313,7 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   }
   .calendarAgendaEmpty {
     padding:12px !important;
-    border:1px solid var(--mic-border-strong);
+    border:1px dashed var(--mic-border-strong);
     border-radius:10px;
     color:var(--mic-muted);
     font-size:11px;
@@ -5341,7 +5341,7 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
     text-align:center !important;
     color:#aab8ca !important;
     background:linear-gradient(145deg,rgba(28,41,58,.78),rgba(19,29,43,.78)) !important;
-    border:1px solid rgba(167,190,218,.23) !important;
+    border:1px dashed rgba(167,190,218,.23) !important;
     border-radius:14px !important;
     font-size:11px !important;
     line-height:1.5 !important;
@@ -5473,71 +5473,4 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
 }
 @media (max-width:900px){
   .layout > .side > .settingsIconOnly{margin-top:12px!important;}
-}
-
-/* Render a clearly visible, conventional gear in the fixed bottom settings control. */
-.layout > .side > button.settingsIconOnly > svg.settingsIcon{
-  display:block!important;
-  width:24px!important;
-  height:24px!important;
-  min-width:24px!important;
-  min-height:24px!important;
-  fill:none!important;
-  stroke:#9bc9ff!important;
-  stroke-width:1.7!important;
-  stroke-linecap:round!important;
-  stroke-linejoin:round!important;
-  opacity:1!important;
-  visibility:visible!important;
-  color:#9bc9ff!important;
-}
-.layout > .side > button.settingsIconOnly{
-  background:#1b3550!important;
-  border:1px solid #31577a!important;
-  color:#9bc9ff!important;
-}
-.layout > .side > button.settingsIconOnly:hover,
-.layout > .side > button.settingsIconOnly.selected{
-  background:#25496b!important;
-  border-color:#6ba9e8!important;
-}
-
-/* Keep schedule creation action inside the month/week toolbar; remove the extra row. */
-.calendarToolbarRight{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:flex-end!important;
-  gap:10px!important;
-  flex:0 0 auto!important;
-  min-width:0!important;
-}
-.calendarCreateButton{
-  min-height:34px!important;
-  padding:7px 13px!important;
-  white-space:nowrap!important;
-  font-size:11px!important;
-}
-@media(max-width:600px){
-  .calendarToolbarRight{gap:6px!important;flex-wrap:wrap!important;}
-  .calendarCreateButton{min-height:34px!important;padding:7px 9px!important;font-size:10px!important;}
-  .calendarToolbar{margin:12px 0 0!important;}
-}
-
-/* Notification popover: remove the opaque panel and empty-state solid frame. */
-.notificationPanel{
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
-  backdrop-filter:none!important;
-}
-.notificationPanelHead{
-  background:transparent!important;
-  border:0!important;
-}
-.notificationEmpty{
-  background:transparent!important;
-  border:0!important;
-  outline:0!important;
-  box-shadow:none!important;
-  border-radius:0!important;
 }
