@@ -1,23 +1,24 @@
 {
   "name": "defect-ai-backend",
   "version": "1.0.0",
-  "main": "server.js",
+  "main": "mic2-server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js"
+    "start": "node mic2-migrate.js && node mic2-server.js",
+    "dev": "node mic2-migrate.js && nodemon mic2-server.js",
+    "migrate": "node mic2-migrate.js"
   },
   "engines": {
     "node": "18.x"
   },
   "dependencies": {
-    "axios": "^1.13.6",
     "bcrypt": "^5.1.0",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
     "express": "^4.21.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1",
-    "pg": "^8.11.5"
+    "pg": "^8.11.5",
+    "web-push": "^3.6.7"
   },
   "devDependencies": {
     "nodemon": "^3.1.7"
