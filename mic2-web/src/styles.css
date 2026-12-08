@@ -5851,3 +5851,57 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   visibility:visible!important;
   pointer-events:auto!important;
 }
+
+/* Final compact-sidebar alignment: icon centers stay fixed while labels collapse. */
+@media(min-width:901px){
+  .layout > .side.collapsed .nav{
+    position:relative!important;
+    box-sizing:border-box!important;
+    width:48px!important;
+    min-width:48px!important;
+    max-width:48px!important;
+    flex:0 0 46px!important;
+    padding:0!important;
+    margin:3px auto!important;
+    justify-content:center!important;
+    align-items:center!important;
+    overflow:visible!important;
+  }
+  .layout > .side.collapsed .nav > .navIcon{
+    position:absolute!important;
+    left:50%!important;
+    top:50%!important;
+    transform:translate(-50%,-50%)!important;
+    width:21px!important;
+    height:21px!important;
+    min-width:21px!important;
+    flex:0 0 21px!important;
+    margin:0!important;
+  }
+  .layout > .side.collapsed .nav > .navLabel,
+  .layout > .side.collapsed .nav > .navBadge{display:none!important;}
+  .layout > .side.collapsed > .sidebarCollapseToggle{
+    right:-22px!important;
+    left:auto!important;
+  }
+}
+/* A quieter, darker settings shortcut that matches the sidebar surface. */
+.layout > .side > button.settingsNav.settingsIconOnly{
+  background:#142235!important;
+  border:1px solid #293d55!important;
+  color:#8da9c7!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.22)!important;
+}
+.layout > .side > button.settingsNav.settingsIconOnly > svg.settingsGearSvg{
+  stroke:#8da9c7!important;
+}
+.layout > .side > button.settingsNav.settingsIconOnly:hover,
+.layout > .side > button.settingsNav.settingsIconOnly.selected{
+  background:#1a2c42!important;
+  border-color:#3a5878!important;
+  color:#b5cbe2!important;
+}
+.layout > .side > button.settingsNav.settingsIconOnly:hover > svg.settingsGearSvg,
+.layout > .side > button.settingsNav.settingsIconOnly.selected > svg.settingsGearSvg{
+  stroke:#b5cbe2!important;
+}
