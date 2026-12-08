@@ -6891,8 +6891,8 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     justify-content:center!important;
     align-items:stretch!important;
     box-sizing:border-box!important;
-    height:52px!important;
-    min-height:52px!important;
+    height:60px!important;
+    min-height:60px!important;
     padding:6px 78px 6px 9px!important;
     gap:2px!important;
   }
