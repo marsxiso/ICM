@@ -1167,3 +1167,13 @@ main .isolatorSectionHead>.status{
   margin-left:auto!important;
   white-space:nowrap!important;
 }
+
+
+/* Dashboard: remove the fill behind the second summary metric. */
+main .qcOpsSummaryMetrics>.metric:nth-child(2){
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
