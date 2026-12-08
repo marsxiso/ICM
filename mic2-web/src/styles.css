@@ -5501,3 +5501,24 @@ input:focus,select:focus,textarea:focus,.inlineField:focus {
   background:#25496b!important;
   border-color:#6ba9e8!important;
 }
+
+/* Keep schedule creation action inside the month/week toolbar; remove the extra row. */
+.calendarToolbarRight{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:10px!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+}
+.calendarCreateButton{
+  min-height:34px!important;
+  padding:7px 13px!important;
+  white-space:nowrap!important;
+  font-size:11px!important;
+}
+@media(max-width:600px){
+  .calendarToolbarRight{gap:6px!important;flex-wrap:wrap!important;}
+  .calendarCreateButton{min-height:34px!important;padding:7px 9px!important;font-size:10px!important;}
+  .calendarToolbar{margin:12px 0 0!important;}
+}
