@@ -6831,3 +6831,9 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
  .calendarMonthNav .calendarArrow{width:28px!important;min-width:28px!important;height:34px!important;min-height:34px!important}
  .calendarMonthNav .calendarArrow:before{width:7.7px;height:7.7px;border-width:0 2.1px 2.1px 0}
 }
+
+
+/* QC mobile agenda: keep attendance action on the employee-name row */
+.calendarAgendaEvent .calendarAgendaEventHead{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.calendarAgendaEvent .calendarAgendaEventHead b{grid-column:auto;min-width:0;flex:1}
+.calendarAgendaEvent .calendarAgendaEventHead .attendanceOpen{grid-column:auto;justify-self:end;flex:0 0 auto;margin:0;min-width:82px;min-height:30px;padding:5px 10px!important}
