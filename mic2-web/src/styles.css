@@ -6798,3 +6798,13 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   -webkit-backdrop-filter:none!important;
   backdrop-filter:none!important;
 }
+
+
+/* Attendance dialog: remove the separate dark strips behind sticky header/actions */
+.attendanceModal .modalHead,
+.attendanceModal .modalActions,
+.attendanceModal .modalFoot{
+  background:transparent!important;
+  background-color:transparent!important;
+  box-shadow:none!important;
+}
