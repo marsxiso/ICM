@@ -7054,3 +7054,33 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   border-bottom:1px solid rgba(148,166,190,.16)!important;
   box-shadow:0 8px 14px rgba(0,0,0,.12)!important;
 }
+
+
+/* Incoming receipt form: centered compact dialog, matching other mobile modals. */
+@media(max-width:650px){
+  .incomingMaterialsModal{
+    align-items:center!important;
+    justify-items:center!important;
+    padding:16px!important;
+    background:rgba(3,7,13,.72)!important;
+    -webkit-backdrop-filter:blur(8px)!important;
+    backdrop-filter:blur(8px)!important;
+  }
+  .incomingMaterialsModal .modalCard{
+    width:min(560px, 86vw)!important;
+    max-width:560px!important;
+    max-height:82dvh!important;
+    overflow-y:auto!important;
+    border-radius:18px!important;
+    padding:18px 16px!important;
+    margin:auto!important;
+  }
+  .incomingMaterialsModal .formGrid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  .incomingMaterialsModal .modalHead{
+    top:-18px!important;
+    margin:-18px 0 4px!important;
+  }
+}
