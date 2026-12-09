@@ -7135,3 +7135,21 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   color:var(--app-text,#eaf0f8)!important;
   border:1px solid var(--app-border,#405572)!important;
 }
+
+
+/* Shift calendar mobile agenda: tighten the empty space above each date and improve date legibility */
+@media(max-width:600px){
+  .calendarMobileAgenda .calendarAgendaDay{
+    padding:5px 10px 9px!important;
+    gap:3px!important;
+  }
+  .calendarMobileAgenda .calendarAgendaDate{
+    margin:0!important;
+    padding:0 0 7px!important;
+    min-height:0!important;
+  }
+  .calendarMobileAgenda .calendarAgendaDate b{
+    font-size:14px!important;
+    line-height:1.3!important;
+  }
+}
