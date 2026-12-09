@@ -1245,36 +1245,49 @@ main .isolatorSectionHead>.status{
   }
 }
 
-/* Compact notifications popover: no oversized title header or excess spacing */
+/* Notifications popover: clear title and stronger visual separation */
 .notificationPanel{
-  padding:5px!important;
-  border-radius:14px!important;
+  padding:9px!important;
+  border:1px solid #49617e!important;
+  border-radius:16px!important;
+  background:#172538!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.52),0 0 0 1px rgba(133,180,235,.10)!important;
 }
-.notificationPanelActions{
+.notificationPanelHead{
   display:flex!important;
-  justify-content:flex-end!important;
-  padding:0 4px 3px!important;
-  margin:0!important;
-  border:0!important;
-  background:transparent!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  min-height:38px!important;
+  margin:0 0 7px!important;
+  padding:3px 4px 9px!important;
+  border-bottom:1px solid #3b506b!important;
+  color:#f1f6ff!important;
+  font-size:14px!important;
+  font-weight:750!important;
 }
-.notificationPanelActions button{
-  min-height:24px!important;
-  padding:2px 5px!important;
-  border:0!important;
-  border-radius:6px!important;
-  background:transparent!important;
-  color:var(--mic-muted,#aebbd0)!important;
+.notificationPanelHead button{
+  min-height:27px!important;
+  padding:4px 8px!important;
+  border:1px solid #435b78!important;
+  border-radius:8px!important;
+  background:#22364e!important;
+  color:#d5e5f8!important;
   box-shadow:none!important;
-  font-size:10px!important;
-  font-weight:600!important;
+  font-size:11px!important;
+  font-weight:650!important;
 }
-.notificationPanelActions button:hover{
-  background:var(--mic-accent-soft)!important;
-}
+.notificationPanelHead button:hover{background:#2b4563!important}
 .notificationItem{
-  padding:9px 10px!important;
-  gap:3px!important;
-  border-radius:9px!important;
+  padding:11px 10px!important;
+  gap:4px!important;
+  border:1px solid transparent!important;
+  border-radius:10px!important;
 }
-.notificationItem small{margin-top:1px!important}
+.notificationItem.unread{
+  background:#263c57!important;
+  border-color:#476487!important;
+}
+.notificationItem b{color:#f3f7ff!important;font-size:12px!important}
+.notificationItem span{color:#c3d0e0!important}
+.notificationItem small{margin-top:2px!important;color:#9eafc3!important}
