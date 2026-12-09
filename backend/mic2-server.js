@@ -443,9 +443,17 @@ app.post('/api/production/shifts', authenticate, requirePermission('shift_schedu
   const employeeId=Number(b.employee_id);
   const shiftDate=typeof b.shift_date==='string'?b.shift_date:'';
   const shiftCode=typeof b.shift_code==='string'?b.shift_code.trim():'';
+  const isOvertime=shiftCode==='overtime';
   const allowedRole=req.employee.role_code==='qc_manager'?'qc_controller':'cnc_operator';
-  if(!Number.isSafeInteger(employeeId)||employeeId<1||!/^\d{4}-\d{2}-\d{2}$/.test(shiftDate)||!['day','night'].includes(shiftCode)){
-    return res.status(400).json({ok:false,message:'Укажите сотрудника, дату и дневную или ночную смену'});
+  if(!Number.isSafeInteger(employeeId)||employeeId<1||!/^\d{4}-\d{2}-\d{2}$/.test(shiftDate)||(!['day','night'].includes(shiftCode)&&!(isOvertime&&req.employee.role_code==='production_manager'))){
+    return res.status(400).json({ok:false,message:'Укажите сотрудника, дату и корректный вид смены'});
+  }
+  let startsAt=null,endsAt=null;
+  if(isOvertime){
+    startsAt=new Date(b.starts_at);
+    endsAt=new Date(b.ends_at);
+    if(!b.starts_at||!b.ends_at||Number.isNaN(startsAt.getTime())||Number.isNaN(endsAt.getTime())||endsAt<=startsAt||endsAt-startsAt>24*60*60*1000)
+      return res.status(400).json({ok:false,message:'Для подработки укажите корректное время начала и окончания в пределах 24 часов'});
   }
   try{
     const e=await pool.query("SELECT id,role_code FROM mic2.employees WHERE id=$1 AND role_code IN ('cnc_operator','qc_controller') AND account_status='active' AND terminated_at IS NULL",[employeeId]);
@@ -453,14 +461,51 @@ app.post('/api/production/shifts', authenticate, requirePermission('shift_schedu
     const targetRole=e.rows[0].role_code;
     if(req.employee.role_code==='qc_manager'&&targetRole!=='qc_controller')return res.status(403).json({ok:false,message:'Начальник ОТК может назначать только контролёров ОТК'});
     if(req.employee.role_code==='production_manager'&&targetRole!=='cnc_operator')return res.status(403).json({ok:false,message:'Начальник производства может назначать только операторов ЧПУ'});
-    if(targetRole==='qc_controller'&&shiftCode!=='day')return res.status(400).json({ok:false,message:'Для контролёров ОТК предусмотрены только дневные смены'});
+    if(isOvertime){
+      if(targetRole!=='cnc_operator')return res.status(400).json({ok:false,message:'Подработка доступна только операторам ЧПУ'});
+      const regular=await pool.query("SELECT 1 FROM mic2.shift_assignments WHERE employee_id=$1 AND shift_date=$2 AND shift_code IN ('day','night') LIMIT 1",[employeeId,shiftDate]);
+      if(regular.rowCount)return res.status(409).json({ok:false,message:'У выбранного сотрудника на эту дату уже есть плановая смена. Подработку можно добавить только в свободный от смены день.'});
+    }else if(targetRole==='qc_controller'&&shiftCode!=='day')return res.status(400).json({ok:false,message:'Для контролёров ОТК предусмотрены только дневные смены'});
     const r=await pool.query(`
       INSERT INTO mic2.shift_assignments(employee_id,shift_date,shift_code,starts_at,ends_at,assigned_by,notes)
       VALUES($1,$2,$3,$4,$5,$6,$7)
       RETURNING id,employee_id,shift_date,shift_code,starts_at,ends_at,attendance_status,notes
-    `,[employeeId,shiftDate,shiftCode,b.starts_at||null,b.ends_at||null,req.employee.id,b.notes||null]);
+    `,[employeeId,shiftDate,shiftCode,isOvertime?startsAt.toISOString():b.starts_at||null,isOvertime?endsAt.toISOString():b.ends_at||null,req.employee.id,b.notes||null]);
     res.status(201).json({ok:true,shift:r.rows[0]});
   }catch(e){if(e.code==='23505')return res.status(409).json({ok:false,message:'Сотрудник уже назначен на эту смену'});next(e);}
+});
+
+
+app.patch('/api/production/shifts/:id/manager-attendance', authenticate, requireRoles('production_manager'), async(req,res,next)=>{
+ const id=Number(req.params.id),b=req.body||{};
+ const status=typeof b.attendance_status==='string'?b.attendance_status:'';
+ const note=typeof b.attendance_note==='string'?b.attendance_note.trim():'';
+ const start=typeof b.actual_start_time==='string'?b.actual_start_time.trim():'';
+ const end=typeof b.actual_end_time==='string'?b.actual_end_time.trim():'';
+ const absenceReason=typeof b.absence_reason==='string'?b.absence_reason:'';
+ const validTime=v=>/^([01]\\d|2[0-3]):[0-5]\\d$/.test(v);
+ if(!Number.isSafeInteger(id)||id<1||!['present','absent','left_early'].includes(status)||note.length>500)
+  return res.status(400).json({ok:false,message:'Укажите корректный статус смены'});
+ if(status==='present'&&!validTime(start))return res.status(400).json({ok:false,message:'Укажите фактическое время начала смены'});
+ if(status==='left_early'&&(!validTime(end)||!note))return res.status(400).json({ok:false,message:'Укажите время ухода и причину раннего ухода'});
+ if(status==='absent'&&!['sick_leave','vacation'].includes(absenceReason))return res.status(400).json({ok:false,message:'Укажите причину отмены: больничный или отпуск'});
+ const storedNote=status==='absent'?(absenceReason==='sick_leave'?'Больничный':'Отпуск')+(note?': '+note:''):note||null;
+ try{
+  const r=await pool.query(`
+   UPDATE mic2.shift_assignments s
+   SET attendance_status=$2,
+       attendance_note=$3,
+       actual_start_time=CASE WHEN $2='present' THEN $4::time WHEN $2='absent' THEN NULL ELSE s.actual_start_time END,
+       actual_end_time=CASE WHEN $2='left_early' THEN $5::time WHEN $2 IN ('present','absent') THEN NULL ELSE s.actual_end_time END,
+       attendance_adjusted_by=$6,
+       attendance_adjusted_at=now()
+   FROM mic2.employees e
+   WHERE s.id=$1 AND s.employee_id=e.id AND e.role_code='cnc_operator'
+   RETURNING s.id,s.employee_id,s.shift_date,s.attendance_status,s.attendance_note,s.actual_start_time,s.actual_end_time,s.attendance_adjusted_at
+  `,[id,status,storedNote,start||null,end||null,req.employee.id]);
+  if(!r.rowCount)return res.status(404).json({ok:false,message:'Смена оператора ЧПУ не найдена'});
+  res.json({ok:true,shift:r.rows[0]});
+ }catch(e){next(e);}
 });
 
 
