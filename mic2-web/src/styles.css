@@ -7104,3 +7104,34 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .overtimeModalCard .modalHead{
   padding:0 0 12px!important;
 }
+
+
+/* Calendar management and overtime dialogs: remove decorative fills behind text and buttons */
+.dayManagementModal .modalHead,
+.dayManagementModal .modalHead h2,
+.dayManagementModal .dayDetailRow,
+.dayManagementModal .dayDetailRow>div,
+.dayManagementModal .modalFoot,
+.overtimeModalCard .modalHead,
+.overtimeModalCard .modalHead h2,
+.overtimeModalCard .modalFoot{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.dayManagementModal .dayDetailRow{
+  border-color:var(--mic-border-soft,#405572)!important;
+}
+.dayManagementModal button,
+.overtimeModalCard button{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.dayManagementModal button.primary,
+.overtimeModalCard button.primary{
+  color:var(--app-text,#eaf0f8)!important;
+  border:1px solid var(--app-border,#405572)!important;
+}
