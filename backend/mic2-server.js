@@ -1066,7 +1066,7 @@ app.get('/api/admin/backup/export', authenticate, requireRoles('administrator'),
     const tables = [];
     for (const item of tableResult.rows) {
       const columnsResult = await client.query(
-        'SELECT column_name, data_type, udt_name, is_nullable, is_identity, is_generated, ordinal_position FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2 ORDER BY ordinal_position',
+        'SELECT column_name, data_type, udt_name, is_nullable, is_identity, is_generated, column_default, ordinal_position FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2 ORDER BY ordinal_position',
         [item.table_schema, item.table_name]
       );
       const rowsResult = await client.query('SELECT * FROM ' + qualifiedTable(item.table_schema, item.table_name));
@@ -1131,10 +1131,10 @@ app.post('/api/admin/backup/restore', authenticate, requireRoles('administrator'
           return res.status(400).json({ok:false,message:'Архив содержит некорректную структуру таблиц.'});
         }
         const actual = await client.query(
-          'SELECT column_name,data_type,udt_name,is_nullable,is_identity,is_generated,ordinal_position FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2 ORDER BY ordinal_position',
+          'SELECT column_name,data_type,udt_name,is_nullable,is_identity,is_generated,column_default,ordinal_position FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2 ORDER BY ordinal_position',
           [table.schema,table.name]
         );
-        const normalize = rows=>rows.map(c=>[c.column_name,c.data_type,c.udt_name,c.is_nullable,c.is_identity,c.is_generated,Number(c.ordinal_position)]);
+        const normalize = rows=>rows.map(c=>[c.column_name,c.data_type,c.udt_name,c.is_nullable,c.is_identity,c.is_generated,c.column_default,Number(c.ordinal_position)]);
         if (JSON.stringify(normalize(actual.rows))!==JSON.stringify(normalize(table.columns))) {
           await client.query('ROLLBACK');
           return res.status(409).json({ok:false,message:'Столбцы таблицы '+table.schema+'.'+table.name+' отличаются от резервной копии. Восстановление отменено.'});
@@ -1201,6 +1201,7 @@ app.post('/api/admin/backup/restore', authenticate, requireRoles('administrator'
           const values=insertColumns.map(column=>{
             const value=row[column.column_name];
             if (value && typeof value==='object' && value.type==='Buffer' && Array.isArray(value.data)) return Buffer.from(value.data);
+            if (value !== null && value !== undefined && (column.data_type==='json' || column.data_type==='jsonb') && typeof value==='object') return JSON.stringify(value);
             return value===undefined?null:value;
           });
           const columnSql=insertColumns.map(column=>quoteIdent(column.column_name)).join(',');
@@ -4458,7 +4459,7 @@ process.on('SIGINT', () => shutdown('SIGINT'));
       }
       for (const key of keys) {
         const [schema,name]=key.split('.');
-        for (const column of byKey.get(key).columns.filter(item=>item.is_identity==='YES')) {
+        for (const column of byKey.get(key).columns.filter(item=>item.is_identity==='YES' || String(item.column_default||'').startsWith('nextval('))) {
           const seq=await client.query('SELECT pg_get_serial_sequence($1,$2) AS sequence',[schema+'.'+name,column.column_name]);
           if (seq.rows[0]?.sequence) {
             const max=await client.query('SELECT MAX('+quoteIdent(column.column_name)+') AS max_value FROM '+qualifiedTable(schema,name));
