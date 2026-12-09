@@ -7181,3 +7181,37 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   font-weight:600;
   line-height:1.4;
 }
+
+/* CNC operator: remove decorative fills behind the start-bin heading and action buttons */
+.cycleModalCard .modalHead,
+.cycleModalCard .modalHead h2,
+.cycleModalCard .modalActions{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.cycleModalCard .modalHead{
+  padding:0 0 12px!important;
+}
+.cycleModalCard .modalHead h2{
+  border:0!important;
+}
+.cycleModalCard .modalActions{
+  position:static!important;
+  padding:12px 0 0!important;
+  border-top:1px solid var(--mic-border-soft,#405572)!important;
+}
+.cycleModalCard .modalActions button,
+.cycleModalCard .modalActions .primary,
+.cycleModalCard .modalActions .secondary{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  color:var(--mic-text,#eaf0f8)!important;
+  border:1px solid var(--mic-border,#405572)!important;
+}
+.cycleModalCard .modalActions button:hover{
+  background:rgba(120,155,195,.08)!important;
+}
