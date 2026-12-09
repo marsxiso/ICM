@@ -7155,12 +7155,12 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 }
 
 
-/* Mobile shift calendar: move the date label slightly lower within each day card */
+/* Mobile shift calendar: equal visual spacing above and below the date label */
 @media(max-width:600px){
   .calendarMobileAgenda .calendarAgendaDay{
-    padding-top:17px!important;
+    padding:9px 10px 9px!important;
   }
   .calendarMobileAgenda .calendarAgendaDate{
-    padding-top:4px!important;
+    padding:0 0 7px!important;
   }
 }
