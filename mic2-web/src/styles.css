@@ -4266,7 +4266,7 @@ b,strong,th,.nav,.primary,.secondary,.smallButton{
  .calendarToolbar strong{font-size:14px;min-width:0}
  .calendarViews{display:flex!important;flex-shrink:0}
  .calendarViews button{padding:7px 9px;font-size:11px}
- .calendarGrid{display:none!important}
+ .calendarGrid:has(+ .calendarMobileAgenda){display:none!important}
  .calendarMobileAgenda{display:grid;gap:9px;margin:0 0 20px}
  .calendarAgendaDay{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:11px 12px;background:#17262e;border:1px solid #30464d;border-radius:11px;min-width:0}
  .calendarAgendaDay.today{border-color:#768ea5;background:#1b3034}
