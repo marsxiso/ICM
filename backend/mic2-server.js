@@ -274,7 +274,7 @@ async function sendEmployeePush(employeeId,payload){
 }
 async function createRoleNotification(db, roles, eventKey, category, title, message, targetPage='overview') {
  const created=await db.query(
-  "INSERT INTO mic2.notifications(recipient_employee_id,event_key,category,title,message,target_page) SELECT e.id,$3,$4,$5,$6,$7 FROM mic2.employees e JOIN mic2.notification_preferences p ON p.employee_id=e.id WHERE e.role_code=ANY($1::text[]) AND e.account_status='active' AND e.terminated_at IS NULL AND p.push_enabled AND CASE $4 WHEN 'qc' THEN p.qc_enabled WHEN 'defects' THEN p.defects_enabled WHEN 'production' THEN p.production_enabled WHEN 'shift' THEN p.shift_enabled ELSE TRUE END ON CONFLICT(recipient_employee_id,event_key) DO NOTHING RETURNING recipient_employee_id",
+  "INSERT INTO mic2.notifications(recipient_employee_id,event_key,category,title,message,target_page) SELECT e.id,$2,$3,$4,$5,$6 FROM mic2.employees e JOIN mic2.notification_preferences p ON p.employee_id=e.id WHERE e.role_code=ANY($1::text[]) AND e.account_status='active' AND e.terminated_at IS NULL AND p.push_enabled AND CASE $3 WHEN 'qc' THEN p.qc_enabled WHEN 'defects' THEN p.defects_enabled WHEN 'production' THEN p.production_enabled WHEN 'shift' THEN p.shift_enabled ELSE TRUE END ON CONFLICT(recipient_employee_id,event_key) DO NOTHING RETURNING recipient_employee_id",
   [roles,eventKey,category,title,message,targetPage]
  );
  for(const row of created.rows)sendEmployeePush(row.recipient_employee_id,{title,body:message,url:'/?page='+encodeURIComponent(targetPage),tag:eventKey}).catch(e=>console.error('MIC push error:',e.message));
