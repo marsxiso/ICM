@@ -7032,3 +7032,9 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
  .incomingMaterialsModal .modalCard{width:100%!important;max-width:none!important;max-height:92dvh!important;overflow-y:auto!important;border-radius:18px 18px 0 0!important;padding:18px 16px calc(16px + env(safe-area-inset-bottom))!important;}
  .incomingMaterialsModal .formGrid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;}
 }
+
+
+/* Keep the incoming-material dialog header visually continuous with the card. */
+.incomingMaterialsModal .modalHead{
+  background:transparent!important;
+}
