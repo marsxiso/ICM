@@ -7153,3 +7153,14 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     line-height:1.3!important;
   }
 }
+
+
+/* Mobile shift calendar: move the date label slightly lower within each day card */
+@media(max-width:600px){
+  .calendarMobileAgenda .calendarAgendaDay{
+    padding-top:13px!important;
+  }
+  .calendarMobileAgenda .calendarAgendaDate{
+    padding-top:2px!important;
+  }
+}
