@@ -1244,3 +1244,37 @@ main .isolatorSectionHead>.status{
     text-align: center !important;
   }
 }
+
+/* Compact notifications popover: no oversized title header or excess spacing */
+.notificationPanel{
+  padding:5px!important;
+  border-radius:14px!important;
+}
+.notificationPanelActions{
+  display:flex!important;
+  justify-content:flex-end!important;
+  padding:0 4px 3px!important;
+  margin:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+.notificationPanelActions button{
+  min-height:24px!important;
+  padding:2px 5px!important;
+  border:0!important;
+  border-radius:6px!important;
+  background:transparent!important;
+  color:var(--mic-muted,#aebbd0)!important;
+  box-shadow:none!important;
+  font-size:10px!important;
+  font-weight:600!important;
+}
+.notificationPanelActions button:hover{
+  background:var(--mic-accent-soft)!important;
+}
+.notificationItem{
+  padding:9px 10px!important;
+  gap:3px!important;
+  border-radius:9px!important;
+}
+.notificationItem small{margin-top:1px!important}
