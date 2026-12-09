@@ -4270,7 +4270,7 @@ b,strong,th,.nav,.primary,.secondary,.smallButton{
  .calendarMobileAgenda{display:grid;gap:9px;margin:0 0 20px}
  .calendarAgendaDay{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;padding:11px 12px;background:#17262e;border:1px solid #30464d;border-radius:11px;min-width:0}
  .calendarAgendaDay.today{border-color:#768ea5;background:#1b3034}
- .calendarAgendaDate{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:7px;border-bottom:1px solid #30464d;min-width:0}
+ .calendarAgendaDate{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 7px;border:0;border-bottom:1px solid #30464d;background:transparent;color:inherit;width:100%;min-width:0;text-align:left;font:inherit;cursor:pointer}
  .calendarAgendaDate b{font-size:13px;font-weight:700;color:#e4e8eb;text-transform:capitalize}
  .calendarAgendaDate span{font-size:11px;color:#91a8ad;white-space:nowrap}
  .calendarAgendaContent{display:grid;gap:7px;min-width:0}
