@@ -483,7 +483,7 @@ app.patch('/api/production/shifts/:id/manager-attendance', authenticate, require
  const start=typeof b.actual_start_time==='string'?b.actual_start_time.trim():'';
  const end=typeof b.actual_end_time==='string'?b.actual_end_time.trim():'';
  const absenceReason=typeof b.absence_reason==='string'?b.absence_reason:'';
- const validTime=v=>/^([01]\\d|2[0-3]):[0-5]\\d$/.test(v);
+ const validTime=v=>/^([01]\d|2[0-3]):[0-5]\d$/.test(v);
  if(!Number.isSafeInteger(id)||id<1||!['present','absent','left_early'].includes(status)||note.length>500)
   return res.status(400).json({ok:false,message:'Укажите корректный статус смены'});
  if(status==='present'&&!validTime(start))return res.status(400).json({ok:false,message:'Укажите фактическое время начала смены'});
