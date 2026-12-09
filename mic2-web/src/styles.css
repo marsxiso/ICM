@@ -7164,3 +7164,20 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     padding:0 0 7px!important;
   }
 }
+
+
+.todayShiftNotice{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 16px;
+  padding:12px 14px;
+  border:1px solid rgba(213,164,94,.42);
+  border-left:3px solid #d5a45e;
+  border-radius:10px;
+  background:rgba(213,164,94,.09);
+  color:var(--mic-text,#e8edf5);
+  font-size:14px;
+  font-weight:600;
+  line-height:1.4;
+}
