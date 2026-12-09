@@ -7038,3 +7038,14 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .incomingMaterialsModal .modalHead{
   background:transparent!important;
 }
+
+
+/* Incoming receipt modal: keep its sticky title above fields without overlap. */
+.incomingMaterialsModal .modalHead{
+  position:sticky!important;
+  top:0!important;
+  z-index:5!important;
+  background:#192a32!important;
+  margin:0 0 12px!important;
+  padding:8px 0 12px!important;
+}
