@@ -1082,7 +1082,7 @@ app.post('/api/admin/backup/restore',authenticate,requireRoles('administrator'),
    let archive;try{archive=JSON.parse(zlib.gunzipSync(req.body,{maxOutputLength:250*1024*1024}).toString('utf8'));}catch{return res.status(400).json({ok:false,message:'Не удалось прочитать архив. Проверьте файл резервной копии.'});}
    if(archive?.format!==MIC_BACKUP_FORMAT||!Array.isArray(archive.tables)||!archive.tables.length)return res.status(400).json({ok:false,message:'Формат файла не является резервной копией MIC.'});
    await client.query('BEGIN');
-   const current=await client.query('SELECT table_schema,table_name FROM information_schema.tables WHERE table_type=$1 AND table_schema IN ($2,$3) ORDER BY table_schema,table_name',['BASE TABLE','mic2','public']);
+   const current=await client.query('SELECT table_schema,table_name FROM information_schema.tables WHERE table_type=$1 AND table_schema=$2 ORDER BY table_schema,table_name',['BASE TABLE','mic2']);
    const currentKeys=current.rows.map(x=>x.table_schema+'.'+x.table_name).sort(),backupKeys=archive.tables.map(x=>x.schema+'.'+x.name).sort();
    if(new Set(backupKeys).size!==backupKeys.length||JSON.stringify(currentKeys)!==JSON.stringify(backupKeys)){await client.query('ROLLBACK');return res.status(409).json({ok:false,message:'Структура базы не совпадает с резервной копией. Примените к новой базе ту же версию MIC, на которой создавалась копия.'});}
    const byKey=new Map(archive.tables.map(t=>[t.schema+'.'+t.name,t]));
