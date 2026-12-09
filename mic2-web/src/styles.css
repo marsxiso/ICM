@@ -7014,3 +7014,21 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .qcOpsSectionHeadButton:hover .qcOpsOpenHint{color:var(--mic-text)!important}
 .qcOpsMiniStats>span{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;min-width:0!important}
 .qcOpsMiniStats>span>span{width:100%!important;text-align:center!important}
+
+
+/* Incoming-material dialogs are portaled to body, so their form layout must
+   not depend on the page-level .incomingMaterials wrapper. */
+.incomingMaterialsModal .modalCard{display:grid!important;gap:12px!important;align-content:start!important;}
+.incomingMaterialsModal .formGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;}
+.incomingMaterialsModal .formGrid>label,
+.incomingMaterialsModal .modalCard>label{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:6px!important;min-width:0!important;color:var(--muted,#a4b8be)!important;font-size:12px!important;line-height:1.35!important;}
+.incomingMaterialsModal .formGrid input,
+.incomingMaterialsModal .formGrid select,
+.incomingMaterialsModal .modalCard>label input,
+.incomingMaterialsModal .modalCard>label select,
+.incomingMaterialsModal .modalCard>label textarea{display:block!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;}
+@media(max-width:650px){
+ .incomingMaterialsModal{align-items:end!important;padding:0!important;}
+ .incomingMaterialsModal .modalCard{width:100%!important;max-width:none!important;max-height:92dvh!important;overflow-y:auto!important;border-radius:18px 18px 0 0!important;padding:18px 16px calc(16px + env(safe-area-inset-bottom))!important;}
+ .incomingMaterialsModal .formGrid{grid-template-columns:minmax(0,1fr)!important;gap:10px!important;}
+}
