@@ -1230,7 +1230,7 @@ app.post('/api/cycles/start-own', authenticate, requirePermission('cycles:own:st
  const cy=await c.query('INSERT INTO mic2.production_cycles(bin_id,cycle_no,product_id,card_id,installation_no,started_by,responsible_employee_id,product_code_snapshot,product_name_snapshot) VALUES($1,$2,$3,$4,$5,$6,$6,$7,$8) RETURNING *',[binId,n.rows[0].n,productId,card.rows[0].id,installationNo,operatorId,p.rows[0].product_code,p.rows[0].product_name]);
  await c.query("UPDATE mic2.plastic_bins SET bin_status='occupied' WHERE id=$1",[binId]);
  await c.query('INSERT INTO mic2.cycle_operator_periods(cycle_id,operator_id,approved_by) VALUES($1,$2,$3)',[cy.rows[0].id,operatorId,operatorId]);
- await createRoleNotification(c,['qc_controller','qc_manager'],'cycle-started:'+cy.rows[0].id,'qc','Новый ящик ожидает контроля',`Ящик №${binId}: запущено изделие ${p.rows[0].product_name}, установка ${installationNo}.`,'qc');
+ await createRoleNotification(c,['qc_controller','qc_manager'],'cycle-started:'+cy.rows[0].id,'qc','Новый ящик ожидает контроля',`Ящик №${binId}: запущено изделие ${p.rows[0].product_name}, установка ${installationNo}.`,'qc-fly');
  await c.query('COMMIT');res.status(201).json({ok:true,cycle:cy.rows[0]});
  }catch(e){console.error('MIC start-own cycle failed:',{message:e.message,code:e.code,detail:e.detail,constraint:e.constraint});await c.query('ROLLBACK').catch(()=>{});res.status(e.status||500).json({ok:false,message:e.status?e.message:(e.code==='23505'?'У контейнера уже есть активный цикл':'Не удалось взять контейнер в работу')});}finally{c.release();}
 });
