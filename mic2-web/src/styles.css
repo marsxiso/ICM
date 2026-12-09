@@ -7091,3 +7091,16 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .overtimeModalCard .formField:last-of-type input{
   background:transparent!important;
 }
+
+
+/* В модальном окне подработки заголовок без отдельной тёмной плашки */
+.overtimeModalCard .modalHead,
+.overtimeModalCard .modalHead h2{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.overtimeModalCard .modalHead{
+  padding:0 0 12px!important;
+}
