@@ -7040,12 +7040,17 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 }
 
 
-/* Incoming receipt modal: keep its sticky title above fields without overlap. */
+/* Incoming receipt modal: sticky header blends into the graphite dialog surface. */
 .incomingMaterialsModal .modalHead{
   position:sticky!important;
-  top:0!important;
-  z-index:5!important;
-  background:#192a32!important;
-  margin:0 0 12px!important;
-  padding:8px 0 12px!important;
+  top:-18px!important;
+  z-index:20!important;
+  display:flex!important;
+  align-items:center!important;
+  min-height:54px!important;
+  margin:-18px 0 4px!important;
+  padding:12px 0!important;
+  background:#1b2635!important;
+  border-bottom:1px solid rgba(148,166,190,.16)!important;
+  box-shadow:0 8px 14px rgba(0,0,0,.12)!important;
 }
