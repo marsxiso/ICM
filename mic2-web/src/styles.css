@@ -7084,3 +7084,10 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     margin:-18px 0 4px!important;
   }
 }
+
+
+/* Подработка: селектор оператора и поле примечания без заливки */
+.overtimeModalCard .formField:first-of-type select,
+.overtimeModalCard .formField:last-of-type input{
+  background:transparent!important;
+}
