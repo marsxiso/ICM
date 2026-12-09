@@ -444,7 +444,6 @@ app.post('/api/production/shifts', authenticate, requirePermission('shift_schedu
   const shiftDate=typeof b.shift_date==='string'?b.shift_date:'';
   const shiftCode=typeof b.shift_code==='string'?b.shift_code.trim():'';
   const isOvertime=shiftCode==='overtime';
-  const allowedRole=req.employee.role_code==='qc_manager'?'qc_controller':'cnc_operator';
   if(!Number.isSafeInteger(employeeId)||employeeId<1||!/^\d{4}-\d{2}-\d{2}$/.test(shiftDate)||(!['day','night'].includes(shiftCode)&&!(isOvertime&&req.employee.role_code==='production_manager'))){
     return res.status(400).json({ok:false,message:'Укажите сотрудника, дату и корректный вид смены'});
   }
