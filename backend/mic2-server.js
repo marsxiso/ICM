@@ -1188,7 +1188,7 @@ app.post('/api/cycles/start-own', authenticate, requirePermission('cycles:own:st
  await c.query('INSERT INTO mic2.cycle_operator_periods(cycle_id,operator_id,approved_by) VALUES($1,$2,$3)',[cy.rows[0].id,operatorId,operatorId]);
  await createRoleNotification(c,['qc_controller','qc_manager'],'cycle-started:'+cy.rows[0].id,'qc','Новый ящик ожидает контроля',`Ящик №${binId}: запущено изделие ${p.rows[0].product_name}, установка ${installationNo}.`,'qc');
  await c.query('COMMIT');res.status(201).json({ok:true,cycle:cy.rows[0]});
- }catch(e){await c.query('ROLLBACK').catch(()=>{});res.status(e.status||500).json({ok:false,message:e.status?e.message:(e.code==='23505'?'У контейнера уже есть активный цикл':'Не удалось взять контейнер в работу')});}finally{c.release();}
+ }catch(e){console.error('MIC start-own cycle failed:',{message:e.message,code:e.code,detail:e.detail,constraint:e.constraint});await c.query('ROLLBACK').catch(()=>{});res.status(e.status||500).json({ok:false,message:e.status?e.message:(e.code==='23505'?'У контейнера уже есть активный цикл':'Не удалось взять контейнер в работу')});}finally{c.release();}
 });
 
 app.get('/api/bins', authenticate, requirePermission('bins:read'), async (_req,res,next)=>{
