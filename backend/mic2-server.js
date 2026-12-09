@@ -1103,7 +1103,7 @@ app.post('/api/admin/backup/restore',authenticate,requireRoles('administrator'),
    for(const key of ordered){
     const table=byKey.get(key),[schema,name]=key.split('.'),tableSql=qualifiedTable(schema,name),insertColumns=table.columns.filter(c=>c.is_generated!=='ALWAYS'),self=selfLinks.get(key);
     for(const original of table.rows){
-     const row={...original},saved={};for(const fk of self)if(row[fk.column_name]!==null&&row[fk.column_name]!==undefined){saved[fk.column_name]=row[fk.column_name];row[fk.column_name]=null;}
+     const row={...original},saved={},nullableSelfColumns=new Set(table.columns.filter(c=>c.is_nullable==='YES').map(c=>c.column_name));for(const fk of self)if(nullableSelfColumns.has(fk.column_name)&&row[fk.column_name]!==null&&row[fk.column_name]!==undefined){saved[fk.column_name]=row[fk.column_name];row[fk.column_name]=null;}
      const values=insertColumns.map(column=>{const value=row[column.column_name];if(value&&typeof value==='object'&&value.type==='Buffer'&&Array.isArray(value.data))return Buffer.from(value.data);if(value!==null&&value!==undefined&&(column.data_type==='json'||column.data_type==='jsonb')&&typeof value==='object')return JSON.stringify(value);return value===undefined?null:value;});
      const cols=insertColumns.map(c=>quoteIdent(c.column_name)).join(','),params=values.map((_,i)=>'$'+(i+1)).join(','),override=insertColumns.some(c=>c.is_identity==='YES')?' OVERRIDING SYSTEM VALUE':'';
      if(insertColumns.length)await client.query('INSERT INTO '+tableSql+' ('+cols+')'+override+' VALUES ('+params+')',values);else await client.query('INSERT INTO '+tableSql+' DEFAULT VALUES');
