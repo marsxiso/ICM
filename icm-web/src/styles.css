@@ -7931,3 +7931,64 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     overflow:visible!important;
   }
 }
+
+
+/* Apply the remaining approved screenshot corrections. */
+@media (min-width:901px){
+  /* In compact mode keep the full-size logo; hide Settings from the top row. */
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop > button.settingsNav{
+    display:none!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop{
+    justify-content:center!important;
+    border-bottom:0!important;
+    margin-bottom:18px!important;
+    padding:0!important;
+    min-height:54px!important;
+    height:54px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop .brand{
+    display:flex!important;
+    flex:0 0 40px!important;
+    width:40px!important;
+    height:40px!important;
+    margin:0 auto!important;
+    justify-content:center!important;
+    align-items:center!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop .brandLogo{
+    display:block!important;
+    width:40px!important;
+    height:40px!important;
+    min-width:40px!important;
+    min-height:40px!important;
+    flex:0 0 40px!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+}
+.settingsPage .pushSetup{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+.settingsPage .pushMasterToggle{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  gap:16px!important;
+}
+.settingsPage .pushMasterToggle > span{
+  flex:1 1 auto!important;
+  min-width:0!important;
+}
+.settingsPage .pushMasterToggle > input{
+  flex:0 0 auto!important;
+  margin-left:auto!important;
+}
