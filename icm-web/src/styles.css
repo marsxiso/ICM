@@ -8083,3 +8083,91 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     border-radius:0 8px 8px 0!important;
   }
 }
+
+
+/* Desktop: keep the navigation rail fixed while only the content pane scrolls.
+   The collapse control is placed wholly inside the rail, flush with its right edge. */
+@media (min-width:901px){
+  html, body, body #root{
+    height:100%!important;
+    min-height:100%!important;
+    overflow:hidden!important;
+  }
+  html body #root .layout{
+    display:grid!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    max-height:100vh!important;
+    max-height:100dvh!important;
+    overflow:hidden!important;
+    align-items:stretch!important;
+  }
+  html body #root .layout > aside.side,
+  html body #root .layout > aside.side.collapsed{
+    position:relative!important;
+    top:auto!important;
+    align-self:stretch!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    max-height:100vh!important;
+    max-height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    box-sizing:border-box!important;
+  }
+  html body #root .layout > main{
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:0!important;
+    max-height:100vh!important;
+    max-height:100dvh!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  /* The entire tab, not just its chevron, sits to the left of the sidebar edge. */
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    position:absolute!important;
+    top:50%!important;
+    right:0!important;
+    left:auto!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    display:flex!important;
+    width:24px!important;
+    min-width:24px!important;
+    max-width:24px!important;
+    height:38px!important;
+    min-height:38px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    border:1px solid #6b91b7!important;
+    border-right:0!important;
+    border-radius:8px 0 0 8px!important;
+    background:#1b2b40!important;
+    color:#e3f1ff!important;
+    z-index:100000!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    display:block!important;
+    width:16px!important;
+    height:16px!important;
+    flex:0 0 16px!important;
+    margin:0!important;
+    stroke:currentColor!important;
+    stroke-width:2.5!important;
+    fill:none!important;
+  }
+}
