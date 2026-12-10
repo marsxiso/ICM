@@ -8645,3 +8645,12 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     padding-right: 54px !important;
   }
 }
+
+
+/* Match the expanded-sidebar workspace gutter to the 44px gutter visible
+   beside the collapsed icon rail. Keep this independent of viewport width. */
+@media (min-width: 901px) {
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion {
+    padding-left: 44px !important;
+  }
+}
