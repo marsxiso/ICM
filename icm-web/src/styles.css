@@ -8224,3 +8224,57 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     fill:none!important;
   }
 }
+
+
+/* Ensure the sidebar itself is above the page stacking layer, so its handle
+   cannot disappear behind the main content. Keep the whole handle inside the rail. */
+@media (min-width:901px){
+  html body #root .layout > aside.side{
+    z-index:20000!important;
+    overflow:visible!important;
+  }
+  html body #root .layout > main{
+    position:relative!important;
+    z-index:0!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    position:absolute!important;
+    top:50%!important;
+    left:auto!important;
+    right:0!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    z-index:20001!important;
+    width:24px!important;
+    min-width:24px!important;
+    max-width:24px!important;
+    height:40px!important;
+    min-height:40px!important;
+    max-height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    border:1px solid #6b91b7!important;
+    border-right:0!important;
+    border-radius:8px 0 0 8px!important;
+    background:#1b2b40!important;
+    color:#e3f1ff!important;
+    box-shadow:0 2px 8px rgba(0,0,0,.3)!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    width:16px!important;
+    height:16px!important;
+    flex:0 0 16px!important;
+    stroke:currentColor!important;
+    stroke-width:2.5!important;
+    fill:none!important;
+  }
+}
