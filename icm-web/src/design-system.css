@@ -1358,3 +1358,17 @@ main .isolatorSectionHead>.status{
     display: none !important;
   }
 }
+
+
+/* Final small alignment refinements requested: center the collapsed logo
+   in the rail and bring menu labels slightly closer to their icons. */
+@media (min-width: 901px) {
+  .layout:not(.menuOpen).sidebarCollapsed > .side > .sideTop > .brand {
+    left: 50% !important;
+    top: 7px !important;
+    transform: translateX(-50%) !important;
+  }
+  .layout > .side .nav:not(.settingsNav) {
+    column-gap: 8px !important;
+  }
+}
