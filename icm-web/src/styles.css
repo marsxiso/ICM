@@ -8563,7 +8563,7 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
    Keep the notification bell in the page header (top-right), never below the title. */
 @media (min-width: 901px) {
   html body #root .layout > main {
-    padding-left: clamp(24px, 2.5vw, 42px) !important;
+    padding-left: clamp(24px, 2.5vw, 50px) !important;
     padding-right: clamp(24px, 2.5vw, 42px) !important;
   }
   html body #root .layout > main .settingsPage {
