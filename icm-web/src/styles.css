@@ -8409,3 +8409,47 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     transform:none!important;
   }
 }
+
+
+/* Stable desktop handle: pin to the actual sidebar column widths.
+   230px expanded / 68px collapsed; fixed positioning avoids parent clipping. */
+@media (min-width:901px){
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    position:fixed!important;
+    top:50vh!important;
+    left:230px!important;
+    right:auto!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    width:30px!important;
+    min-width:30px!important;
+    max-width:30px!important;
+    height:44px!important;
+    min-height:44px!important;
+    max-height:44px!important;
+    margin:0!important;
+    padding:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    border:1px solid #6b91b7!important;
+    border-left:0!important;
+    border-radius:0 9px 9px 0!important;
+    background:#1b2b40!important;
+    color:#e3f1ff!important;
+    z-index:2147483000!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.sidebarCollapseToggle{
+    left:68px!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    width:18px!important;
+    height:18px!important;
+    flex:0 0 18px!important;
+    margin:0!important;
+  }
+}
