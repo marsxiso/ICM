@@ -8695,3 +8695,24 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     width: calc(100% + 30px) !important;
   }
 }
+
+
+/* The ICM logo now toggles the sidebar; remove native button chrome. */
+html body #root .layout > aside.side > .sideTop > .brandToggle {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  border: 0 !important;
+  outline-offset: 5px !important;
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent;
+}
+html body #root .layout > aside.side > .sideTop > .brandToggle:hover {
+  opacity: .86;
+}
+html body #root .layout > aside.side > .sideTop > .brandToggle:focus-visible {
+  outline: 2px solid #78b9f4 !important;
+  border-radius: 6px !important;
+}
