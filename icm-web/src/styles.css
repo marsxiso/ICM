@@ -7508,3 +7508,86 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     animation:none!important;
   }
 }
+
+
+/* Follow-up correction: preserve the logo and keep the collapse handle visible. */
+@media (min-width:901px){
+  html body #root .layout.sidebarCollapsed{
+    grid-template-columns:82px minmax(0,1fr)!important;
+  }
+  html body #root .layout > aside.side,
+  html body #root .layout.sidebarCollapsed > aside.side{
+    position:sticky!important;
+    top:0!important;
+    align-self:start!important;
+    height:100vh!important;
+    min-height:100vh!important;
+    overflow-x:visible!important;
+    overflow-y:auto!important;
+  }
+  html body #root .layout > aside.side{
+    position:sticky!important;
+  }
+  html body #root .layout > aside.side .sideTop{
+    position:relative!important;
+    min-height:48px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .sideTop{
+    display:flex!important;
+    justify-content:center!important;
+    align-items:center!important;
+    padding:0!important;
+    margin:0 0 22px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .brand{
+    display:flex!important;
+    flex:0 0 40px!important;
+    width:40px!important;
+    height:40px!important;
+    margin:0 auto!important;
+    padding:0!important;
+    justify-content:center!important;
+    align-items:center!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .brandLogo{
+    display:block!important;
+    width:40px!important;
+    height:40px!important;
+    flex:0 0 40px!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .sideActions{
+    display:none!important;
+  }
+  html body #root .layout > aside.side > .sidebarCollapseToggle{
+    position:fixed!important;
+    top:50vh!important;
+    left:calc(82px - 1px)!important;
+    right:auto!important;
+    transform:translateY(-50%)!important;
+    z-index:99999!important;
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    width:28px!important;
+    height:44px!important;
+    min-width:28px!important;
+    background:#1b2b40!important;
+    border:1px solid #6b91b7!important;
+    color:#e3f1ff!important;
+  }
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > .sidebarCollapseToggle{
+    left:249px!important;
+  }
+  html body #root .layout > aside.side > .sidebarCollapseToggle svg{
+    display:block!important;
+    width:18px!important;
+    height:18px!important;
+    stroke:currentColor!important;
+    fill:none!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+}
