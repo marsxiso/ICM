@@ -1670,3 +1670,65 @@ main .isolatorSectionHead>.status{
     margin-right: 0 !important;
   }
 }
+
+
+/* Adaptive workspace: equal gutters in both sidebar states, fluid cards. */
+@media (min-width: 901px) {
+  html body .layout > main.pageMotion {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-inline: clamp(24px, 3vw, 48px) !important;
+  }
+  html body .layout > main.pageMotion > .pageHeader,
+  html body .layout > main.pageMotion > .settingsPage,
+  html body .layout > main.pageMotion > .error,
+  html body .layout > main.pageMotion > .section,
+  html body .layout > main.pageMotion > .metrics,
+  html body .layout > main.pageMotion > .tiles,
+  html body .layout > main.pageMotion > .tableWrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .layout > main.pageMotion > .settingsPage {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  html body .layout > main.pageMotion .settingsGrid {
+    display: grid !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important;
+    gap: clamp(12px, 1.4vw, 20px) !important;
+    align-items: start !important;
+  }
+  html body .layout > main.pageMotion .settingsCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
+@media (max-width: 900px) {
+  html body .layout > main.pageMotion {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-inline: clamp(14px, 3vw, 28px) !important;
+  }
+  html body .layout > main.pageMotion > .settingsPage,
+  html body .layout > main.pageMotion .settingsGrid,
+  html body .layout > main.pageMotion .settingsCard {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html body .layout > main.pageMotion .settingsGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
