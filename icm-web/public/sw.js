@@ -1,5 +1,5 @@
 self.addEventListener('push',event=>{
- let data={title:'MIC',body:'Новое уведомление',url:'/',tag:'mic-notification'};
+ let data={title:'ICM',body:'Новое уведомление',url:'/',tag:'mic-notification'};
  try{if(event.data)data={...data,...event.data.json()};}catch{}
  event.waitUntil(self.registration.showNotification(data.title,{body:data.body,tag:data.tag,data:{url:data.url},renotify:false}));
 });
