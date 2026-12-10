@@ -8682,3 +8682,16 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     width: calc(100% - 31px) !important;
   }
 }
+
+
+/* Collapsed sidebar currently leaves 30px more space than expanded mode.
+   Pull the page header and settings content left by 30px so both states keep
+   the same 40px gutter from the sidebar edge. */
+@media (min-width: 901px) {
+  html body #root .layout.sidebarCollapsed > main.pageMotion > .pageHeader,
+  html body #root .layout.sidebarCollapsed > main.pageMotion > .settingsPage {
+    position: relative !important;
+    left: -30px !important;
+    width: calc(100% + 30px) !important;
+  }
+}
