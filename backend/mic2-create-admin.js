@@ -5,7 +5,7 @@ const { Pool } = require('pg');
 async function main() {
   const login = (process.env.MIC2_ADMIN_LOGIN || '').trim();
   const password = process.env.MIC2_ADMIN_PASSWORD || '';
-  const fullName = (process.env.MIC2_ADMIN_NAME || 'MIC 2.0 Administrator').trim();
+  const fullName = (process.env.MIC2_ADMIN_NAME || 'ICM Administrator').trim();
 
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is required');
   if (!login || password.length < 12) {
@@ -30,7 +30,7 @@ async function main() {
        RETURNING id, login`,
       [fullName, login, passwordHash],
     );
-    process.stdout.write(`Created MIC 2.0 administrator: ${result.rows[0].login} (id ${result.rows[0].id})\n`);
+    process.stdout.write(`Created ICM administrator: ${result.rows[0].login} (id ${result.rows[0].id})\n`);
   } finally {
     await pool.end();
   }
