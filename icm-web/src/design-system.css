@@ -1758,3 +1758,17 @@ main .isolatorSectionHead>.status{
     margin-right: 0 !important;
   }
 }
+
+
+/* Settings page: match the card grid's left outer gutter to its existing right gutter.
+   This also keeps the floating sidebar arrow completely outside the cards. */
+@media (min-width: 901px) {
+  html body #root .layout > main.pageMotion > .settingsPage > .settingsGrid {
+    box-sizing: border-box !important;
+    margin-left: clamp(24px, 2.3vw, 40px) !important;
+    margin-right: 0 !important;
+    width: calc(100% - clamp(24px, 2.3vw, 40px)) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+}
