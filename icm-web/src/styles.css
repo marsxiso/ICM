@@ -7778,3 +7778,105 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     min-width:0!important;
   }
 }
+
+
+/* Stable sidebar header: logo and Settings are fixed together at the top. */
+@media (min-width:901px){
+  html body #root .layout > aside.side,
+  html body #root .layout > aside.side.collapsed{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    position:relative!important;height:100vh!important;min-height:100vh!important;
+    max-height:100vh!important;overflow:visible!important;
+    padding:16px 10px 18px!important;box-sizing:border-box!important;
+  }
+  html body #root .layout > aside.side:not(.collapsed){
+    width:250px!important;min-width:250px!important;max-width:250px!important;
+  }
+  html body #root .layout.sidebarCollapsed{grid-template-columns:72px minmax(0,1fr)!important}
+  html body #root .layout > aside.side.collapsed{
+    width:72px!important;min-width:72px!important;max-width:72px!important;
+  }
+  html body #root .layout > aside.side > .sideTop{
+    display:flex!important;flex:0 0 54px!important;width:100%!important;
+    min-height:54px!important;height:54px!important;align-items:center!important;
+    justify-content:space-between!important;gap:8px!important;
+    margin:0 0 18px!important;padding:0 2px!important;
+    border-bottom:1px solid #293d54!important;box-sizing:border-box!important;
+    position:relative!important;
+  }
+  html body #root .layout > aside.side > .sideTop .brand{
+    display:flex!important;flex:0 1 auto!important;min-width:0!important;
+    margin:0!important;align-items:center!important;justify-content:flex-start!important;
+  }
+  html body #root .layout > aside.side > .sideTop .brandLogo{
+    display:block!important;width:38px!important;height:38px!important;
+    flex:0 0 38px!important;visibility:visible!important;opacity:1!important;
+  }
+  html body #root .layout > aside.side > .sideTop > button.settingsNav{
+    display:flex!important;position:static!important;inset:auto!important;
+    flex:0 0 38px!important;width:38px!important;height:38px!important;
+    min-width:38px!important;min-height:38px!important;max-width:38px!important;
+    margin:0!important;padding:7px!important;align-items:center!important;
+    justify-content:center!important;border:1px solid #38516d!important;
+    border-radius:10px!important;background:#1b2b40!important;color:#a9cfff!important;
+    box-shadow:none!important;
+  }
+  html body #root .layout > aside.side > .sideTop > button.settingsNav svg{
+    display:block!important;width:22px!important;height:22px!important;
+    flex:0 0 22px!important;margin:0!important;
+  }
+  html body #root .layout > aside.side > .sideTop .sideActions{display:none!important}
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop{
+    justify-content:space-between!important;gap:2px!important;padding:0!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop .brand{
+    flex:0 0 30px!important;width:30px!important;height:38px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop .brandLogo{
+    width:30px!important;height:30px!important;flex-basis:30px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop > button.settingsNav{
+    flex-basis:30px!important;width:30px!important;height:30px!important;
+    min-width:30px!important;max-width:30px!important;padding:4px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop > button.settingsNav svg{
+    width:20px!important;height:20px!important;flex-basis:20px!important;
+  }
+  html body #root .layout > aside.side > button.nav{
+    position:relative!important;display:flex!important;flex:0 0 42px!important;
+    width:100%!important;height:42px!important;min-height:42px!important;
+    margin:3px 0!important;padding:8px 10px!important;align-items:center!important;
+    justify-content:flex-start!important;gap:12px!important;box-sizing:border-box!important;
+  }
+  html body #root .layout > aside.side > button.nav > .navIcon{
+    position:static!important;display:block!important;flex:0 0 22px!important;
+    width:22px!important;height:22px!important;min-width:22px!important;
+    margin:0!important;transform:none!important;
+  }
+  html body #root .layout > aside.side > button.nav > .navLabel{
+    display:block!important;flex:1 1 auto!important;min-width:0!important;
+    opacity:1!important;visibility:visible!important;transform:none!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav{
+    width:52px!important;min-width:52px!important;max-width:52px!important;
+    margin:3px auto!important;padding:8px!important;justify-content:center!important;gap:0!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navIcon{
+    flex:0 0 22px!important;width:22px!important;height:22px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navLabel,
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navBadge{display:none!important}
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    position:absolute!important;top:50%!important;right:-14px!important;left:auto!important;
+    transform:translateY(-50%)!important;z-index:100000!important;
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    width:28px!important;height:44px!important;min-width:28px!important;padding:0!important;
+    align-items:center!important;justify-content:center!important;
+    border:1px solid #6b91b7!important;border-radius:0 9px 9px 0!important;
+    background:#1b2b40!important;color:#e3f1ff!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    display:block!important;width:18px!important;height:18px!important;
+    stroke:currentColor!important;stroke-width:2.5!important;fill:none!important;
+  }
+}
