@@ -1507,3 +1507,125 @@ main .isolatorSectionHead>.status{
     min-width: 24px !important;
   }
 }
+
+
+/* ICM sidebar: keep the icon rail fixed while labels use the space to its right.
+   This final block intentionally overrides the older conflicting sidebar rules. */
+@media (min-width: 901px) {
+  html body #root .layout {
+    grid-template-columns: 64px minmax(0, 1fr) !important;
+  }
+  html body #root .layout:not(.sidebarCollapsed) {
+    grid-template-columns: 216px minmax(0, 1fr) !important;
+  }
+  html body #root .layout > aside.side {
+    position: relative !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 8px 0 18px !important;
+    overflow: visible !important;
+  }
+  html body #root .layout > aside.side > .sideTop {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 48px !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin: 0 0 18px !important;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  html body #root .layout > aside.side > .sideTop > .brand {
+    position: absolute !important;
+    display: flex !important;
+    left: 32px !important;
+    top: 4px !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateX(-50%) !important;
+    justify-content: center !important;
+  }
+  html body #root .layout > aside.side > .sideTop > .brand .brandLogo {
+    display: block !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    flex: 0 0 40px !important;
+  }
+  html body #root .layout > aside.side > .sideTop > button.settingsNav {
+    position: absolute !important;
+    display: flex !important;
+    top: 4px !important;
+    right: 10px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    transform: none !important;
+    justify-content: center !important;
+    z-index: 3 !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop > button.settingsNav {
+    display: none !important;
+  }
+  html body #root .layout > aside.side > button.nav:not(.settingsNav) {
+    position: relative !important;
+    display: flex !important;
+    flex: 0 0 42px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    margin: 2px 0 !important;
+    padding: 0 8px 0 19px !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+  html body #root .layout > aside.side > button.nav:not(.settingsNav) > .navIcon,
+  html body #root .layout > aside.side > button.nav:not(.settingsNav) > i {
+    position: static !important;
+    display: grid !important;
+    flex: 0 0 26px !important;
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    place-items: center !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav:not(.settingsNav) {
+    justify-content: center !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .navLabel,
+  html body #root .layout.sidebarCollapsed > aside.side .navBadge {
+    display: none !important;
+  }
+  html body #root .layout:not(.sidebarCollapsed) > aside.side .navLabel {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    margin: 0 !important;
+    text-align: left !important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle {
+    left: calc(100% - 1px) !important;
+    right: auto !important;
+  }
+}
