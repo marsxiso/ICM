@@ -1644,3 +1644,29 @@ main .isolatorSectionHead>.status{
     margin-right: auto !important;
   }
 }
+
+
+/* Precise desktop centering: use one identical horizontal inset on both sides. */
+@media (min-width: 901px) {
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion {
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .pageHeader,
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .settingsPage,
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .error,
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .section,
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .metrics,
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .tiles,
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .tableWrap {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+}
