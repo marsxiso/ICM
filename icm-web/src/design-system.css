@@ -1825,3 +1825,70 @@ main .isolatorSectionHead>.status{
     margin: 0 !important;
   }
 }
+
+
+/* Final authoritative settings/workspace alignment.
+   One content gutter is shared by the page title/divider and all cards,
+   regardless of whether the desktop sidebar is expanded or collapsed. */
+@media (min-width: 901px) {
+  html body #root .layout > main.pageMotion.pageMotion {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+  html body #root .layout > main.pageMotion.pageMotion > .pageHeader,
+  html body #root .layout > main.pageMotion.pageMotion > .settingsPage {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    transform: none !important;
+  }
+  html body #root .layout > main.pageMotion.pageMotion > .settingsPage > .settingsGrid {
+    display: grid !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr) !important;
+    gap: 18px !important;
+  }
+  html body #root .layout > main.pageMotion.pageMotion .settingsCard {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+}
+@media (max-width: 900px) {
+  html body #root .layout > main.pageMotion.pageMotion {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  html body #root .layout > main.pageMotion.pageMotion > .pageHeader,
+  html body #root .layout > main.pageMotion.pageMotion > .settingsPage,
+  html body #root .layout > main.pageMotion.pageMotion .settingsGrid,
+  html body #root .layout > main.pageMotion.pageMotion .settingsCard {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  html body #root .layout > main.pageMotion.pageMotion .settingsGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
