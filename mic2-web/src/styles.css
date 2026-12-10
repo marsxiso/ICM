@@ -7330,3 +7330,10 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   .incomingMaterialsActions{justify-content:flex-end!important;}
   .incomingMaterials .incomingCreateButton{min-height:36px!important;height:36px!important;padding:0 13px!important;}
 }
+
+
+/* Incoming materials modal: keep the sticky title in place, remove its solid backdrop. */
+.incomingMaterialsModal .modalHead{
+  background:transparent!important;
+  box-shadow:none!important;
+}
