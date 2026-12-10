@@ -1,4 +1,4 @@
-# MIC Render Postgres backup / restore helper for Windows PowerShell.
+# ICM Render Postgres backup / restore helper for Windows PowerShell.
 # Requires PostgreSQL 18 command-line tools (pg_dump.exe and pg_restore.exe).
 # This script never stores database URLs or passwords on disk.
 
@@ -37,7 +37,7 @@ if ($mode -eq 'BACKUP') {
 
   $hash = (Get-FileHash $backupFile -Algorithm SHA256).Hash
   @"
-MIC database backup
+ICM database backup
 Created: $(Get-Date -Format o)
 File: $backupFile
 SHA256: $hash
@@ -51,7 +51,7 @@ SHA256: $hash
 }
 else {
   $pgRestore = Find-PgTool 'pg_restore'
-  $backupFile = Read-Host 'Enter full path to MIC-*.dump backup file'
+  $backupFile = Read-Host 'Enter full path to existing database backup file'
   if (-not (Test-Path $backupFile -PathType Leaf)) { throw 'Backup file not found.' }
   $databaseUrl = Read-Host 'Paste the NEW empty database External Database URL'
   if ($databaseUrl -notmatch '^postgres(ql)?://') { throw 'The database URL does not look like a PostgreSQL connection URL.' }
@@ -67,5 +67,5 @@ else {
 
   Write-Host ''
   Write-Host 'RESTORE COMMAND COMPLETED.' -ForegroundColor Green
-  Write-Host 'Check the MIC application and its records before changing or deleting any database.'
+  Write-Host 'Check the ICM application and its records before changing or deleting any database.'
 }

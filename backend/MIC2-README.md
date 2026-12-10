@@ -4,7 +4,7 @@ ICM is deployed as a web application with a dedicated API and PostgreSQL schema.
 
 ## Production components
 
-- Frontend: `mic2-web/` (Vite + React). Render builds this directory and publishes `mic2-web/dist`.
+- Frontend: `icm-web/` (Vite + React). Render builds this directory and publishes `icm-web/dist`.
 - Backend: `backend/mic2-server.js`. Render runs the migration runner before starting the API.
 - Database: PostgreSQL schema `mic2`; schema changes are maintained in `backend/migrations/`.
 
@@ -13,7 +13,7 @@ ICM is deployed as a web application with a dedicated API and PostgreSQL schema.
 Frontend:
 
 ```bash
-cd mic2-web
+cd icm-web
 npm install
 npm run dev
 ```

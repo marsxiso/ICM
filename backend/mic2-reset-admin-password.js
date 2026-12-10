@@ -29,9 +29,9 @@ async function main() {
       [hash],
     );
     if (result.rowCount !== 1) {
-      throw new Error(`Expected exactly one active MIC2 admin account named admin; updated ${result.rowCount}`);
+      throw new Error(`Expected exactly one active ICM administrator account named admin; updated ${result.rowCount}`);
     }
-    console.log('MIC2 administrator password updated successfully.');
+    console.log('ICM administrator password updated successfully.');
     console.log('Existing account retained:', result.rows[0]);
     console.log('No account was created or deleted.');
   } finally {
@@ -40,6 +40,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error('MIC2 admin password reset failed:', error.message);
+  console.error('ICM administrator password reset failed:', error.message);
   process.exitCode = 1;
 });

@@ -2163,7 +2163,7 @@ app.post('/api/materials/items/:itemId/allocate', authenticate, requirePermissio
 });
 
 app.use((error, _req, res, _next) => {
-  console.error('MIC API error:', error.message);
+  console.error('ICM API error:', error.message);
   res.status(500).json({ ok: false, message: 'Внутренняя ошибка сервера' });
 });
 
@@ -2180,14 +2180,14 @@ async function ensureFinishedCartonSchema() {
 
 let server;
 ensureFinishedCartonSchema().then(() => {
-  server = app.listen(port, () => console.log(`MIC API listening on port ${port}`));
+  server = app.listen(port, () => console.log(`ICM API listening on port ${port}`));
 }).catch((error) => {
-  console.error('MIC database initialization failed:', error.message);
+  console.error('ICM database initialization failed:', error.message);
   process.exit(1);
 });
 
 async function shutdown(signal) {
-  console.log(`Received ${signal}; shutting down MIC API`);
+  console.log(`Received ${signal}; shutting down ICM API`);
   server.close(async () => {
     await pool.end();
     process.exit(0);

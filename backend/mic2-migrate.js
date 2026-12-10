@@ -83,7 +83,7 @@ async function main() {
       }
     }
 
-    process.stdout.write('MIC 2.0 database migrations are up to date.\n');
+    process.stdout.write('ICM database migrations are up to date.\n');
   } finally {
     client.release();
   }
@@ -91,7 +91,7 @@ async function main() {
 
 main()
   .catch((error) => {
-    process.stderr.write('MIC 2.0 migration error: ' + error.message + '\n');
+    process.stderr.write('ICM migration error: ' + error.message + '\n');
     process.exitCode = 1;
   })
   .finally(async () => {
