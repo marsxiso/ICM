@@ -8840,3 +8840,39 @@ html body #root .layout > aside.side > .sideTop > .brandToggle:focus-visible {
     width: 100% !important;
   }
 }
+
+/* Sidebar alignment refinements from the latest screen review. */
+@media (min-width: 901px) {
+  html body #root .layout > aside.side > button.nav:not(.settingsNav) > .navLabel {
+    margin-left: 12px !important;
+  }
+  html body #root .layout > aside.side > button.settingsNav {
+    margin-top: auto !important;
+    margin-bottom: 8px !important;
+    padding-left: 4px !important;
+    justify-content: flex-start !important;
+  }
+  html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg {
+    left: 29px !important;
+    top: 50% !important;
+    width: 22px !important;
+    height: 22px !important;
+    transform: translateY(-50%) !important;
+  }
+  html body #root .layout > aside.side > button.settingsNav > .navLabel {
+    display: inline !important;
+    margin-left: 12px !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    justify-content: center !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav > svg.settingsGearSvg {
+    left: 15px !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav > .navLabel {
+    display: none !important;
+  }
+}
