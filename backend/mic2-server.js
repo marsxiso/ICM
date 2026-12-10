@@ -15,7 +15,7 @@ const port = Number(process.env.PORT || 3001);
 const jwtSecret = process.env.JWT_SECRET;
 
 if (!process.env.DATABASE_URL) {
-  throw new Error('DATABASE_URL is required for the MIC backend');
+  throw new Error('DATABASE_URL is required for the ICM backend');
 }
 
 if (!jwtSecret || Buffer.byteLength(jwtSecret, 'utf8') < 32) {
@@ -36,7 +36,7 @@ const pool = new Pool({
 });
 
 pool.on('error', (error) => {
-  console.error('MIC PostgreSQL pool error:', error.message);
+  console.error('ICM PostgreSQL pool error:', error.message);
 });
 
 const allowedOrigins = (process.env.CORS_ORIGIN || '')
@@ -192,13 +192,13 @@ async function authenticate(req, res, next) {
 }
 
 app.get('/', (_req, res) => {
-  res.json({ ok: true, service: 'MIC API' });
+  res.json({ ok: true, service: 'ICM API' });
 });
 
 app.get('/api/health', async (_req, res, next) => {
   try {
     await pool.query('SELECT 1 FROM mic2.employees LIMIT 1');
-    res.json({ ok: true, service: 'MIC API', database: 'connected' });
+    res.json({ ok: true, service: 'ICM API', database: 'connected' });
   } catch (error) {
     next(error);
   }
@@ -271,14 +271,14 @@ if(vapidPublicKey&&vapidPrivateKey){webpush.setVapidDetails(process.env.VAPID_SU
 async function sendEmployeePush(employeeId,payload){
  if(!vapidPublicKey||!vapidPrivateKey)return;
  const subs=await pool.query('SELECT id,subscription FROM mic2.push_subscriptions WHERE employee_id=$1',[employeeId]);
- await Promise.all(subs.rows.map(async row=>{try{await webpush.sendNotification(row.subscription,JSON.stringify(payload),{TTL:3600});await pool.query('UPDATE mic2.push_subscriptions SET last_used_at=now() WHERE id=$1',[row.id]);}catch(error){if(error.statusCode===404||error.statusCode===410){await pool.query('DELETE FROM mic2.push_subscriptions WHERE id=$1',[row.id]);}else console.error('MIC push delivery failed:',error.message);}}));
+ await Promise.all(subs.rows.map(async row=>{try{await webpush.sendNotification(row.subscription,JSON.stringify(payload),{TTL:3600});await pool.query('UPDATE mic2.push_subscriptions SET last_used_at=now() WHERE id=$1',[row.id]);}catch(error){if(error.statusCode===404||error.statusCode===410){await pool.query('DELETE FROM mic2.push_subscriptions WHERE id=$1',[row.id]);}else console.error('ICM push delivery failed:',error.message);}}));
 }
 async function createRoleNotification(db, roles, eventKey, category, title, message, targetPage='overview') {
  const created=await db.query(
   "INSERT INTO mic2.notifications(recipient_employee_id,event_key,category,title,message,target_page) SELECT e.id,$2,$3,$4,$5,$6 FROM mic2.employees e JOIN mic2.notification_preferences p ON p.employee_id=e.id WHERE e.role_code=ANY($1::text[]) AND e.account_status='active' AND e.terminated_at IS NULL AND p.push_enabled AND CASE $3 WHEN 'qc' THEN p.qc_enabled WHEN 'defects' THEN p.defects_enabled WHEN 'production' THEN p.production_enabled WHEN 'shift' THEN p.shift_enabled ELSE TRUE END ON CONFLICT(recipient_employee_id,event_key) DO NOTHING RETURNING recipient_employee_id",
   [roles,eventKey,category,title,message,targetPage]
  );
- for(const row of created.rows)sendEmployeePush(row.recipient_employee_id,{title,body:message,url:'/?page='+encodeURIComponent(targetPage),tag:eventKey}).catch(e=>console.error('MIC push error:',e.message));
+ for(const row of created.rows)sendEmployeePush(row.recipient_employee_id,{title,body:message,url:'/?page='+encodeURIComponent(targetPage),tag:eventKey}).catch(e=>console.error('ICM push error:',e.message));
 }
 
 app.get('/api/push/public-key',authenticate,(req,res)=>{if(!vapidPublicKey)return res.status(503).json({ok:false,message:'Push-уведомления пока не настроены'});res.json({ok:true,public_key:vapidPublicKey});});
