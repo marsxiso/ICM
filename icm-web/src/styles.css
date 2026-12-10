@@ -8876,3 +8876,59 @@ html body #root .layout > aside.side > .sideTop > .brandToggle:focus-visible {
     display: none !important;
   }
 }
+
+/* Final sidebar correction: keep icon and label in the same flex row.
+   This prevents overlap and brings long labels closer to their icons. */
+@media (min-width: 901px) {
+  html body #root .layout > aside.side > button.nav:not(.settingsNav),
+  html body #root .layout > aside.side > button.settingsNav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    padding: 8px 12px 8px 24px !important;
+    overflow: visible !important;
+  }
+  html body #root .layout > aside.side > button.nav:not(.settingsNav) > .navIcon,
+  html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg {
+    position: static !important;
+    display: block !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  html body #root .layout > aside.side > button.nav:not(.settingsNav) > .navLabel,
+  html body #root .layout > aside.side > button.settingsNav > .navLabel {
+    position: static !important;
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+    text-overflow: clip !important;
+    text-align: left !important;
+  }
+  html body #root .layout > aside.side > button.settingsNav {
+    margin-top: auto !important;
+    margin-bottom: 8px !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav,
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav {
+    width: 52px !important;
+    min-width: 52px !important;
+    max-width: 52px !important;
+    padding: 8px !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navLabel,
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav > .navLabel {
+    display: none !important;
+  }
+}
