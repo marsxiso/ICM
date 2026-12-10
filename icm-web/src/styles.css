@@ -8932,3 +8932,34 @@ html body #root .layout > aside.side > .sideTop > .brandToggle:focus-visible {
     display: none !important;
   }
 }
+
+/* Align the Settings row exactly with the other sidebar navigation rows. */
+@media (min-width: 901px) {
+  html body #root .layout > aside.side > button.settingsNav {
+    padding-left: 12px !important;
+    gap: 16px !important;
+  }
+  html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    transform: none !important;
+    fill: none !important;
+    stroke: #8da9c7 !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+  }
+  html body #root .layout > aside.side > button.settingsNav > .navLabel {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg {
+  fill: none !important;
+  stroke: #8da9c7 !important;
+}
