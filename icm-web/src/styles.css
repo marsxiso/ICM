@@ -8171,3 +8171,56 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     fill:none!important;
   }
 }
+
+
+/* Force the complete collapse/expand control to remain visible at the
+   sidebar's right edge. Fixed positioning avoids clipping by the scroll rail. */
+@media (min-width:901px){
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    position:fixed!important;
+    top:50vh!important;
+    left:226px!important;
+    right:auto!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    width:24px!important;
+    min-width:24px!important;
+    max-width:24px!important;
+    height:40px!important;
+    min-height:40px!important;
+    max-height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+    border:1px solid #6b91b7!important;
+    border-left:0!important;
+    border-radius:0 8px 8px 0!important;
+    background:#1b2b40!important;
+    color:#e3f1ff!important;
+    box-shadow:0 2px 8px rgba(0,0,0,.25)!important;
+    z-index:2147483000!important;
+    pointer-events:auto!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.sidebarCollapseToggle{
+    left:48px!important;
+    border:1px solid #6b91b7!important;
+    border-left:0!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    width:16px!important;
+    height:16px!important;
+    flex:0 0 16px!important;
+    margin:0!important;
+    stroke:currentColor!important;
+    stroke-width:2.5!important;
+    fill:none!important;
+  }
+}
