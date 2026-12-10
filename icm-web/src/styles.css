@@ -8608,3 +8608,40 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+
+/* Force the desktop notifications bell to the far-right edge of the workspace header. */
+@media (min-width: 901px) {
+  html body #root .layout > main > .pageHeader {
+    position: relative !important;
+    display: flex !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+  }
+  html body #root .layout > main > .pageHeader > .pageHeaderTitle {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  html body #root .layout > main > .pageHeader > .desktopNotificationArea {
+    position: absolute !important;
+    top: 50% !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: auto !important;
+    display: block !important;
+    width: 42px !important;
+    height: 42px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+    z-index: 5001 !important;
+  }
+  html body #root .layout > main > .pageHeader > .desktopNotificationArea > .notificationBell {
+    position: relative !important;
+    margin: 0 !important;
+  }
+  html body #root .layout > main > .pageHeader {
+    padding-right: 54px !important;
+  }
+}
