@@ -8972,3 +8972,10 @@ html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg 
     left: -13px !important;
   }
 }
+
+/* Compact sidebar only: center the Settings gear on the same axis as other icons. */
+@media (min-width: 901px) {
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav > svg.settingsGearSvg {
+    left: -26px !important;
+  }
+}
