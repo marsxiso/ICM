@@ -8823,3 +8823,20 @@ html body #root .layout > aside.side > .sideTop > .brandToggle:focus-visible {
     margin-right: 0 !important;
   }
 }
+
+/* Requested visual alignment: settings shortcut follows the navigation rhythm,
+   and the workspace heading aligns with the overview content gutter. */
+@media (min-width: 901px) {
+  html body #root .layout > aside.side > button.settingsNav {
+    margin-top: 8px !important;
+    margin-bottom: 0 !important;
+  }
+  html body #root .layout > main.pageMotion > .pageHeader {
+    left: 0 !important;
+    width: 100% !important;
+  }
+  html body #root .layout.sidebarCollapsed > main.pageMotion > .pageHeader {
+    left: 0 !important;
+    width: 100% !important;
+  }
+}
