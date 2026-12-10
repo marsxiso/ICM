@@ -8662,3 +8662,11 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     padding-left: 44px !important;
   }
 }
+
+
+/* Desktop workspace gutter: keep the same 30px gap after either sidebar state. */
+@media (min-width: 901px) {
+  html body #root .layout > main.pageMotion {
+    padding-left: 30px !important;
+  }
+}
