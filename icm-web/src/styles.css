@@ -8670,3 +8670,15 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     padding-left: 30px !important;
   }
 }
+
+
+/* Final visual gutter fix: offset the actual first-level page content, not main padding.
+   This bypasses legacy main padding declarations that keep winning in the cascade. */
+@media (min-width: 901px) {
+  html body #root .layout > main.pageMotion > .pageHeader,
+  html body #root .layout > main.pageMotion > .settingsPage {
+    position: relative !important;
+    left: 31px !important;
+    width: calc(100% - 31px) !important;
+  }
+}
