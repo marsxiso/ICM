@@ -1522,7 +1522,7 @@ main .isolatorSectionHead>.status{
     position: relative !important;
     width: 100% !important;
     min-width: 0 !important;
-    padding: 8px 0 18px !important;
+    padding: 18px 0 18px !important;
     overflow: visible !important;
   }
   html body #root .layout > aside.side > .sideTop {
