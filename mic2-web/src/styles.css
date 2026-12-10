@@ -7250,3 +7250,36 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 @media (prefers-reduced-motion:reduce){
   html body #root .layout > aside.side > button.nav > .navLabel{animation:none!important}
 }
+
+
+/* Mobile: replay the staggered text reveal whenever the navigation drawer opens. */
+@keyframes micMobileNavTextReveal{
+  from{opacity:0;transform:translateX(-10px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@media(max-width:900px){
+  html body #root .layout > aside.side.menuOpen > button.nav > .navLabel{
+    animation:micMobileNavTextReveal .38s cubic-bezier(.2,.7,.2,1) both!important;
+  }
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(1) > .navLabel{animation-delay:.04s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(2) > .navLabel{animation-delay:.10s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(3) > .navLabel{animation-delay:.16s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(4) > .navLabel{animation-delay:.22s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(5) > .navLabel{animation-delay:.28s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(6) > .navLabel{animation-delay:.34s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(7) > .navLabel{animation-delay:.40s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(8) > .navLabel{animation-delay:.46s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(9) > .navLabel{animation-delay:.52s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(10) > .navLabel{animation-delay:.58s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(11) > .navLabel{animation-delay:.64s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(12) > .navLabel{animation-delay:.70s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(13) > .navLabel{animation-delay:.76s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(14) > .navLabel{animation-delay:.82s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(15) > .navLabel{animation-delay:.88s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(16) > .navLabel{animation-delay:.94s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(17) > .navLabel{animation-delay:1s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(18) > .navLabel{animation-delay:1.06s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(19) > .navLabel{animation-delay:1.12s!important}
+  html body #root .layout > aside.side.menuOpen > button.nav:nth-of-type(20) > .navLabel{animation-delay:1.18s!important}
+  html body #root .layout > aside.side.menuOpen > button.settingsNav > .navLabel{animation:micMobileNavTextReveal .38s .1s both!important}
+}
