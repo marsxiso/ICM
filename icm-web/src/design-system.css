@@ -1629,3 +1629,18 @@ main .isolatorSectionHead>.status{
     right: auto !important;
   }
 }
+
+
+/* Expanded sidebar: balance the main workspace gutters so content is centered. */
+@media (min-width: 901px) {
+  html body #root .layout:not(.sidebarCollapsed) > main {
+    padding-left: clamp(32px, 3vw, 48px) !important;
+    padding-right: clamp(32px, 3vw, 48px) !important;
+  }
+  html body #root .layout:not(.sidebarCollapsed) > main > * {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
