@@ -8979,3 +8979,14 @@ html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg 
     left: -26px !important;
   }
 }
+
+/* Correct compact-mode Settings icon: remove the previous horizontal offset.
+   The button already centers its child on the same axis as every other icon. */
+@media (min-width: 901px) {
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav > svg.settingsGearSvg {
+    position: static !important;
+    left: auto !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+}
