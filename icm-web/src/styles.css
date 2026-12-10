@@ -8654,3 +8654,11 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     padding-left: 44px !important;
   }
 }
+
+
+/* Expanded sidebar: override legacy high-specificity workspace padding rules. */
+@media (min-width: 901px) {
+  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion {
+    padding-left: 44px !important;
+  }
+}
