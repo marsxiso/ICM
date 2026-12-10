@@ -1372,3 +1372,11 @@ main .isolatorSectionHead>.status{
     column-gap: 8px !important;
   }
 }
+
+
+/* Move expanded sidebar icons and labels into the unused left inset. */
+@media (min-width: 901px) {
+  .layout > .side.menuOpen .nav:not(.settingsNav) {
+    padding-left: 0 !important;
+  }
+}
