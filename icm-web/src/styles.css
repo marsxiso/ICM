@@ -7337,3 +7337,174 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   background:transparent!important;
   box-shadow:none!important;
 }
+
+
+/* ICM sidebar layout correction: one consistent desktop grid and button rail. */
+@media (min-width:901px){
+  html body #root .layout{
+    display:grid!important;
+    grid-template-columns:250px minmax(0,1fr)!important;
+    align-items:stretch!important;
+    transition:grid-template-columns .2s ease!important;
+  }
+  html body #root .layout.sidebarCollapsed{
+    grid-template-columns:76px minmax(0,1fr)!important;
+  }
+  html body #root .layout > aside.side{
+    position:sticky!important;
+    top:0!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:100vh!important;
+    min-height:100vh!important;
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:22px 14px 18px!important;
+  }
+  html body #root .layout > aside.side.collapsed{
+    width:auto!important;
+    min-width:0!important;
+    padding:22px 9px 18px!important;
+  }
+  html body #root .layout > aside.side .sideTop{
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:8px!important;
+    margin-bottom:22px!important;
+  }
+  html body #root .layout > aside.side .brand{
+    min-width:0!important;
+    margin:0!important;
+    flex:1 1 auto!important;
+    justify-content:flex-start!important;
+  }
+  html body #root .layout > aside.side .sideActions{
+    display:flex!important;
+    flex:0 0 auto!important;
+    min-width:0!important;
+    gap:6px!important;
+  }
+  html body #root .layout > aside.side > button.nav,
+  html body #root .layout > aside.side > button.settingsNav{
+    position:relative!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:12px!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:none!important;
+    min-height:42px!important;
+    height:auto!important;
+    box-sizing:border-box!important;
+    margin:3px 0!important;
+    padding:9px 11px!important;
+    overflow:hidden!important;
+    text-align:left!important;
+    white-space:normal!important;
+    line-height:1.35!important;
+  }
+  html body #root .layout > aside.side > button.nav > .navIcon,
+  html body #root .layout > aside.side > button.settingsNav svg{
+    position:static!important;
+    display:block!important;
+    flex:0 0 21px!important;
+    width:21px!important;
+    height:21px!important;
+    min-width:21px!important;
+    max-width:21px!important;
+    transform:none!important;
+    margin:0!important;
+  }
+  html body #root .layout > aside.side > button.nav > .navLabel,
+  html body #root .layout > aside.side > button.settingsNav > .navLabel{
+    display:block!important;
+    flex:1 1 auto!important;
+    min-width:0!important;
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+    animation:none!important;
+    overflow-wrap:anywhere!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .sideTop{
+    justify-content:center!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .brand{
+    display:none!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side .sideActions{
+    display:none!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav,
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav{
+    justify-content:center!important;
+    gap:0!important;
+    width:48px!important;
+    min-width:48px!important;
+    max-width:48px!important;
+    min-height:44px!important;
+    margin:3px auto!important;
+    padding:8px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navIcon,
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav svg{
+    flex:0 0 22px!important;
+    width:22px!important;
+    height:22px!important;
+    min-width:22px!important;
+    max-width:22px!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navLabel,
+  html body #root .layout.sidebarCollapsed > aside.side > button.settingsNav > .navLabel,
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navBadge{
+    display:none!important;
+  }
+  html body #root .layout > main{
+    min-width:0!important;
+    width:100%!important;
+  }
+}
+@media (max-width:900px){
+  html body #root .layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  html body #root .layout > aside.side > button.nav,
+  html body #root .layout > aside.side > button.settingsNav{
+    box-sizing:border-box!important;
+    width:100%!important;
+    min-width:0!important;
+    justify-content:flex-start!important;
+    gap:12px!important;
+    text-align:left!important;
+    animation:none!important;
+  }
+  html body #root .layout > aside.side:not(.menuOpen) > button.nav,
+  html body #root .layout > aside.side:not(.menuOpen) > button.settingsNav{
+    display:none!important;
+  }
+  html body #root .layout > aside.side.menuOpen > button.nav,
+  html body #root .layout > aside.side.menuOpen > button.settingsNav{
+    display:flex!important;
+  }
+  html body #root .layout > aside.side > button.nav > .navLabel,
+  html body #root .layout > aside.side > button.settingsNav > .navLabel{
+    display:block!important;
+    opacity:1!important;
+    visibility:visible!important;
+    transform:none!important;
+    animation:none!important;
+  }
+}
