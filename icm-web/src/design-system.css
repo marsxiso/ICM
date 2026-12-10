@@ -1411,3 +1411,44 @@ main .isolatorSectionHead>.status{
     font-size: 20px !important;
   }
 }
+
+
+/* Sidebar expanded state: preserve the 74px icon rail; reveal labels to its right.
+   Keep the brand centered in the rail and move the settings control to the far right. */
+@media (min-width: 901px) {
+  .layout:not(.sidebarCollapsed) > .side > .sideTop {
+    position: relative !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    margin: 0 0 16px !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand {
+    position: absolute !important;
+    left: 37px !important;
+    top: 7px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateX(-50%) !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .settingsNav {
+    position: absolute !important;
+    right: 14px !important;
+    top: 7px !important;
+    left: auto !important;
+    margin: 0 !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) {
+    padding-left: 19px !important;
+    padding-right: 8px !important;
+    gap: 12px !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) > i {
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+  }
+}
