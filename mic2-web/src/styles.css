@@ -7215,3 +7215,38 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 .cycleModalCard .modalActions button:hover{
   background:rgba(120,155,195,.08)!important;
 }
+
+
+/* MIC: animate every visible sidebar menu label, including items after QC queue. */
+@keyframes micNavTextRevealAll{
+  from{opacity:0;transform:translateX(-9px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@media (min-width:901px){
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav > .navLabel{
+    animation:micNavTextRevealAll .42s cubic-bezier(.2,.7,.2,1) both!important;
+  }
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(1) > .navLabel{animation-delay:.04s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(2) > .navLabel{animation-delay:.08s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(3) > .navLabel{animation-delay:.12s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(4) > .navLabel{animation-delay:.16s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(5) > .navLabel{animation-delay:.20s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(6) > .navLabel{animation-delay:.24s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(7) > .navLabel{animation-delay:.28s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(8) > .navLabel{animation-delay:.32s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(9) > .navLabel{animation-delay:.36s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(10) > .navLabel{animation-delay:.40s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(11) > .navLabel{animation-delay:.44s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(12) > .navLabel{animation-delay:.48s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(13) > .navLabel{animation-delay:.52s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(14) > .navLabel{animation-delay:.56s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(15) > .navLabel{animation-delay:.60s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(16) > .navLabel{animation-delay:.64s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(17) > .navLabel{animation-delay:.68s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(18) > .navLabel{animation-delay:.72s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(19) > .navLabel{animation-delay:.76s!important}
+  html body #root .layout:not(.sidebarCollapsed) > aside.side > button.nav:nth-of-type(20) > .navLabel{animation-delay:.80s!important}
+}
+@media (prefers-reduced-motion:reduce){
+  html body #root .layout > aside.side > button.nav > .navLabel{animation:none!important}
+}
