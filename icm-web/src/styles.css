@@ -8475,8 +8475,8 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   margin:0!important;
   padding:0!important;
   border:1px solid #6b91b7!important;
-  border-right:0!important;
-  border-radius:9px 0 0 9px!important;
+  border-left:0!important;
+  border-radius:0 9px 9px 0!important;
   background:#1b2b40!important;
   color:#e3f1ff!important;
   box-shadow:0 2px 8px rgba(0,0,0,.3)!important;
