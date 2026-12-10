@@ -1380,3 +1380,34 @@ main .isolatorSectionHead>.status{
     padding-left: 0 !important;
   }
 }
+
+
+/* Keep the navigation icon rail and logo fixed when the sidebar expands.
+   Only the sidebar panel and the text labels should grow into view. */
+@media (min-width: 901px) {
+  .layout:not(.sidebarCollapsed) > .side > .sideTop {
+    position: relative !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand {
+    position: absolute !important;
+    left: 37px !important;
+    top: 7px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateX(-50%) !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) {
+    padding-left: 11px !important;
+    padding-right: 8px !important;
+    gap: 8px !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) > i {
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    font-size: 20px !important;
+  }
+}
