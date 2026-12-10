@@ -1301,3 +1301,60 @@ main .isolatorSectionHead>.status{
 .notificationItem b{color:#f3f7ff!important;font-size:12px!important}
 .notificationItem span{color:#c3d0e0!important}
 .notificationItem small{margin-top:2px!important;color:#9eafc3!important}
+
+
+/* Sidebar header alignment: keep the brand fixed in both rail states. */
+@media (min-width: 901px) {
+  .layout > .side {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .layout > .side > .sideTop {
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    min-height: 48px !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+  }
+  .layout > .side > .sideTop > .brand,
+  .layout.sidebarCollapsed > .side > .sideTop > .brand {
+    display: flex !important;
+    align-items: center !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    transform: none !important;
+  }
+  .layout > .side .brandLogo {
+    display: block !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    flex: 0 0 34px !important;
+  }
+  .layout > .side .settingsNav {
+    align-self: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .layout > .side .nav:not(.settingsNav) {
+    padding-left: 6px !important;
+    padding-right: 8px !important;
+  }
+  .layout.sidebarCollapsed > .side > .sideTop {
+    justify-content: center !important;
+  }
+  .layout.sidebarCollapsed > .side > .sideTop > .brand {
+    position: absolute !important;
+    left: 0 !important;
+    top: 7px !important;
+  }
+  .layout.sidebarCollapsed > .side > .sideTop > .settingsNav {
+    display: none !important;
+  }
+}
