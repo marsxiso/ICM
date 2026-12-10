@@ -8963,3 +8963,12 @@ html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg 
   fill: none !important;
   stroke: #8da9c7 !important;
 }
+
+/* Fine alignment: the Settings icon and caption were still 13px too far right. */
+@media (min-width: 901px) {
+  html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg,
+  html body #root .layout > aside.side > button.settingsNav > .navLabel {
+    position: relative !important;
+    left: -13px !important;
+  }
+}
