@@ -7992,3 +7992,94 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
   flex:0 0 auto!important;
   margin-left:auto!important;
 }
+
+
+/* Final sidebar geometry correction: full viewport rail, centered icons, edge handle. */
+@media (min-width:901px){
+  html body #root .layout{
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    align-items:stretch!important;
+  }
+  html body #root .layout > aside.side,
+  html body #root .layout > aside.side.collapsed{
+    position:sticky!important;
+    top:0!important;
+    align-self:start!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    max-height:100vh!important;
+    max-height:100dvh!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;
+    box-sizing:border-box!important;
+  }
+  html body #root .layout.sidebarCollapsed{
+    grid-template-columns:72px minmax(0,1fr)!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side.collapsed{
+    width:72px!important;
+    min-width:72px!important;
+    max-width:72px!important;
+    padding-left:9px!important;
+    padding-right:9px!important;
+  }
+  /* Every compact navigation tile uses the same fixed center point. */
+  html body #root .layout.sidebarCollapsed > aside.side.collapsed > button.nav{
+    position:relative!important;
+    display:flex!important;
+    flex:0 0 42px!important;
+    width:54px!important;
+    min-width:54px!important;
+    max-width:54px!important;
+    height:42px!important;
+    min-height:42px!important;
+    margin:3px auto!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    box-sizing:border-box!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side.collapsed > button.nav > .navIcon{
+    position:static!important;
+    display:flex!important;
+    flex:0 0 22px!important;
+    width:22px!important;
+    height:22px!important;
+    min-width:22px!important;
+    margin:0!important;
+    transform:none!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side.collapsed > button.nav > .navIcon svg{
+    display:block!important;
+    width:22px!important;
+    height:22px!important;
+    margin:0 auto!important;
+  }
+  /* The rail reaches the bottom of the viewport; no short floating strip. */
+  html body #root .layout.sidebarCollapsed > aside.side.collapsed{
+    min-height:100dvh!important;
+    height:100dvh!important;
+  }
+  /* Collapse handle sits on the exact outer edge and overlaps by half its width. */
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    position:absolute!important;
+    top:50%!important;
+    right:-14px!important;
+    left:auto!important;
+    bottom:auto!important;
+    transform:translateY(-50%)!important;
+    width:28px!important;
+    min-width:28px!important;
+    height:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    z-index:100000!important;
+    border-radius:0 8px 8px 0!important;
+  }
+}
