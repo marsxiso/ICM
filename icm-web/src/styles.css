@@ -8500,3 +8500,60 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
 }
 .sidebarCollapseHandlePortal.isCollapsed svg{transform:rotate(180deg)!important}
 @media(max-width:900px){.sidebarCollapseHandlePortal{display:none!important}}
+
+
+/* Sidebar alignment: keep the icon rail fixed while the sidebar expands.
+   The brand stays centered over the 74px rail; settings stays at the far right.
+   Navigation icons keep their rail position and labels use the free space beside them. */
+@media (min-width: 901px) {
+  .layout:not(.sidebarCollapsed) > .side > .sideTop {
+    position: relative !important;
+    display: block !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand {
+    position: absolute !important;
+    display: flex !important;
+    left: 37px !important;
+    top: 7px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateX(-50%) !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand .brandLogo {
+    display: block !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    flex: 0 0 34px !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .settingsNav {
+    position: absolute !important;
+    display: grid !important;
+    right: 14px !important;
+    top: 7px !important;
+    left: auto !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) {
+    display: flex !important;
+    padding-left: 0 !important;
+    padding-right: 8px !important;
+    gap: 8px !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) > i {
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    height: 24px !important;
+    margin-left: 0 !important;
+  }
+}
