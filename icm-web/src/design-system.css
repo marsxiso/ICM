@@ -1760,15 +1760,21 @@ main .isolatorSectionHead>.status{
 }
 
 
-/* Settings page: match the card grid's left outer gutter to its existing right gutter.
-   This also keeps the floating sidebar arrow completely outside the cards. */
+/* Settings alignment: title, divider and first settings card share one left edge.
+   The sidebar collapse handle stays outside the main content column. */
 @media (min-width: 901px) {
   html body #root .layout > main.pageMotion > .settingsPage > .settingsGrid {
     box-sizing: border-box !important;
-    margin-left: clamp(24px, 2.3vw, 40px) !important;
+    margin-left: 0 !important;
     margin-right: 0 !important;
-    width: calc(100% - clamp(24px, 2.3vw, 40px)) !important;
+    width: 100% !important;
     max-width: none !important;
     min-width: 0 !important;
+  }
+  html body #root .layout > main.pageMotion > .pageHeader {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
   }
 }
