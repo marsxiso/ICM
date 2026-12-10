@@ -8557,3 +8557,54 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     margin-left: 0 !important;
   }
 }
+
+
+/* ICM settings layout: use the full workspace width with equal outer gutters.
+   Keep the notification bell in the page header (top-right), never below the title. */
+@media (min-width: 901px) {
+  html body #root .layout > main {
+    padding-left: clamp(24px, 2.5vw, 42px) !important;
+    padding-right: clamp(24px, 2.5vw, 42px) !important;
+  }
+  html body #root .layout > main .settingsPage {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  html body #root .layout > main .settingsGrid {
+    display: grid !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr) !important;
+    gap: 16px !important;
+    align-items: start !important;
+    margin: 0 !important;
+  }
+  html body #root .layout > main .settingsGrid > .settingsCard {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  html body #root .layout > main > .pageHeader .desktopNotificationArea {
+    display: block !important;
+    position: relative !important;
+    margin: 0 0 0 auto !important;
+    flex: 0 0 42px !important;
+  }
+}
+@media (max-width: 900px) {
+  html body #root .layout > main .settingsPage,
+  html body #root .layout > main .settingsGrid {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+  html body #root .layout > main .settingsGrid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
