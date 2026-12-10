@@ -1452,3 +1452,58 @@ main .isolatorSectionHead>.status{
     min-width: 24px !important;
   }
 }
+
+
+/* Final override (loaded after styles.css): fixed icon rail in expanded sidebar. */
+@media (min-width: 901px) {
+  .layout:not(.sidebarCollapsed) > .side > .sideTop {
+    position: relative !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    margin: 0 0 16px !important;
+    padding: 0 !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand {
+    position: absolute !important;
+    display: flex !important;
+    left: 37px !important;
+    top: 7px !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: translateX(-50%) !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand .brandLogo {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    flex: 0 0 34px !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side > .sideTop > .settingsNav {
+    position: absolute !important;
+    display: grid !important;
+    right: 8px !important;
+    top: 7px !important;
+    left: auto !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    z-index: 2 !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) {
+    padding-left: 0 !important;
+    gap: 8px !important;
+  }
+  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) > i {
+    flex: 0 0 24px !important;
+    width: 24px !important;
+    min-width: 24px !important;
+  }
+}
