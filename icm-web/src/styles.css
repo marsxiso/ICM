@@ -8278,3 +8278,42 @@ html body #root .layout > main .settingsPage .pushMasterToggle > input[type="che
     fill:none!important;
   }
 }
+
+
+/* Correct the handle's horizontal orientation: flat edge attaches to the
+   sidebar; rounded edge faces the page. Keep its full box inside the rail. */
+@media (min-width:901px){
+  html body #root .layout > aside.side > button.sidebarCollapseToggle{
+    position:absolute!important;
+    top:50%!important;
+    left:auto!important;
+    right:0!important;
+    transform:translateY(-50%)!important;
+    width:24px!important;
+    min-width:24px!important;
+    max-width:24px!important;
+    height:38px!important;
+    min-height:38px!important;
+    max-height:38px!important;
+    border:1px solid #6b91b7!important;
+    border-left:0!important;
+    border-right:1px solid #6b91b7!important;
+    border-radius:0 8px 8px 0!important;
+    background:#1b2b40!important;
+    color:#e3f1ff!important;
+    display:flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    z-index:20001!important;
+    padding:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  html body #root .layout > aside.side > button.sidebarCollapseToggle svg{
+    transform:none!important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.sidebarCollapseToggle{
+    right:0!important;
+    left:auto!important;
+  }
+}
