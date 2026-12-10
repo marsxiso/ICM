@@ -1,6 +1,6 @@
-# MIC
+# ICM
 
-MIC is deployed as a web application with a dedicated API and PostgreSQL schema.
+ICM is deployed as a web application with a dedicated API and PostgreSQL schema.
 
 ## Production components
 
