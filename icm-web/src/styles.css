@@ -8990,3 +8990,34 @@ html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg 
     transform: none !important;
   }
 }
+
+/* Synchronized desktop sidebar motion.
+   The grid track is the single source of movement: it pushes/resizes the
+   workspace continuously while the sidebar changes width. Do not animate
+   the sidebar width separately, otherwise the two edges drift out of sync. */
+@media (min-width: 901px) {
+  html body #root .layout,
+  html body #root .layout.sidebarCollapsed {
+    transition: grid-template-columns 360ms cubic-bezier(.22,.75,.25,1) !important;
+    will-change: grid-template-columns;
+  }
+  html body #root .layout {
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+  }
+  html body #root .layout.sidebarCollapsed {
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+  }
+  html body #root .layout > aside.side,
+  html body #root .layout > aside.side.collapsed {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    transition: padding 360ms cubic-bezier(.22,.75,.25,1),
+                background-color 200ms ease !important;
+  }
+  html body #root .layout > main.pageMotion {
+    min-width: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+}
