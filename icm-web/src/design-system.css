@@ -1282,25 +1282,61 @@ main .tableWrap > .empty{
   }
 }
 
-/* Keep the navigation icon rail anchored to one fixed x-position.
-   Only labels use the extra width when the sidebar expands. */
+/* Sidebar navigation: use one stable icon column in both widths.
+   The sidebar padding and the first grid track never change, so icons stay
+   on the same viewport x-coordinate while labels appear/disappear. */
 @media (min-width: 901px) {
-  html body #root .layout > aside.side > button.nav {
-    position: relative !important;
-    padding-left: 42px !important;
+  html body #root .layout > aside.side {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
   }
-  html body #root .layout > aside.side > button.nav > .navIcon {
-    position: absolute !important;
-    left: 10px !important;
-    top: 50% !important;
-    margin: 0 !important;
-    transform: translateY(-50%) !important;
-    flex: 0 0 22px !important;
-  }
+  html body #root .layout > aside.side > button.nav,
   html body #root .layout.sidebarCollapsed > aside.side > button.nav {
-    padding-left: 8px !important;
+    display: grid !important;
+    grid-template-columns: 22px minmax(0, 1fr) !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    column-gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    margin: 1px 0 !important;
+    padding: 4px 8px 4px 10px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
   }
+  html body #root .layout > aside.side > button.nav > .navIcon,
   html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navIcon {
-    left: 14px !important;
+    position: static !important;
+    display: block !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
+    height: 22px !important;
+    margin: 0 !important;
+    transform: none !important;
+    justify-self: start !important;
+    align-self: center !important;
+  }
+  html body #root .layout > aside.side > button.nav > .navLabel {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    min-width: 0 !important;
+    max-width: 190px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navLabel {
+    max-width: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navBadge {
+    display: none !important;
   }
 }
