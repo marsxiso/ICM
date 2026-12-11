@@ -1229,3 +1229,55 @@ main .tableWrap > .empty{
     transition: none !important;
   }
 }
+
+
+/* Final sidebar polish: white outline icons and a scrollbar-free,
+   height-aware navigation rail. */
+@media (min-width: 901px) {
+  html body #root .layout > aside.side {
+    overflow-y: hidden !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: none !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+  html body #root .layout > aside.side::-webkit-scrollbar,
+  html body #root .layout > aside.side *::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  html body #root .layout > aside.side > .sideTop {
+    flex-basis: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    margin-bottom: 8px !important;
+  }
+  html body #root .layout > aside.side > button.nav {
+    flex: 0 0 clamp(28px, calc((100dvh - 150px) / 21), 38px) !important;
+    height: clamp(28px, calc((100dvh - 150px) / 21), 38px) !important;
+    min-height: 0 !important;
+    margin: 1px 0 !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    color: #fff !important;
+  }
+  html body #root .layout > aside.side > button.nav > .navIcon {
+    fill: none !important;
+    stroke: #fff !important;
+    stroke-width: 1.8 !important;
+    stroke-linecap: round !important;
+    stroke-linejoin: round !important;
+    color: #fff !important;
+    opacity: 1 !important;
+  }
+  html body #root .layout > aside.side > button.nav > .navLabel {
+    color: #fff !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav {
+    flex-basis: clamp(28px, calc((100dvh - 150px) / 21), 38px) !important;
+    height: clamp(28px, calc((100dvh - 150px) / 21), 38px) !important;
+  }
+}
