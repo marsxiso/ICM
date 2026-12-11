@@ -1038,61 +1038,160 @@ main .tableWrap > .empty{
 }
 
 
-/* Desktop sidebar collapse; mobile navigation continues to use the drawer. */
+/* Desktop sidebar collapse: the grid track is the single source of truth.
+   The workspace and sidebar therefore resize in the same frame. */
 @media (min-width: 901px) {
-  .layout > .side > .sideTop {
-    min-height: 48px !important;
-    align-items: center !important;
+  .layout {
+    --sidebar-expanded: 272px;
+    --sidebar-collapsed: 72px;
+    grid-template-columns: var(--sidebar-expanded) minmax(0, 1fr) !important;
+    transition: grid-template-columns 380ms cubic-bezier(.22, 1, .36, 1) !important;
+    align-items: stretch !important;
   }
-  .layout > .side > .sideTop > .brand {
-    margin: 0 8px !important;
+  .layout.sidebarCollapsed {
+    grid-template-columns: var(--sidebar-collapsed) minmax(0, 1fr) !important;
   }
-  .layout > .side > .sideTop > .sideActions,
-  .layout > .side > .sideTop .menuToggle {
-    align-self: center !important;
-  }
-}
-
-@media (min-width: 901px) {
-  .layout { transition: grid-template-columns .2s ease !important; }
-  .layout.sidebarCollapsed { grid-template-columns: 74px minmax(0, 1fr) !important; }
-  .layout.sidebarCollapsed > .side {
-    width: 74px !important;
-    min-width: 74px !important;
-    max-width: 74px !important;
-    padding: 20px 8px !important;
+  .layout > .side {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
     overflow-x: hidden !important;
+    padding: 22px 15px 18px !important;
+    transition: padding 380ms cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  .layout > .side .sideTop {
+    min-width: 0 !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: gap 380ms cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  .layout > .side .sideTop > .brand {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+    margin: 0 8px 18px !important;
+  }
+  .layout > .side .sideActions {
+    flex: 0 0 auto !important;
+    min-width: 0 !important;
+  }
+  .layout > .side .sideActions > .menuToggle {
+    display: grid !important;
+    place-items: center !important;
+  }
+  .layout > .side .sideActions > .notificationArea {
+    display: none !important;
+  }
+  .layout > .side .nav {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    transition:
+      background 200ms var(--mic-ease),
+      color 200ms var(--mic-ease),
+      transform 200ms var(--mic-ease),
+      padding 380ms cubic-bezier(.22, 1, .36, 1),
+      gap 380ms cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  .layout > .side .nav > i {
+    flex: 0 0 20px !important;
+    width: 20px !important;
+    text-align: center !important;
+  }
+  .layout > .side .navLabel {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 190px !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    white-space: nowrap !important;
+    transition:
+      max-width 300ms cubic-bezier(.22, 1, .36, 1),
+      opacity 160ms ease,
+      visibility 0s linear 0s !important;
+  }
+  .layout > .side .sideDivider {
+    flex: 0 0 1px !important;
+    transition: margin 380ms cubic-bezier(.22, 1, .36, 1) !important;
+  }
+  .layout > main {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    transition: none !important;
+  }
+
+  .layout.sidebarCollapsed > .side {
+    padding: 18px 8px !important;
   }
   .layout.sidebarCollapsed > .side .sideTop {
-    width: 100% !important;
-    justify-content: center !important;
-    margin: 0 auto 16px !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 auto 14px !important;
+    padding: 0 !important;
   }
-  .layout.sidebarCollapsed > .side .brand { display: none !important; }
-  .layout.sidebarCollapsed > .side .sideActions {
-    width: 100% !important;
+  .layout.sidebarCollapsed > .side .sideTop > .brand {
+    display: flex !important;
     justify-content: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 0 12px !important;
+  }
+  .layout.sidebarCollapsed > .side .brandLogo {
+    width: 38px !important;
+    height: 38px !important;
+    flex-basis: 38px !important;
+  }
+  .layout.sidebarCollapsed > .side .sideActions {
+    justify-content: center !important;
+    width: 100% !important;
     margin: 0 !important;
   }
-  .layout.sidebarCollapsed > .side .sideActions .notificationArea { display: none !important; }
-  .layout.sidebarCollapsed > .side .sideActions .menuToggle {
-    display: grid !important;
-    align-items: center !important;
-    justify-items: center !important;
+  .layout.sidebarCollapsed > .side .sideActions > .menuToggle {
+    width: 42px !important;
+    min-width: 42px !important;
+    height: 42px !important;
     margin: 0 auto !important;
   }
   .layout.sidebarCollapsed > .side .nav {
-    width: 100% !important;
-    min-height: 44px !important;
     justify-content: center !important;
     gap: 0 !important;
-    margin: 4px 0 !important;
     padding: 0 !important;
-    overflow: hidden !important;
+    margin-inline: 0 !important;
   }
   .layout.sidebarCollapsed > .side .nav > i {
     flex: 0 0 24px !important;
     width: 24px !important;
   }
-  .layout.sidebarCollapsed > .side .nav > span { display: none !important; }
+  .layout.sidebarCollapsed > .side .navLabel {
+    max-width: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition:
+      max-width 300ms cubic-bezier(.22, 1, .36, 1),
+      opacity 120ms ease,
+      visibility 0s linear 160ms !important;
+  }
+  .layout.sidebarCollapsed > .side .navBadge {
+    display: none !important;
+  }
+  .layout.sidebarCollapsed > .side .sideDivider {
+    margin-inline: 0 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .layout,
+  .layout > .side,
+  .layout > .side .sideTop,
+  .layout > .side .nav,
+  .layout > .side .navLabel,
+  .layout > .side .sideDivider {
+    transition: none !important;
+  }
 }
