@@ -4422,7 +4422,17 @@ input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(130,150,173,.1
 .loginCard{animation:micModalEnter 360ms var(--mic-ease-out) both}
 .loadingCard{animation:micCardEnter 240ms var(--mic-ease-out) both}
 .loadingScreen .loadingLogo{transform-origin:center;animation:micSpin 2.8s linear infinite}
-/* Menu items do not stagger: the navigation panel opens as one surface. */
+@media(max-width:900px){
+ .side.menuOpen .nav{animation:micMenuItemEnter 210ms var(--mic-ease-out) both}
+ .side.menuOpen .nav:nth-of-type(2){animation-delay:15ms}
+ .side.menuOpen .nav:nth-of-type(3){animation-delay:30ms}
+ .side.menuOpen .nav:nth-of-type(4){animation-delay:45ms}
+ .side.menuOpen .nav:nth-of-type(5){animation-delay:60ms}
+ .side.menuOpen .nav:nth-of-type(6){animation-delay:75ms}
+ .side.menuOpen .nav:nth-of-type(7){animation-delay:90ms}
+ .side.menuOpen .nav:nth-of-type(8){animation-delay:105ms}
+ .side.menuOpen .nav:nth-of-type(9){animation-delay:120ms}
+}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{
   scroll-behavior:auto!important;
