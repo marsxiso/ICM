@@ -1038,857 +1038,194 @@ main .tableWrap > .empty{
 }
 
 
-/* Desktop sidebar collapse; mobile navigation continues to use the drawer. */
-@media (min-width: 901px) {
-  .layout > .side > .sideTop {
-    min-height: 48px !important;
-    align-items: center !important;
-  }
-  .layout > .side > .sideTop > .brand {
-    margin: 0 8px !important;
-  }
-  .layout > .side > .sideTop > .sideActions,
-  .layout > .side > .sideTop .menuToggle {
-    align-self: center !important;
-  }
-}
-
-@media (min-width: 901px) {
-  .layout { transition: grid-template-columns .2s ease !important; }
-  .layout.sidebarCollapsed { grid-template-columns: 74px minmax(0, 1fr) !important; }
-  .layout.sidebarCollapsed > .side {
-    width: 74px !important;
-    min-width: 74px !important;
-    max-width: 74px !important;
-    padding: 20px 8px !important;
-    overflow-x: hidden !important;
-  }
-  .layout.sidebarCollapsed > .side .sideTop {
-    width: 100% !important;
-    justify-content: center !important;
-    margin: 0 auto 16px !important;
-  }
-  .layout.sidebarCollapsed > .side .brand { display: none !important; }
-  .layout.sidebarCollapsed > .side .sideActions {
-    width: 100% !important;
-    justify-content: center !important;
-    margin: 0 !important;
-  }
-  .layout.sidebarCollapsed > .side .sideActions .notificationArea { display: none !important; }
-  .layout.sidebarCollapsed > .side .sideActions .menuToggle {
-    display: grid !important;
-    align-items: center !important;
-    justify-items: center !important;
-    margin: 0 auto !important;
-  }
-  .layout.sidebarCollapsed > .side .nav {
-    width: 100% !important;
-    min-height: 44px !important;
-    justify-content: center !important;
-    gap: 0 !important;
-    margin: 4px 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
-  .layout.sidebarCollapsed > .side .nav > i {
-    flex: 0 0 24px !important;
-    width: 24px !important;
-  }
-  .layout.sidebarCollapsed > .side .nav > span { display: none !important; }
-}
-
-
-/* Incoming materials: keep the refresh action inside narrow mobile viewports. */
-@media(max-width:600px){
-  main .incomingMaterials>.section:first-child{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    align-items:start!important;
-    gap:12px!important;
-    width:100%!important;
-    min-width:0!important;
-  }
-  main .incomingMaterials>.section:first-child>div:first-child,
-  main .incomingMaterials>.section:first-child>.tableActions{
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-  }
-  main .incomingMaterials>.section:first-child>.tableActions{
-    display:grid!important;
-    grid-template-columns:minmax(0,1fr)!important;
-  }
-  main .incomingMaterials>.section:first-child>.tableActions>button{
-    display:block!important;
-    width:100%!important;
-    min-width:0!important;
-    max-width:100%!important;
-    white-space:normal!important;
-  }
-}
-
-
-/* Defect isolator: align section titles and quantity badges to the left. */
-main .isolatorSectionHead{
-  align-items:flex-start!important;
-  justify-content:flex-start!important;
-  flex-direction:column!important;
-  gap:8px!important;
-}
-main .isolatorSectionHead>div{
-  width:100%!important;
-  min-width:0!important;
-  text-align:left!important;
-}
-main .isolatorSectionHead>.status{
-  align-self:flex-start!important;
-  margin:0!important;
-}
-
-
-/* Defect isolator: keep each quantity badge on the right of its section title. */
-main .isolatorSectionHead{
-  display:flex!important;
-  flex-direction:row!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:10px!important;
-  width:100%!important;
-}
-main .isolatorSectionHead>div{
-  flex:1 1 auto!important;
-  width:auto!important;
-  min-width:0!important;
-  text-align:left!important;
-}
-main .isolatorSectionHead>.status{
-  flex:0 0 auto!important;
-  align-self:center!important;
-  margin-left:auto!important;
-  white-space:nowrap!important;
-}
-
-
-/* OTK summary metrics: isolated two-column layout, independent from generic .metrics rules. */
-.qcOpsDashboard > .qcOpsSummaryMetrics {
-  grid-column: 1 / -1 !important;
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  grid-auto-flow: row !important;
-  align-items: stretch !important;
-  gap: 10px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  padding: 0 !important;
-  background: var(--mic-bg) !important;
-}
-.qcOpsDashboard > .qcOpsSummaryMetrics > .metric {
-  display: flex !important;
-  grid-column: auto !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  max-width: 100% !important;
-  min-height: 96px !important;
-  height: auto !important;
-  padding: 14px !important;
-  background: var(--mic-surface) !important;
-  border: 1px solid var(--mic-line) !important;
-  border-radius: var(--mic-radius) !important;
-  box-shadow: var(--mic-shadow) !important;
-}
-@media (max-width: 600px) {
-  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    grid-auto-flow: column !important;
-  }
-}
-
-
-/* Mobile OTK dashboard: centered metric content and vertically stacked main sections. */
-@media (max-width: 900px) {
-  .layout > main .qcOpsDashboard {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    align-items: stretch !important;
-    gap: 12px !important;
-  }
-  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics {
-    grid-column: 1 / -1 !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  .layout > main .qcOpsDashboard > .qcOpsSection:nth-child(2),
-  .layout > main .qcOpsDashboard > .qcOpsSection:nth-child(3),
-  .layout > main .qcOpsDashboard > .qcOpsTwoCol,
-  .layout > main .qcOpsDashboard > .qcOpsSection:last-child {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics > .metric {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    text-align: center !important;
-    gap: 6px !important;
-  }
-  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics > .metric > strong {
-    order: 1 !important;
-    margin: 0 !important;
-    text-align: center !important;
-  }
-  .layout > main .qcOpsDashboard > .qcOpsSummaryMetrics > .metric > small {
-    order: 2 !important;
-    display: block !important;
-    width: 100% !important;
-    text-align: center !important;
-  }
-}
-
-/* Notifications popover: clear title and stronger visual separation */
-.notificationPanel{
-  padding:9px!important;
-  border:1px solid #49617e!important;
-  border-radius:16px!important;
-  background:#172538!important;
-  box-shadow:0 14px 36px rgba(0,0,0,.52),0 0 0 1px rgba(133,180,235,.10)!important;
-}
-.notificationPanelHead{
-  display:grid!important;
-  grid-template-columns:1fr auto 1fr!important;
-  align-items:center!important;
-  gap:8px!important;
-  min-height:38px!important;
-  margin:0 0 7px!important;
-  padding:3px 4px 9px!important;
-  border-bottom:1px solid #3b506b!important;
-  color:#f1f6ff!important;
-  font-size:14px!important;
-  font-weight:750!important;
-  text-align:center!important;
-}
-.notificationPanelHead>b{
-  grid-column:2!important;
-  justify-self:center!important;
-  text-align:center!important;
-}
-.notificationPanelHead button{
-  grid-column:3!important;
-  justify-self:end!important;
-}
-.notificationPanelHead button{
-  min-height:27px!important;
-  padding:4px 8px!important;
-  border:1px solid #435b78!important;
-  border-radius:8px!important;
-  background:#22364e!important;
-  color:#d5e5f8!important;
-  box-shadow:none!important;
-  font-size:11px!important;
-  font-weight:650!important;
-}
-.notificationPanelHead button:hover{background:#2b4563!important}
-.notificationItem{
-  padding:11px 10px!important;
-  gap:4px!important;
-  border:1px solid transparent!important;
-  border-radius:10px!important;
-}
-.notificationItem.unread{
-  background:#263c57!important;
-  border-color:#476487!important;
-}
-.notificationItem b{color:#f3f7ff!important;font-size:12px!important}
-.notificationItem span{color:#c3d0e0!important}
-.notificationItem small{margin-top:2px!important;color:#9eafc3!important}
-
-
-/* Sidebar header alignment: keep the brand fixed in both rail states. */
-@media (min-width: 901px) {
-  .layout > .side {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-  .layout > .side > .sideTop {
-    position: relative !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    min-height: 48px !important;
-    margin: 0 0 16px !important;
-    padding: 0 !important;
-  }
-  .layout > .side > .sideTop > .brand,
-  .layout.sidebarCollapsed > .side > .sideTop > .brand {
-    display: flex !important;
-    align-items: center !important;
-    flex: 0 0 34px !important;
-    width: 34px !important;
-    height: 34px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    transform: none !important;
-  }
-  .layout > .side .brandLogo {
-    display: block !important;
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    flex: 0 0 34px !important;
-  }
-  .layout > .side .settingsNav {
-    align-self: center !important;
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
-  }
-  .layout > .side .nav:not(.settingsNav) {
-    padding-left: 6px !important;
-    padding-right: 8px !important;
-  }
-  .layout.sidebarCollapsed > .side > .sideTop {
-    justify-content: center !important;
-  }
-  .layout.sidebarCollapsed > .side > .sideTop > .brand {
-    position: absolute !important;
-    left: 0 !important;
-    top: 7px !important;
-  }
-  .layout.sidebarCollapsed > .side > .sideTop > .settingsNav {
-    display: none !important;
-  }
-}
-
-
-/* Final small alignment refinements requested: center the collapsed logo
-   in the rail and bring menu labels slightly closer to their icons. */
-@media (min-width: 901px) {
-  .layout:not(.menuOpen).sidebarCollapsed > .side > .sideTop > .brand {
-    left: 50% !important;
-    top: 7px !important;
-    transform: translateX(-50%) !important;
-  }
-  .layout > .side .nav:not(.settingsNav) {
-    column-gap: 8px !important;
-  }
-}
-
-
-/* Move expanded sidebar icons and labels into the unused left inset. */
-@media (min-width: 901px) {
-  .layout > .side.menuOpen .nav:not(.settingsNav) {
-    padding-left: 0 !important;
-  }
-}
-
-
-/* Keep the navigation icon rail and logo fixed when the sidebar expands.
-   Only the sidebar panel and the text labels should grow into view. */
-@media (min-width: 901px) {
-  .layout:not(.sidebarCollapsed) > .side > .sideTop {
-    position: relative !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand {
-    position: absolute !important;
-    left: 37px !important;
-    top: 7px !important;
-    width: 34px !important;
-    height: 34px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: translateX(-50%) !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) {
-    padding-left: 11px !important;
-    padding-right: 8px !important;
-    gap: 8px !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) > i {
-    flex: 0 0 24px !important;
-    width: 24px !important;
-    min-width: 24px !important;
-    height: 24px !important;
-    font-size: 20px !important;
-  }
-}
-
-
-/* Sidebar expanded state: preserve the 74px icon rail; reveal labels to its right.
-   Keep the brand centered in the rail and move the settings control to the far right. */
-@media (min-width: 901px) {
-  .layout:not(.sidebarCollapsed) > .side > .sideTop {
-    position: relative !important;
-    min-height: 48px !important;
-    height: 48px !important;
-    justify-content: flex-start !important;
-    padding: 0 !important;
-    margin: 0 0 16px !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand {
-    position: absolute !important;
-    left: 37px !important;
-    top: 7px !important;
-    width: 34px !important;
-    height: 34px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: translateX(-50%) !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side > .sideTop > .settingsNav {
-    position: absolute !important;
-    right: 14px !important;
-    top: 7px !important;
-    left: auto !important;
-    margin: 0 !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) {
-    padding-left: 19px !important;
-    padding-right: 8px !important;
-    gap: 12px !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) > i {
-    flex: 0 0 24px !important;
-    width: 24px !important;
-    min-width: 24px !important;
-  }
-}
-
-
-/* Final override (loaded after styles.css): fixed icon rail in expanded sidebar. */
-@media (min-width: 901px) {
-  .layout:not(.sidebarCollapsed) > .side > .sideTop {
-    position: relative !important;
-    display: flex !important;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    height: 48px !important;
-    min-height: 48px !important;
-    margin: 0 0 16px !important;
-    padding: 0 !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand {
-    position: absolute !important;
-    display: flex !important;
-    left: 37px !important;
-    top: 7px !important;
-    width: 34px !important;
-    height: 34px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: translateX(-50%) !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side > .sideTop > .brand .brandLogo {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    flex: 0 0 34px !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side > .sideTop > .settingsNav {
-    position: absolute !important;
-    display: grid !important;
-    right: 8px !important;
-    top: 7px !important;
-    left: auto !important;
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-    z-index: 2 !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) {
-    padding-left: 0 !important;
-    gap: 8px !important;
-  }
-  .layout:not(.sidebarCollapsed) > .side .nav:not(.settingsNav) > i {
-    flex: 0 0 24px !important;
-    width: 24px !important;
-    min-width: 24px !important;
-  }
-}
-
-
-/* ICM sidebar: keep the icon rail fixed while labels use the space to its right.
-   This final block intentionally overrides the older conflicting sidebar rules. */
+/* Desktop sidebar motion: animate the grid track once.
+   The sidebar and workspace share this one geometry transition. */
 @media (min-width: 901px) {
   html body #root .layout {
-    grid-template-columns: 64px minmax(0, 1fr) !important;
+    grid-template-columns: 250px minmax(0, 1fr) !important;
+    transition: grid-template-columns 420ms cubic-bezier(.16, 1, .3, 1) !important;
+    align-items: stretch !important;
   }
-  html body #root .layout:not(.sidebarCollapsed) {
-    grid-template-columns: 216px minmax(0, 1fr) !important;
+  html body #root .layout.sidebarCollapsed {
+    grid-template-columns: 72px minmax(0, 1fr) !important;
   }
   html body #root .layout > aside.side {
-    position: relative !important;
+    position: sticky !important;
+    top: 0 !important;
+    align-self: start !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     width: 100% !important;
     min-width: 0 !important;
-    padding: 18px 0 18px !important;
-    overflow: visible !important;
+    max-width: none !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: 100vh !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 18px 12px !important;
+    transition: padding 420ms cubic-bezier(.16, 1, .3, 1) !important;
   }
   html body #root .layout > aside.side > .sideTop {
-    position: relative !important;
     display: flex !important;
-    flex: 0 0 48px !important;
+    flex: 0 0 54px !important;
     width: 100% !important;
-    min-height: 48px !important;
-    height: 48px !important;
+    min-width: 0 !important;
+    height: 54px !important;
+    min-height: 54px !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    margin: 0 0 18px !important;
-    padding: 0 !important;
+    margin: 0 0 16px !important;
+    padding: 0 4px !important;
     border: 0 !important;
+    background: transparent !important;
   }
-  html body #root .layout > aside.side > .sideTop > .brand {
-    position: absolute !important;
+  html body #root .layout > aside.side > .sideTop > .brandToggle {
+    appearance: none !important;
+    -webkit-appearance: none !important;
     display: flex !important;
-    left: 32px !important;
-    top: 4px !important;
+    flex: 0 0 40px !important;
+    align-items: center !important;
+    justify-content: center !important;
     width: 40px !important;
-    height: 40px !important;
     min-width: 40px !important;
+    height: 40px !important;
     margin: 0 !important;
     padding: 0 !important;
-    transform: translateX(-50%) !important;
-    justify-content: center !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    cursor: pointer !important;
+    transition: opacity 180ms ease !important;
   }
-  html body #root .layout > aside.side > .sideTop > .brand .brandLogo {
+  html body #root .layout > aside.side > .sideTop > .brandToggle:hover {
+    opacity: .82;
+  }
+  html body #root .layout > aside.side > .sideTop > .brandToggle:focus-visible {
+    outline: 2px solid var(--mic-accent) !important;
+    outline-offset: 4px !important;
+  }
+  html body #root .layout > aside.side > .sideTop > .brandToggle .brandLogo {
     display: block !important;
     width: 40px !important;
     height: 40px !important;
-    min-width: 40px !important;
     flex: 0 0 40px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
   }
-  html body #root .layout > aside.side > .sideTop > button.settingsNav {
-    position: absolute !important;
-    display: flex !important;
-    top: 4px !important;
-    right: 10px !important;
-    left: auto !important;
-    bottom: auto !important;
-    width: 40px !important;
-    min-width: 40px !important;
-    max-width: 40px !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    margin: 0 !important;
-    padding: 8px !important;
-    transform: none !important;
-    justify-content: center !important;
-    z-index: 3 !important;
-  }
-  html body #root .layout.sidebarCollapsed > aside.side > .sideTop > button.settingsNav {
+  html body #root .layout > aside.side > .sideTop > .sideActions {
     display: none !important;
   }
-  html body #root .layout > aside.side > button.nav:not(.settingsNav) {
+  html body #root .layout > aside.side > button.nav {
     position: relative !important;
     display: flex !important;
     flex: 0 0 42px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    height: 42px !important;
-    min-height: 42px !important;
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 12px !important;
-    margin: 2px 0 !important;
-    padding: 0 8px 0 19px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    margin: 3px 0 !important;
+    padding: 8px 10px !important;
     box-sizing: border-box !important;
-    transform: none !important;
-  }
-  html body #root .layout > aside.side > button.nav:not(.settingsNav) > .navIcon,
-  html body #root .layout > aside.side > button.nav:not(.settingsNav) > i {
-    position: static !important;
-    display: grid !important;
-    flex: 0 0 26px !important;
-    width: 26px !important;
-    min-width: 26px !important;
-    height: 26px !important;
-    place-items: center !important;
-    margin: 0 !important;
-    transform: none !important;
-  }
-  html body #root .layout.sidebarCollapsed > aside.side > button.nav:not(.settingsNav) {
-    justify-content: center !important;
-    gap: 0 !important;
-    padding: 0 !important;
-  }
-  html body #root .layout.sidebarCollapsed > aside.side .navLabel,
-  html body #root .layout.sidebarCollapsed > aside.side .navBadge {
-    display: none !important;
-  }
-  html body #root .layout:not(.sidebarCollapsed) > aside.side .navLabel {
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    transform: none !important;
-    margin: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
     text-align: left !important;
+    transition:
+      background 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      padding 420ms cubic-bezier(.16, 1, .3, 1),
+      gap 420ms cubic-bezier(.16, 1, .3, 1) !important;
   }
-  html body #root .layout > aside.side > button.sidebarCollapseToggle {
-    left: calc(100% - 1px) !important;
-    right: auto !important;
-  }
-}
-
-
-/* Expanded sidebar: balance the main workspace gutters so content is centered. */
-@media (min-width: 901px) {
-  html body #root .layout:not(.sidebarCollapsed) > main {
-    padding-left: clamp(32px, 3vw, 48px) !important;
-    padding-right: clamp(32px, 3vw, 48px) !important;
-  }
-  html body #root .layout:not(.sidebarCollapsed) > main > * {
-    width: 100% !important;
-    max-width: none !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-}
-
-
-/* Precise desktop centering: use one identical horizontal inset on both sides. */
-@media (min-width: 901px) {
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion {
-    box-sizing: border-box !important;
-    width: auto !important;
-    min-width: 0 !important;
-    max-width: none !important;
+  html body #root .layout > aside.side > button.nav > .navIcon {
+    position: static !important;
+    display: block !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
     margin: 0 !important;
-    padding-left: 48px !important;
-    padding-right: 48px !important;
+    transform: none !important;
   }
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .pageHeader,
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .settingsPage,
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .error,
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .section,
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .metrics,
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .tiles,
-  html body #root .layout:not(.sidebarCollapsed) > main.pageMotion > .tableWrap {
-    width: 100% !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-}
-
-
-/* Adaptive workspace: equal gutters in both sidebar states, fluid cards. */
-@media (min-width: 901px) {
-  html body .layout > main.pageMotion {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding-inline: clamp(24px, 3vw, 48px) !important;
-  }
-  html body .layout > main.pageMotion > .pageHeader,
-  html body .layout > main.pageMotion > .settingsPage,
-  html body .layout > main.pageMotion > .error,
-  html body .layout > main.pageMotion > .section,
-  html body .layout > main.pageMotion > .metrics,
-  html body .layout > main.pageMotion > .tiles,
-  html body .layout > main.pageMotion > .tableWrap {
-    width: 100% !important;
-    max-width: none !important;
-    margin-inline: 0 !important;
-    box-sizing: border-box !important;
-  }
-  html body .layout > main.pageMotion > .settingsPage {
+  html body #root .layout > aside.side > button.nav > .navLabel {
+    display: block !important;
     flex: 1 1 auto !important;
     min-width: 0 !important;
-  }
-  html body .layout > main.pageMotion .settingsGrid {
-    display: grid !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important;
-    gap: clamp(12px, 1.4vw, 20px) !important;
-    align-items: start !important;
-  }
-  html body .layout > main.pageMotion .settingsCard {
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-  }
-}
-@media (max-width: 900px) {
-  html body .layout > main.pageMotion {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    padding-inline: clamp(14px, 3vw, 28px) !important;
-  }
-  html body .layout > main.pageMotion > .settingsPage,
-  html body .layout > main.pageMotion .settingsGrid,
-  html body .layout > main.pageMotion .settingsCard {
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    box-sizing: border-box !important;
-  }
-  html body .layout > main.pageMotion .settingsGrid {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-}
-
-
-/* Final correction: identical left/right workspace gutters measured from the main column edges. */
-@media (min-width: 901px) {
-  html body #root .layout > main.pageMotion {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
+    max-width: 190px !important;
     margin: 0 !important;
-    padding-left: clamp(24px, 3vw, 48px) !important;
-    padding-right: clamp(24px, 3vw, 48px) !important;
-  }
-  html body #root .layout > main.pageMotion > .pageHeader,
-  html body #root .layout > main.pageMotion > .settingsPage,
-  html body #root .layout > main.pageMotion > .section,
-  html body #root .layout > main.pageMotion > .metrics,
-  html body #root .layout > main.pageMotion > .tiles,
-  html body #root .layout > main.pageMotion > .tableWrap {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-}
-
-
-/* Settings alignment: title, divider and first settings card share one left edge.
-   The sidebar collapse handle stays outside the main content column. */
-@media (min-width: 901px) {
-  html body #root .layout > main.pageMotion > .settingsPage > .settingsGrid {
-    box-sizing: border-box !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-  }
-  html body #root .layout > main.pageMotion > .pageHeader {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-}
-
-
-/* Definitive workspace gutter: title, divider and all page panels use one shared
-   content column, independent of the expanded/collapsed sidebar width. */
-@media (min-width: 901px) {
-  html body #root .layout > main.pageMotion {
-    box-sizing: border-box !important;
-    min-width: 0 !important;
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 30px clamp(32px, 3vw, 48px) 52px !important;
-  }
-  html body #root .layout > main.pageMotion > .pageHeader,
-  html body #root .layout > main.pageMotion > .settingsPage,
-  html body #root .layout > main.pageMotion > .section,
-  html body #root .layout > main.pageMotion > .metrics,
-  html body #root .layout > main.pageMotion > .tiles,
-  html body #root .layout > main.pageMotion > .tableWrap {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    overflow: hidden !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    white-space: nowrap !important;
+    text-overflow: clip !important;
     transform: none !important;
+    animation: none !important;
+    transition:
+      max-width 380ms cubic-bezier(.16, 1, .3, 1),
+      opacity 160ms ease,
+      visibility 0s linear 0s !important;
   }
-  html body #root .layout > main.pageMotion > .settingsPage {
+  html body #root .layout > aside.side > button.nav > .navBadge {
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    transition: opacity 140ms ease !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side {
+    padding: 18px 8px !important;
+  }
+  html body #root .layout.sidebarCollapsed > aside.side > .sideTop {
+    justify-content: center !important;
+    margin-bottom: 16px !important;
     padding: 0 !important;
   }
-  html body #root .layout > main.pageMotion > .settingsPage > .settingsGrid {
-    display: grid !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)) !important;
-    gap: clamp(14px, 1.4vw, 20px) !important;
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav {
+    justify-content: center !important;
+    gap: 0 !important;
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    margin: 3px auto !important;
+    padding: 8px !important;
   }
-  html body #root .layout > main.pageMotion .settingsCard {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navIcon {
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
   }
-}
-
-
-/* Final authoritative settings/workspace alignment.
-   One content gutter is shared by the page title/divider and all cards,
-   regardless of whether the desktop sidebar is expanded or collapsed. */
-@media (min-width: 901px) {
-  html body #root .layout > main.pageMotion.pageMotion {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    padding-left: 48px !important;
-    padding-right: 48px !important;
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navLabel {
+    max-width: 0 !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition:
+      max-width 380ms cubic-bezier(.16, 1, .3, 1),
+      opacity 120ms ease,
+      visibility 0s linear 160ms !important;
   }
-  html body #root .layout > main.pageMotion.pageMotion > .pageHeader,
-  html body #root .layout > main.pageMotion.pageMotion > .settingsPage {
-    display: block !important;
-    box-sizing: border-box !important;
+  html body #root .layout.sidebarCollapsed > aside.side > button.nav > .navBadge {
+    display: none !important;
+  }
+  html body #root .layout > main.pageMotion {
     width: 100% !important;
     min-width: 0 !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
     transform: none !important;
-  }
-  html body #root .layout > main.pageMotion.pageMotion > .settingsPage > .settingsGrid {
-    display: grid !important;
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr) !important;
-    gap: 18px !important;
-  }
-  html body #root .layout > main.pageMotion.pageMotion .settingsCard {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
+    transition: none !important;
   }
 }
-@media (max-width: 900px) {
-  html body #root .layout > main.pageMotion.pageMotion {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-  html body #root .layout > main.pageMotion.pageMotion > .pageHeader,
-  html body #root .layout > main.pageMotion.pageMotion > .settingsPage,
-  html body #root .layout > main.pageMotion.pageMotion .settingsGrid,
-  html body #root .layout > main.pageMotion.pageMotion .settingsCard {
-    box-sizing: border-box !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  html body #root .layout > main.pageMotion.pageMotion .settingsGrid {
-    grid-template-columns: minmax(0, 1fr) !important;
+@media (prefers-reduced-motion: reduce) {
+  html body #root .layout,
+  html body #root .layout > aside.side,
+  html body #root .layout > aside.side > button.nav,
+  html body #root .layout > aside.side > button.nav > .navLabel {
+    transition: none !important;
   }
 }
