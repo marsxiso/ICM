@@ -9021,3 +9021,27 @@ html body #root .layout > aside.side > button.settingsNav > svg.settingsGearSvg 
     transform: none !important;
   }
 }
+
+/* Keep the workspace content attached to its grid column during sidebar motion.
+   Older one-off left offsets caused the header to jump under the expanding panel. */
+@media (min-width: 901px) {
+  html body #root .layout > main.pageMotion > .pageHeader,
+  html body #root .layout > main.pageMotion > .settingsPage,
+  html body #root .layout.sidebarCollapsed > main.pageMotion > .pageHeader,
+  html body #root .layout.sidebarCollapsed > main.pageMotion > .settingsPage {
+    position: relative !important;
+    left: 0 !important;
+    width: 100% !important;
+    transition: none !important;
+  }
+  html body #root .layout,
+  html body #root .layout.sidebarCollapsed {
+    transition: grid-template-columns 360ms cubic-bezier(.22,.75,.25,1) !important;
+  }
+  html body #root .layout > aside.side,
+  html body #root .layout.sidebarCollapsed > aside.side {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+}
